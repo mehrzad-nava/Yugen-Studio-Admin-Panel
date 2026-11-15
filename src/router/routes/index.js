@@ -27,7 +27,7 @@ const TemplateTitle = "%s - Vuexy React Admin Template";
 const DefaultRoute = "/home";
 
 const Home = lazy(() => import("../../pages/Home"));
-const UsersPage = lazy(() => import("../../pages/UsersPage"));
+const UsersList = lazy(() => import("../../pages/users/UsersLIst"));
 const Login = lazy(() => import("../../pages/Login"));
 const Register = lazy(() => import("../../pages/Register"));
 const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
@@ -51,7 +51,7 @@ const Routes = [
   },
   {
     path: "/users",
-    element: <UsersPage />,
+    element: <UsersList />,
   },
   {
     path: "/login",
