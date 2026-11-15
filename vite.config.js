@@ -59,7 +59,7 @@ export default () => {
     },
     esbuild: {
       loader: 'jsx',
-      include: /.\/src\/.*\.js?$/,
+      include: /.\/src\/.*\.jsx?$/,
       exclude: [],
       jsx: 'automatic'
     },

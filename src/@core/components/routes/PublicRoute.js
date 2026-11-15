@@ -1,18 +1,16 @@
 // ** React Imports
 import { Suspense } from "react";
+import { useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
 
 // ** Utils
-import { getUserData, getHomeRouteForLoggedInUser } from "@utils";
 
 const PublicRoute = ({ children, route }) => {
   if (route) {
-    const user = getUserData();
+    const token = useSelector((state) => state.auth.token);
 
-    const restrictedRoute = route.meta && route.meta.restricted;
-
-    if (user && restrictedRoute) {
-      return <Navigate to={getHomeRouteForLoggedInUser(user.role)} />;
+    if (token && route?.meta?.restricted) {
+      return <Navigate to="/" replace />;
     }
   }
 

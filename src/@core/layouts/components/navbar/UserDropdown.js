@@ -26,8 +26,30 @@ import {
 
 // ** Default Avatar Image
 import defaultAvatar from "@src/assets/images/portrait/small/avatar-s-11.jpg";
+import { useUserDetails } from "../../../../hooks/useUserDetails";
+import { useQueryClient } from "@tanstack/react-query";
 
 const UserDropdown = () => {
+  const { data: user } = useUserDetails();
+  console.log(user);
+
+  const removeItemFromStorages = (itemName) => {
+    localStorage.removeItem(itemName);
+    sessionStorage.removeItem(itemName);
+  };
+
+  const queryClient = useQueryClient();
+
+  const handleLogout = () => {
+    removeItemFromStorages("token");
+    removeItemFromStorages("userId");
+    dispatch(logout());
+    queryClient.clear();
+
+    toast.success(t("sidebar.logoutSuccess"));
+    navigate("/login", { replace: true });
+  };
+
   return (
     <UncontrolledDropdown tag="li" className="dropdown-user nav-item">
       <DropdownToggle
@@ -37,11 +59,13 @@ const UserDropdown = () => {
         onClick={(e) => e.preventDefault()}
       >
         <div className="user-nav d-sm-flex d-none">
-          <span className="user-name fw-bold">John Doe</span>
-          <span className="user-status">Admin</span>
+          <span className="user-name fw-bold">
+            {user?.fName} {user?.lName}
+          </span>
+          <span className="user-status">ادمین</span>
         </div>
         <Avatar
-          img={defaultAvatar}
+          img={user?.currentPictureAddress}
           imgHeight="40"
           imgWidth="40"
           status="online"
@@ -83,7 +107,9 @@ const UserDropdown = () => {
         </DropdownItem>
         <DropdownItem tag={Link} to="/login">
           <Power size={14} className="me-75" />
-          <span className="align-middle">Logout</span>
+          <span className="align-middle" onClick={handleLogout}>
+            Logout
+          </span>
         </DropdownItem>
       </DropdownMenu>
     </UncontrolledDropdown>

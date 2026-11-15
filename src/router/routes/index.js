@@ -12,6 +12,7 @@ import PublicRoute from "@components/routes/PublicRoute";
 
 // ** Utils
 import { isObjEmpty } from "@utils";
+import PrivateRoute from "../../@core/components/routes/PrivateRoute";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -57,6 +58,7 @@ const Routes = [
     element: <Login />,
     meta: {
       layout: "blank",
+      restricted: true,
     },
   },
   {
@@ -153,7 +155,14 @@ const getRoutes = (layout) => {
 
     AllRoutes.push({
       path: "/",
-      element: getLayout[layoutItem] || getLayout[defaultLayout],
+      element:
+        layoutItem === "blank" ? (
+          getLayout[layoutItem] || getLayout[defaultLayout]
+        ) : (
+          <PrivateRoute>
+            {getLayout[layoutItem] || getLayout[defaultLayout]}
+          </PrivateRoute>
+        ),
       children: LayoutRoutes,
     });
   });
