@@ -1,4 +1,4 @@
-import { Mail, Home, Airplay, Circle } from "react-feather";
+import { Home, Airplay, Circle, User } from "react-feather";
 
 export default [
   {
@@ -8,10 +8,10 @@ export default [
     navLink: "/home",
   },
   {
-    id: "secondPage",
-    title: "Second Page",
-    icon: <Mail size={20} />,
-    navLink: "/second-page",
+    id: "usersPage",
+    title: "Users",
+    icon: <User size={20} />,
+    navLink: "/users",
   },
   {
     id: "smaplePage",
