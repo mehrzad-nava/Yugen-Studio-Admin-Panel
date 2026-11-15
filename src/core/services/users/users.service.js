@@ -5,3 +5,11 @@ export const getUsers = (params) => {
     params,
   });
 };
+
+export const getUserDetails = (id) => {
+  return apiClient.get(`/User/UserDetails/${id}`);
+};
+
+export const getAllCoursesReservedByUsers = () => {
+  return apiClient.get("/CourseReserve");
+};

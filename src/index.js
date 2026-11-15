@@ -48,7 +48,11 @@ const LazyApp = lazy(() => import("./App"));
 // ** TanStack Query Imports
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+import "./configs/i18n";
+
 import "./index.css";
+
+import "@fontsource-variable/inter";
 
 const container = document.getElementById("root");
 const root = createRoot(container);

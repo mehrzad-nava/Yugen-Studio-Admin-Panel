@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 
 // ** Store & Actions
-// import { getUser } from '../store'
-// import { useSelector, useDispatch } from 'react-redux'
+import { getUser } from '../store'
+import { useSelector, useDispatch } from 'react-redux'
 
 // ** Reactstrap Imports
 import { Row, Col, Alert } from 'reactstrap'

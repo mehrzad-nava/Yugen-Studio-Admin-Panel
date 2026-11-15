@@ -1,17 +1,29 @@
 @font-face {
-  font-family: "Dana";
-  src: url("../fonts/dana-fanum regular.ttf");
-  font-weight: 400;
-  font-display: swap;
+  font-family: danaBold;
+  src: url("../fonts/dana-fanum\ bold.ttf");
 }
-
 @font-face {
-  font-family: "Dana";
-  src: url("../fonts/dana-fanum bold.ttf");
-  font-weight: 700;
-  font-display: swap;
+  font-family: danaReg;
+  src: url("../fonts/dana-fanum\ regular.ttf");
 }
 
 body {
   font-family: "Dana", sans-serif;
+}
+
+html[lang="fa"] body {
+  font-family: danaReg, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: "Inter Variable", danaReg, sans-serif;
+}
+
+html[lang="fa"] body .bold {
+  font-family: danaBold;
+}
+
+html[lang="en"] body .bold {
+  font-family: "Inter Variable", danaBold, sans-serif;
+  font-weight: bold;
 }

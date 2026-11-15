@@ -16,6 +16,7 @@ const IntlDropdown = () => {
 
   // ** Vars
   const langObj = {
+    fa: "Persian",
     en: "English",
     de: "German",
     fr: "French",
@@ -48,6 +49,14 @@ const IntlDropdown = () => {
         <span className="selected-language">{langObj[i18n.language]}</span>
       </DropdownToggle>
       <DropdownMenu className="mt-0" end>
+        <DropdownItem
+          href="/"
+          tag="a"
+          onClick={(e) => handleLangUpdate(e, "fa")}
+        >
+          <ReactCountryFlag className="country-flag" countryCode="ir" svg />
+          <span className="ms-1">Persian</span>
+        </DropdownItem>
         <DropdownItem
           href="/"
           tag="a"

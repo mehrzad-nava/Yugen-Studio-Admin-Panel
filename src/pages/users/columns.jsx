@@ -8,6 +8,14 @@ import {
   DropdownToggle,
   UncontrolledDropdown,
 } from "reactstrap";
+import { dateConversion } from "../../utility/utils/dateConversion";
+
+const roleColors = {
+  superadmin: "light-info",
+  admin: "light-danger",
+  teacher: "light-success",
+  student: "light-primary",
+};
 
 export const columns = [
   {
@@ -32,7 +40,7 @@ export const columns = [
           className="me-1"
           imgWidth={"40px"}
           imgHeight={"40px"}
-          imgClassName='object-fit-cover'
+          imgClassName="object-fit-cover"
         />
 
         <div className="d-flex flex-column">
@@ -45,30 +53,39 @@ export const columns = [
     ),
   },
   {
-    name: "شماره موبایل",
-    selector: (row) => row.phoneNumber,
+    name: "ایمیل",
+    selector: (row) => row.gmail,
+    minWidth: "300px",
+  },
+  {
+    name: "تاریخ ثبت حساب",
+    selector: (row) => dateConversion(row.insertDate, "long"),
     minWidth: "150px",
   },
   {
     name: "نقش",
-    minWidth: "150px",
+    minWidth: "330px",
 
     cell: (row) => (
       <div className="d-flex flex-wrap gap-1">
-        {row.roles?.map((role) => (
-          <Badge
-            key={role}
-            color={role === "admin" ? "light-danger" : "light-primary"}
-            pill
-          >
-            {role}
-          </Badge>
-        ))}
+        {row.roles.length !== 0 ? (
+          row.roles.map((role, index) => (
+            <Badge
+              key={index}
+              color={roleColors[role]}
+              className="text-capitalize"
+            >
+              {role}
+            </Badge>
+          ))
+        ) : (
+          <Badge color="light-warning" >فاقد نفش</Badge>
+        )}
       </div>
     ),
   },
   {
-    name: "Actions",
+    name: "عملیات",
     minWidth: "100px",
     cell: (row) => (
       <div className="column-action">
@@ -80,11 +97,10 @@ export const columns = [
             <DropdownItem
               tag={Link}
               className="w-100"
-              to={`/user/details/${row.id}`}
-              // onClick={() => store.dispatch(getUser(row.id))}
+              to={`/users/details/${row.id}`}
             >
               <FileText size={14} className="me-50" />
-              <span className="align-middle">Details</span>
+              <span className="align-middle">جزئیات</span>
             </DropdownItem>
             <DropdownItem
               tag="a"
@@ -93,7 +109,7 @@ export const columns = [
               onClick={(e) => e.preventDefault()}
             >
               <Archive size={14} className="me-50" />
-              <span className="align-middle">Edit</span>
+              <span className="align-middle">ویرایش</span>
             </DropdownItem>
             <DropdownItem
               tag="a"
@@ -105,7 +121,7 @@ export const columns = [
               }}
             >
               <Trash2 size={14} className="me-50" />
-              <span className="align-middle">Delete</span>
+              <span className="align-middle">حذف</span>
             </DropdownItem>
           </DropdownMenu>
         </UncontrolledDropdown>

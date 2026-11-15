@@ -28,6 +28,9 @@ const DefaultRoute = "/home";
 
 const Home = lazy(() => import("../../pages/Home"));
 const UsersList = lazy(() => import("../../pages/users/UsersLIst"));
+const UserDetailsPage = lazy(() =>
+  import("../../pages/userDetails/userDetailsPage"),
+);
 const Login = lazy(() => import("../../pages/Login"));
 const Register = lazy(() => import("../../pages/Register"));
 const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
@@ -52,6 +55,10 @@ const Routes = [
   {
     path: "/users",
     element: <UsersList />,
+  },
+  {
+    path: "/users/details/:id",
+    element: <UserDetailsPage />,
   },
   {
     path: "/login",
