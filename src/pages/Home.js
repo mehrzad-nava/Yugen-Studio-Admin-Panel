@@ -1,57 +1,81 @@
-import {
-  Card,
-  CardHeader,
-  CardBody,
-  CardTitle,
-  CardText,
-  CardLink,
-} from "reactstrap";
+import { Row, Col } from "reactstrap";
 
-const Home = () => {
+import StatsHorizontal from "@components/widgets/stats/StatsHorizontal";
+import { BookOpen, CreditCard, UserCheck, Users } from "react-feather";
+import { useUsers } from "../hooks/useUsers";
+import { useTeachers } from "../hooks/useTeachers";
+import { useCourses } from "../hooks/useCourses";
+import { useQuery } from "@tanstack/react-query";
+import { getDashboardData } from "../core/services/dashboard/dashboard.service";
+import { formatPrice } from "../utility/utils/formatPrice";
+
+const Dashboard = () => {
+  const users = useUsers();
+  const teachers = useTeachers();
+  const courses = useCourses();
+  const dashboardQuery = useQuery({
+    queryFn: getDashboardData,
+    queryKey: ["dashboard", "details"],
+    select: (response) => response.data,
+  });
+
+  const queries = [users, teachers, courses, dashboardQuery];
+
+  const isPending = queries.some((query) => query.isPending);
+  const isError = queries.some((query) => query.isError);
+  const dataLoaded = queries.every((query) => query.isSuccess);
+
+  const totalUsers = users.data?.totalCount ?? 0;
+  const totalTeachers = teachers.data?.length ?? 0;
+  const totalCourses = courses.data?.totalCount ?? 0;
+  const allPayments = dashboardQuery.data?.allPaymentCost;
+
   return (
     <div>
-      <Card>
-        <CardHeader>
-          <CardTitle>Kick start your project 🚀</CardTitle>
-        </CardHeader>
-        <CardBody>
-          <CardText>All the best for your new project.</CardText>
-          <CardText>
-            Please make sure to read our{" "}
-            <CardLink
-              href="https://pixinvent.com/demo/vuexy-react-admin-dashboard-template/documentation/"
-              target="_blank"
-            >
-              Template Documentation
-            </CardLink>{" "}
-            to understand where to go from here and how to use our template.
-          </CardText>
-        </CardBody>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Want to integrate JWT? 🔒</CardTitle>
-        </CardHeader>
-        <CardBody>
-          <CardText>
-            We carefully crafted JWT flow so you can implement JWT with ease and
-            with minimum efforts.
-          </CardText>
-          <CardText>
-            Please read our{" "}
-            <CardLink
-              href="https://pixinvent.com/demo/vuexy-react-admin-dashboard-template/documentation/docs/development/auth"
-              target="_blank"
-            >
-              JWT Documentation
-            </CardLink>{" "}
-            to get more out of JWT authentication.
-          </CardText>
-        </CardBody>
-      </Card>
+      <Row>
+        <Col lg="3" sm="6">
+          <StatsHorizontal
+            color="primary"
+            statTitle="تعداد کاربران"
+            icon={<Users size={20} />}
+            renderStats={
+              <h3 className="fw-bold mb-75">{dataLoaded && totalUsers}</h3>
+            }
+          />
+        </Col>
+        <Col lg="3" sm="6">
+          <StatsHorizontal
+            color="success"
+            statTitle="تعداد اساتید"
+            icon={<UserCheck size={20} />}
+            renderStats={
+              <h3 className="fw-bolder mb-75">{dataLoaded && totalTeachers}</h3>
+            }
+          />
+        </Col>
+        <Col lg="3" sm="6">
+          <StatsHorizontal
+            color="info"
+            statTitle="تعداد دوره ها"
+            icon={<BookOpen size={20} />}
+            renderStats={
+              <h3 className="fw-bolder mb-75">{dataLoaded && totalCourses}</h3>
+            }
+          />
+        </Col>
+        <Col lg="3" sm="6">
+          <StatsHorizontal
+            color="warning"
+            statTitle="مجموع پرداختی ها"
+            icon={<CreditCard size={20} />}
+            renderStats={
+              <h3 className="fw-bolder mb-75">{dataLoaded && formatPrice(allPayments)}</h3>
+            }
+          />
+        </Col>
+      </Row>
     </div>
   );
 };
 
-export default Home;
+export default Dashboard;

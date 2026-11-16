@@ -21,7 +21,7 @@ const UsersList = () => {
     <div className="app-user-list">
       <h3 className="mb-2">مدیریت کاربران</h3>
 
-      <UsersTable users={users?.data.listUser} isPending={isPending} />
+      <UsersTable users={users?.listUser} isPending={isPending} />
     </div>
   );
 };

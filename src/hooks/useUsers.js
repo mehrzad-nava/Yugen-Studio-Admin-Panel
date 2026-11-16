@@ -6,5 +6,6 @@ export const useUsers = (params) => {
     queryKey: ["users", params],
     queryFn: () => getUsers(params),
     placeholderData: keepPreviousData,
+    select: (response) => response.data,
   });
 };

@@ -1,5 +1,5 @@
 import apiClient from "../../api/apiClient";
 
-export const getUserDetails = () => {
+export const getAdminDetails = () => {
   return apiClient.get(`/SharePanel/GetProfileInfo`);
 };

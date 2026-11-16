@@ -13,3 +13,4 @@ export const getUserDetails = (id) => {
 export const getAllCoursesReservedByUsers = () => {
   return apiClient.get("/CourseReserve");
 };
+

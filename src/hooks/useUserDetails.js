@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
-import { getUserDetails } from "../core/services/user/user.service";
+import { getAdminDetails } from "../core/services/admin/user.service";
 
 export const useUserDetails = () => {
   const isLoggedIn = useSelector((state) => !!state.auth.token);
 
   return useQuery({
     queryKey: ["user", "details"],
-    queryFn: getUserDetails,
+    queryFn: getAdminDetails,
     select: (response) => response.data,
     enabled: isLoggedIn,
     staleTime: 1000 * 60 * 20,
