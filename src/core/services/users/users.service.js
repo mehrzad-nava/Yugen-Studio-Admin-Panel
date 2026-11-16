@@ -14,3 +14,24 @@ export const getAllCoursesReservedByUsers = () => {
   return apiClient.get("/CourseReserve");
 };
 
+export const commentManagment = ({
+  PageNumber,
+  RowsOfPage,
+  SortingCol,
+  SortType,
+  Query,
+  Accept,
+  userId,
+}) => {
+  return apiClient.get("/Course/CommentManagment", {
+    params: {
+      PageNumber,
+      RowsOfPage,
+      SortingCol,
+      SortType,
+      Query,
+      Accept,
+      userId,
+    },
+  });
+};

@@ -11,7 +11,7 @@ const UsersList = () => {
     isPlaceholderData,
   } = useUsers({
     PageNumber: 1,
-    RowsOfPage: 100,
+    RowsOfPage: 200,
     SortingCol: "DESC",
     SortType: "InsertDate",
     // roleId: "3",

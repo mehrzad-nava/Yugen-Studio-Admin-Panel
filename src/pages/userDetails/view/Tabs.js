@@ -5,7 +5,17 @@ import { Fragment } from "react";
 import { Nav, NavItem, NavLink, TabContent, TabPane } from "reactstrap";
 
 // ** Icons Imports
-import { User, Lock, Bookmark, Bell, Link } from "react-feather";
+import {
+  User,
+  Lock,
+  Bookmark,
+  Bell,
+  Link,
+  BookOpen,
+  Book,
+  MessageSquare,
+  Inbox,
+} from "react-feather";
 
 // ** User Components
 import InvoiceList from "./InvoiceList";
@@ -15,6 +25,8 @@ import BillingPlanTab from "./BillingTab";
 import UserTimeline from "./UserTimeline";
 import Notifications from "./Notifications";
 import UserProjectsList from "./UserProjectsList";
+import ReservesUserSection from "../components/ReservesUserSection";
+import CourseUserSection from "../components/CourseUserSection";
 
 const UserTabs = ({ active, toggleTab, userDetails }) => {
   return (
@@ -22,52 +34,35 @@ const UserTabs = ({ active, toggleTab, userDetails }) => {
       <Nav pills className="mb-2">
         <NavItem>
           <NavLink active={active === "1"} onClick={() => toggleTab("1")}>
-            <User className="font-medium-3 me-50" />
-            <span className="fw-bold">دوره ها</span>
+            <Book className="font-medium-3 me-50" />
+            <span className="fw-bold">رزرو ها</span>
           </NavLink>
         </NavItem>
         <NavItem>
           <NavLink active={active === "2"} onClick={() => toggleTab("2")}>
-            <Lock className="font-medium-3 me-50" />
-            <span className="fw-bold">بلاگ ها</span>
+            <BookOpen className="font-medium-3 me-50" />
+            <span className="fw-bold">دوره ها</span>
           </NavLink>
         </NavItem>
         <NavItem>
           <NavLink active={active === "3"} onClick={() => toggleTab("3")}>
-            <Bookmark className="font-medium-3 me-50" />
+            <MessageSquare className="font-medium-3 me-50" />
             <span className="fw-bold">نظرات</span>
           </NavLink>
         </NavItem>
         <NavItem>
           <NavLink active={active === "4"} onClick={() => toggleTab("4")}>
-            <Bell className="font-medium-3 me-50" />
+            <Inbox className="font-medium-3 me-50" />
             <span className="fw-bold">تیکت ها</span>
-          </NavLink>
-        </NavItem>
-        <NavItem>
-          <NavLink active={active === "5"} onClick={() => toggleTab("5")}>
-            <Link className="font-medium-3 me-50" />
-            <span className="fw-bold">Connections</span>
           </NavLink>
         </NavItem>
       </Nav>
       <TabContent activeTab={active}>
         <TabPane tabId="1">
-          <UserProjectsList userDetails={userDetails} />
-          {/* <UserTimeline />
-          <InvoiceList />
+          <ReservesUserSection userDetails={userDetails} />
         </TabPane>
-        <TabPane tabId='2'>
-          <SecurityTab />
-        </TabPane>
-        <TabPane tabId='3'>
-          <BillingPlanTab />
-        </TabPane>
-        <TabPane tabId='4'>
-          <Notifications />
-        </TabPane>
-        <TabPane tabId='5'>
-          <Connections /> */}
+        <TabPane tabId="2">
+          <CourseUserSection/>
         </TabPane>
       </TabContent>
     </Fragment>

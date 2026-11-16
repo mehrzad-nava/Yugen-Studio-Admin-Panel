@@ -240,7 +240,7 @@ const UserInfoCard = ({ user }) => {
               <ul className="list-unstyled">
                 <li className="mb-75">
                   <span className="fw-bolder me-25">نام کاربری:</span>
-                  <span>{user?.userName ?? "کاربر نام کاربری ندارد"}</span>
+                  <span>{user?.userName || "کاربر نام کاربری ندارد"}</span>
                 </li>
                 <li className="mb-75">
                   <span className="fw-bolder me-25">ایمیل:</span>
