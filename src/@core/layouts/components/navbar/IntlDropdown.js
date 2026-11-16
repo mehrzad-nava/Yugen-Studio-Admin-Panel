@@ -12,7 +12,13 @@ import {
 
 const IntlDropdown = () => {
   // ** Hooks
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  console.log({
+    language: i18n.language,
+    initialized: i18n.isInitialized,
+    translation: t("Acceptance Rate"),
+  });
 
   // ** Vars
   const langObj = {
@@ -44,7 +50,13 @@ const IntlDropdown = () => {
         <ReactCountryFlag
           svg
           className="country-flag flag-icon"
-          countryCode={i18n.language === "en" ? "us" : i18n.language}
+          countryCode={
+            i18n.language === "en"
+              ? "us"
+              : i18n.language === "fa"
+              ? "ir"
+              : i18n.language
+          }
         />
         <span className="selected-language">{langObj[i18n.language]}</span>
       </DropdownToggle>

@@ -1,48 +1,39 @@
-// ** I18n Imports
-import i18n from 'i18next'
-import Backend from 'i18next-http-backend'
-import { initReactI18next } from 'react-i18next'
-import LanguageDetector from 'i18next-browser-languagedetector'
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
 
-// ** Languages Imports
-const en = new URL('../../assets/data/locales/en.json', import.meta.url).href
-const fr = new URL('../../assets/data/locales/fr.json', import.meta.url).href
-const de = new URL('../../assets/data/locales/de.json', import.meta.url).href
-const pt = new URL('../../assets/data/locales/pt.json', import.meta.url).href
-
-const languages = {
-  en,
-  fr,
-  de,
-  pt
-}
+import fa from "../../assets/data/locales/fa.json";
+import en from "../../assets/data/locales/en.json";
+import fr from "../../assets/data/locales/fr.json";
+import de from "../../assets/data/locales/de.json";
+import pt from "../../assets/data/locales/pt.json";
 
 i18n
-
-  // Enables the i18next backend
-  .use(Backend)
-
-  // Enable automatic language detection
   .use(LanguageDetector)
-
-  // Enables the hook initialization module
   .use(initReactI18next)
   .init({
-    lng: 'en',
-    backend: {
-      /* translation file path */
-      loadPath: lng => languages[lng]
+    resources: {
+      fa: { translation: fa },
+      en: { translation: en },
+      fr: { translation: fr },
+      de: { translation: de },
+      pt: { translation: pt },
     },
-    fallbackLng: 'en',
+    lng: localStorage.getItem("i18nextLng") || "fa",
+    fallbackLng: "fa",
+    supportedLngs: ["fa", "en", "fr", "de", "pt"],
+    load: "languageOnly",
+    detection: {
+      caches: ["localStorage"],
+    },
     debug: false,
     keySeparator: false,
     react: {
-      useSuspense: false
+      useSuspense: false,
     },
     interpolation: {
       escapeValue: false,
-      formatSeparator: ','
-    }
-  })
+    },
+  });
 
-export default i18n
+export default i18n;
