@@ -1,11 +1,11 @@
-import {  Home, User } from "react-feather";
+import { Home, User } from "react-feather";
 
 export default [
   {
-    id: "home",
-    title: "Home",
+    id: "dashboard",
+    title: "Dashboard",
     icon: <Home size={20} />,
-    navLink: "/home",
+    navLink: "/dashboard",
   },
   {
     id: "usersPage",

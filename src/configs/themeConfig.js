@@ -6,14 +6,14 @@ import logo from "@src/assets/images/logo/logo.svg";
 //Template config options
 const themeConfig = {
   app: {
-    appName: "Vuexy",
+    appName: "Bahr Academy",
     appLogoImage: logo,
   },
   layout: {
     isRTL: true,
     skin: "light", // light, dark, bordered, semi-dark
     type: "vertical", // vertical, horizontal
-    contentWidth: "boxed", // full, boxed
+    contentWidth: "full", // full, boxed
     menu: {
       isHidden: false,
       isCollapsed: false,
@@ -24,7 +24,7 @@ const themeConfig = {
       backgroundColor: "white", // BS color options [primary, success, etc]
     },
     footer: {
-      type: "static", // static, sticky, hidden
+      type: "hidden", // static, sticky, hidden
     },
     customizer: true,
     scrollTop: true, // Enable scroll to top button

@@ -24,9 +24,9 @@ const getLayout = {
 const TemplateTitle = "%s - Vuexy React Admin Template";
 
 // ** Default Route
-const DefaultRoute = "/home";
+const DefaultRoute = "/dashboard";
 
-const Home = lazy(() => import("../../pages/Home"));
+const Dashboard = lazy(() => import("../../pages/dashboard/Dashboard"));
 const UsersList = lazy(() => import("../../pages/users/UsersLIst"));
 const UserDetailsPage = lazy(() =>
   import("../../pages/userDetails/userDetailsPage"),
@@ -45,8 +45,8 @@ const Routes = [
     element: <Navigate replace to={DefaultRoute} />,
   },
   {
-    path: "/home",
-    element: <Home />,
+    path: "/dashboard",
+    element: <Dashboard />,
   },
   {
     path: "/sample",
