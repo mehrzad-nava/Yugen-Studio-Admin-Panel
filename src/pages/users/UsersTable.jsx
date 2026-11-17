@@ -1,5 +1,5 @@
 import DataTable from "react-data-table-component";
-import { Card } from "reactstrap";
+import { Card, Spinner } from "reactstrap";
 import { ChevronDown } from "react-feather";
 
 import { columns } from "./columns";
@@ -14,11 +14,13 @@ const UsersTable = ({ users = [], isPending = false }) => {
           columns={columns}
           data={users}
           responsive
-          pagination
-          paginationPerPage={10}
-          paginationRowsPerPageOptions={[10, 25, 50]}
           sortIcon={<ChevronDown size={14} />}
           progressPending={isPending}
+          progressComponent={
+            <div className="py-3">
+              <Spinner color="primary" />
+            </div>
+          }
           noDataComponent="کاربری یافت نشد"
           className="react-dataTable"
         />

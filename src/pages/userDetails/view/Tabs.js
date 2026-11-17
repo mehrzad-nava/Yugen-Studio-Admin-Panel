@@ -27,8 +27,9 @@ import Notifications from "./Notifications";
 import UserProjectsList from "./UserProjectsList";
 import ReservesUserSection from "../components/ReservesUserSection";
 import CourseUserSection from "../components/CourseUserSection";
+import UserCommentSection from "../components/UserCommentSection";
 
-const UserTabs = ({ active, toggleTab, userDetails }) => {
+const UserTabs = ({ active, toggleTab, userDetails , isPending }) => {
   return (
     <Fragment>
       <Nav pills className="mb-2">
@@ -59,10 +60,13 @@ const UserTabs = ({ active, toggleTab, userDetails }) => {
       </Nav>
       <TabContent activeTab={active}>
         <TabPane tabId="1">
-          <ReservesUserSection userDetails={userDetails} />
+          <ReservesUserSection userDetails={userDetails} isPending={isPending}/>
         </TabPane>
         <TabPane tabId="2">
-          <CourseUserSection/>
+          <CourseUserSection />
+        </TabPane>
+        <TabPane tabId="3">
+          <UserCommentSection />
         </TabPane>
       </TabContent>
     </Fragment>

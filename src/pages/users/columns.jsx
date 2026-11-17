@@ -58,6 +58,7 @@ export const columns = [
     minWidth: "300px",
   },
   {
+    sortable: true,
     name: "تاریخ ثبت حساب",
     selector: (row) => dateConversion(row.insertDate, "long"),
     minWidth: "150px",
@@ -79,7 +80,7 @@ export const columns = [
             </Badge>
           ))
         ) : (
-          <Badge color="light-warning" >فاقد نفش</Badge>
+          <Badge color="light-warning">فاقد نفش</Badge>
         )}
       </div>
     ),

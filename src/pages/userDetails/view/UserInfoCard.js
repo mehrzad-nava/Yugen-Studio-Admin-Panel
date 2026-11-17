@@ -15,6 +15,7 @@ import {
   Label,
   ModalBody,
   ModalHeader,
+  Spinner,
 } from "reactstrap";
 
 // ** Third Party Components
@@ -69,7 +70,7 @@ const languageOptions = [
 
 const MySwal = withReactContent(Swal);
 
-const UserInfoCard = ({ user }) => {
+const UserInfoCard = ({ user, isPending }) => {
   // ** State
   const [show, setShow] = useState(false);
   const userRolesLength = user?.roles.length;
@@ -107,8 +108,10 @@ const UserInfoCard = ({ user }) => {
           initials
           color={"light-primary"}
           className="rounded mt-3 mb-2"
-          imgClassName='object-fit-cover'
-          content={`${user?.fName} ${user?.lName}`}
+          imgClassName="object-fit-cover"
+          content={
+            user?.fName && user?.lName ? `${user?.fName} ${user?.lName}` : ""
+          }
           contentStyles={{
             borderRadius: 0,
             fontSize: "calc(48px)",
@@ -191,11 +194,11 @@ const UserInfoCard = ({ user }) => {
               <div className="d-flex flex-column align-items-center text-center">
                 <div className="user-info">
                   <h4>
-                    {user !== null
+                    {user !== null && user
                       ? `${user?.fName} ${user?.lName}`
                       : "Eleanor Aguilar"}
                   </h4>
-                  {user !== null
+                  {user !== null && user
                     ? user?.roles.map((role, index) => (
                         <Badge
                           key={index}
@@ -210,33 +213,13 @@ const UserInfoCard = ({ user }) => {
               </div>
             </div>
           </div>
-          <div className="d-flex justify-content-around my-2 pt-75">
-            <div className="d-flex align-items-start me-2">
-              <Badge color="light-primary" className="rounded p-75">
-                <Check className="font-medium-2" />
-              </Badge>
-              <div className="ms-75">
-                <h4 className="mb-0">1.23k</h4>
-                <small>Tasks Done</small>
-              </div>
-            </div>
-            <div className="d-flex align-items-start">
-              <Badge color="light-primary" className="rounded p-75">
-                <Briefcase className="font-medium-2" />
-              </Badge>
-              <div className="ms-75">
-                <h4 className="mb-0">568</h4>
-                <small>Projects Done</small>
-              </div>
-            </div>
-          </div>
           <h4 className="fw-bolder border-bottom pb-50 mb-1">Description</h4>
           <div className="info-container mb-1">
             <span>{user?.userAbout}</span>
           </div>
           <h4 className="fw-bolder border-bottom pb-50 mb-1">Details</h4>
           <div className="info-container">
-            {user !== null ? (
+            {user !== null && user ? (
               <ul className="list-unstyled">
                 <li className="mb-75">
                   <span className="fw-bolder me-25">نام کاربری:</span>
@@ -259,7 +242,7 @@ const UserInfoCard = ({ user }) => {
                 </li>
                 <li className="mb-75">
                   <span className="fw-bolder me-25">نقش:</span>
-                  {user !== null
+                  {user !== null && user
                     ? user?.roles.map((role, index) => (
                         <span key={index} className="text-capitalize">
                           {index === userRolesLength - 1

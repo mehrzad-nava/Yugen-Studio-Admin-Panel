@@ -1,9 +1,9 @@
-import { Card, CardHeader } from "reactstrap";
+import { Card, CardHeader, Spinner } from "reactstrap";
 import { ChevronDown } from "react-feather";
 import DataTable from "react-data-table-component";
 import "@styles/react/libs/tables/react-dataTable-component.scss";
 
-const UserProjectsList = ({title , columns , data}) => {
+const UserProjectsList = ({ title, columns, data , isPending = false }) => {
   return (
     <Card>
       <CardHeader tag="h4">{title}</CardHeader>
@@ -15,6 +15,12 @@ const UserProjectsList = ({title , columns , data}) => {
           data={data}
           className="react-dataTable"
           sortIcon={<ChevronDown size={10} />}
+          progressPending={isPending}
+          progressComponent={
+            <div className="py-3">
+              <Spinner color="primary" />
+            </div>
+          }
         />
       </div>
     </Card>

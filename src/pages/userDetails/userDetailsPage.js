@@ -2,10 +2,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 
-// ** Store & Actions
-// import { getUser } from '../store'
-// import { useSelector, useDispatch } from 'react-redux'
-
 // ** Reactstrap Imports
 import { Row, Col, Alert } from "reactstrap";
 
@@ -18,13 +14,9 @@ import UserInfoCard from "./view/UserInfoCard";
 import "@styles/react/apps/app-users.scss";
 import { useQuery } from "@tanstack/react-query";
 import { getUserDetails } from "../../core/services/users/users.service";
+import BreadCrumbs from "../../@core/components/breadcrumbs";
 
 const UserDetailsPage = () => {
-  // ** Store Vars
-  // const store = useSelector((state) => state.users);
-  // const dispatch = useDispatch();
-
-  // ** Hooks
   const { id } = useParams();
 
   const { data: user, isPending } = useQuery({
@@ -34,13 +26,6 @@ const UserDetailsPage = () => {
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 5,
   });
-
-  console.log(user);
-
-  // ** Get suer on mount
-  // useEffect(() => {
-  //   dispatch(getUser(parseInt(id)));
-  // }, [dispatch]);
 
   const [active, setActive] = useState("1");
 
@@ -52,24 +37,24 @@ const UserDetailsPage = () => {
 
   return (
     <div className="app-user-view">
+      <BreadCrumbs
+        title="جزئیات کاربر"
+        data={[{ title: "کاربران", link: "/users" }, { title: "جزئیات کاربر" }]}
+      />
       <Row>
         <Col xl="4" lg="5" xs={{ order: 1 }} md={{ order: 0, size: 5 }}>
-          <UserInfoCard user={user} />
+          <UserInfoCard user={user} isPending={isPending} />
         </Col>
         <Col xl="8" lg="7" xs={{ order: 0 }} md={{ order: 1, size: 7 }}>
-          <UserTabs active={active} toggleTab={toggleTab} userDetails={user} />
+          <UserTabs
+            active={active}
+            toggleTab={toggleTab}
+            userDetails={user}
+            isPending={isPending}
+          />
         </Col>
       </Row>
     </div>
   );
-  // : (
-  //   <Alert color="danger">
-  //     <h4 className="alert-heading">User not found</h4>
-  //     <div className="alert-body">
-  //       User with id: {id} doesn't exist. Check list of all Users:{" "}
-  //       <Link to="/apps/user/list">Users List</Link>
-  //     </div>
-  //   </Alert>
-  // );
 };
 export default UserDetailsPage;

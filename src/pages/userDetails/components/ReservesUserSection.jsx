@@ -13,7 +13,7 @@ import { Check, Eye, Trash2 } from "react-feather";
 import { Badge, Button } from "reactstrap";
 import UserProjectsList from "../view/UserProjectsList";
 
-const ReservesUserSection = ({ userDetails }) => {
+const ReservesUserSection = ({ userDetails , isPending }) => {
   const userCourseReserves = userDetails?.courseReserve.toSorted(
     (a, b) => new Date(a.insertDate) - new Date(b.insertDate),
   );
@@ -33,7 +33,7 @@ const ReservesUserSection = ({ userDetails }) => {
     gcTime: 1000 * 60 * 20,
   });
 
-  console.log("courseGroupData : ", courseGroupData);
+  // console.log("courseGroupData : ", courseGroupData);
 
   const {
     mutate: reserveToCourse,
@@ -92,6 +92,7 @@ const ReservesUserSection = ({ userDetails }) => {
       },
     },
     {
+      sortable: true,
       name: "تاریخ رزرو",
       selector: (row) => dateConversion(row.reserverDate, "long"),
     },
@@ -124,8 +125,6 @@ const ReservesUserSection = ({ userDetails }) => {
                   studentId: row.userId,
                 });
               } else toast.error("مشکلی در تایید دوره پیش آمده !");
-
-              console.log(groups);
             }}
             disabled={
               row.accept ||
@@ -181,6 +180,7 @@ const ReservesUserSection = ({ userDetails }) => {
         title={"دوره های رزو شده"}
         columns={columns}
         data={userCourseReserves}
+        isPending={isPending}
       />
     </>
   );
