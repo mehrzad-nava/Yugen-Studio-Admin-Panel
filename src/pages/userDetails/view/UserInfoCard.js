@@ -47,9 +47,13 @@ const statusColors = {
 };
 
 const statusOptions = [
-  { value: "active", label: "Active" },
-  { value: "inactive", label: "Inactive" },
-  { value: "suspended", label: "Suspended" },
+  { value: true, label: "فعال" },
+  { value: false, label: "غیرفعال" },
+];
+
+const genderOptions = [
+  { value: true, label: "مرد" },
+  { value: false, label: "زن" },
 ];
 
 const countryOptions = [
@@ -84,9 +88,20 @@ const UserInfoCard = ({ user, isPending }) => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      username: user?.username,
-      lastName: user?.lName,
-      firstName: user?.fName,
+      username: "",
+      lastName: "",
+      firstName: "",
+      userAbout: "",
+      status: true,
+      gmail: "",
+      phoneNumber: "",
+      nationalCode: "",
+      birthDay: "",
+      telegramLink: "",
+      linkdinProfile: "",
+      homeAdderess: "",
+      recoveryEmail: "",
+      gender: null,
     },
   });
 
@@ -128,24 +143,25 @@ const UserInfoCard = ({ user, isPending }) => {
   };
 
   const onSubmit = (data) => {
-    if (Object.values(data).every((field) => field.length > 0)) {
-      setShow(false);
-    } else {
-      for (const key in data) {
-        if (data[key].length === 0) {
-          setError(key, {
-            type: "manual",
-          });
-        }
-      }
-    }
+    console.log(data);
   };
 
   const handleReset = () => {
     reset({
-      username: user?.userName,
-      lastName: user?.lName,
-      firstName: user?.fName,
+      username: user?.userName ?? "",
+      lastName: user?.lName ?? "",
+      firstName: user?.fName ?? "",
+      userAbout: user?.userAbout ?? "",
+      status: user?.active ?? true,
+      gmail: user?.gmail ?? "",
+      phoneNumber: user?.phoneNumber ?? "",
+      nationalCode: user?.nationalCode ?? "",
+      birthDay: user?.birthDay?.split("T")[0] ?? "",
+      telegramLink: user?.telegramLink ?? "",
+      linkdinProfile: user?.linkdinProfile ?? "",
+      homeAdderess: user?.homeAdderess ?? "",
+      recoveryEmail: user?.recoveryEmail ?? "",
+      gender: user?.gender ?? null,
     });
   };
 
@@ -264,8 +280,15 @@ const UserInfoCard = ({ user, isPending }) => {
             ) : null}
           </div>
           <div className="d-flex justify-content-center pt-2">
-            <Button color="primary" onClick={() => setShow(true)}>
-              Edit
+            <Button
+              color="primary"
+              disabled={isPending || !user}
+              onClick={() => {
+                handleReset();
+                setShow(true);
+              }}
+            >
+              ویرایش
             </Button>
             <Button
               className="ms-1"
@@ -273,7 +296,7 @@ const UserInfoCard = ({ user, isPending }) => {
               outline
               onClick={handleSuspendedClick}
             >
-              Suspended
+              بن کردن
             </Button>
           </div>
         </CardBody>
@@ -289,36 +312,32 @@ const UserInfoCard = ({ user, isPending }) => {
         ></ModalHeader>
         <ModalBody className="px-sm-5 pt-50 pb-5">
           <div className="text-center mb-2">
-            <h1 className="mb-1">Edit User Information</h1>
-            <p>Updating user details will receive a privacy audit.</p>
+            <h1 className="mb-1 font-bold">ویرایش اطلاعات کاربر</h1>
           </div>
           <Form onSubmit={handleSubmit(onSubmit)}>
             <Row className="gy-1 pt-75">
               <Col md={6} xs={12}>
                 <Label className="form-label" for="firstName">
-                  First Name
+                  نام
                 </Label>
                 <Controller
-                  defaultValue=""
                   control={control}
-                  id="firstName"
                   name="firstName"
                   render={({ field }) => (
                     <Input
                       {...field}
                       id="firstName"
-                      placeholder="John"
-                      invalid={errors.firstName && true}
+                      placeholder="نام"
+                      invalid={!!errors.firstName}
                     />
                   )}
                 />
               </Col>
               <Col md={6} xs={12}>
                 <Label className="form-label" for="lastName">
-                  Last Name
+                  نام خانوادگی
                 </Label>
                 <Controller
-                  defaultValue=""
                   control={control}
                   id="lastName"
                   name="lastName"
@@ -334,10 +353,9 @@ const UserInfoCard = ({ user, isPending }) => {
               </Col>
               <Col xs={12}>
                 <Label className="form-label" for="username">
-                  Username
+                  نام کاربری
                 </Label>
                 <Controller
-                  defaultValue=""
                   control={control}
                   id="username"
                   name="username"
@@ -351,102 +369,214 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
-                <Label className="form-label" for="billing-email">
-                  Billing Email
+              <Col xs={12}>
+                <Label className="form-label" for="userAbout">
+                  درباره من
                 </Label>
-                <Input
-                  type="email"
-                  id="billing-email"
-                  defaultValue={user?.gmail}
-                  placeholder="example@domain.com"
+                <Controller
+                  control={control}
+                  id="userAbout"
+                  name="userAbout"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="userAbout"
+                      type="textarea"
+                      rows={2}
+                      placeholder="john.doe.007"
+                      invalid={errors.userAbout && true}
+                    />
+                  )}
+                />
+              </Col>
+              <Col xs={12}>
+                <Label className="form-label" for="gmail">
+                  ایمیل
+                </Label>
+                <Controller
+                  control={control}
+                  name="gmail"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="gmail"
+                      type="email"
+                      placeholder="ایمیل"
+                      invalid={!!errors.gmail}
+                    />
+                  )}
                 />
               </Col>
               <Col md={6} xs={12}>
                 <Label className="form-label" for="status">
-                  Status:
+                  وضعیت:
                 </Label>
-                <Select
-                  id="status"
-                  isClearable={false}
-                  className="react-select"
-                  classNamePrefix="select"
-                  options={statusOptions}
-                  theme={selectThemeColors}
-                  defaultValue={
-                    statusOptions[
-                      statusOptions.findIndex((i) => i.value === user?.active)
-                    ]
-                  }
+                <Controller
+                  name="status"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      id="status"
+                      isClearable={false}
+                      className="react-select"
+                      classNamePrefix="select"
+                      options={statusOptions}
+                      theme={selectThemeColors}
+                      value={statusOptions.find(
+                        (option) => option.value === field.value,
+                      )}
+                      onChange={(option) => field.onChange(option.value)}
+                    />
+                  )}
                 />
               </Col>
               <Col md={6} xs={12}>
-                <Label className="form-label" for="contact">
-                  Contact
+                <Label className="form-label" for="gender">
+                  جنسیت
                 </Label>
-                <Input
-                  id="contact"
-                  defaultValue={user?.gmail}
-                  placeholder="+1 609 933 4422"
+                <Controller
+                  name="gender"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      inputId="gender"
+                      isClearable={false}
+                      className="react-select"
+                      classNamePrefix="select"
+                      options={genderOptions}
+                      theme={selectThemeColors}
+                      value={genderOptions.find(
+                        (option) => option.value === field.value,
+                      )}
+                      onChange={(option) => field.onChange(option.value)}
+                    />
+                  )}
                 />
               </Col>
               <Col md={6} xs={12}>
-                <Label className="form-label" for="language">
-                  language
+                <Label className="form-label" for="phoneNumber">
+                  شماره تلفن
                 </Label>
-                <Select
-                  id="language"
-                  isClearable={false}
-                  className="react-select"
-                  classNamePrefix="select"
-                  options={languageOptions}
-                  theme={selectThemeColors}
-                  defaultValue={languageOptions[0]}
+                <Controller
+                  control={control}
+                  name="phoneNumber"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="phoneNumber"
+                      type="tel"
+                      placeholder="شماره تلفن"
+                      invalid={!!errors.phoneNumber}
+                    />
+                  )}
                 />
               </Col>
               <Col md={6} xs={12}>
-                <Label className="form-label" for="country">
-                  Country
+                <Label className="form-label" for="nationalCode">
+                  کد ملی
                 </Label>
-                <Select
-                  id="country"
-                  isClearable={false}
-                  className="react-select"
-                  classNamePrefix="select"
-                  options={countryOptions}
-                  theme={selectThemeColors}
-                  defaultValue={countryOptions[0]}
+                <Controller
+                  control={control}
+                  name="nationalCode"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="nationalCode"
+                      placeholder="کد ملی"
+                      invalid={!!errors.nationalCode}
+                    />
+                  )}
+                />
+              </Col>
+              <Col md={6} xs={12}>
+                <Label className="form-label" for="birthDay">
+                  تاریخ تولد
+                </Label>
+                <Controller
+                  control={control}
+                  name="birthDay"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="birthDay"
+                      type="date"
+                      invalid={!!errors.birthDay}
+                    />
+                  )}
+                />
+              </Col>
+              <Col md={6} xs={12}>
+                <Label className="form-label" for="telegramLink">
+                  آیدی تلگرام
+                </Label>
+                <Controller
+                  control={control}
+                  name="telegramLink"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="telegramLink"
+                      placeholder="آیدی تلگرام"
+                      invalid={!!errors.telegramLink}
+                    />
+                  )}
+                />
+              </Col>
+              <Col md={6} xs={12}>
+                <Label className="form-label" for="linkdinProfile">
+                  لینکدین
+                </Label>
+                <Controller
+                  control={control}
+                  name="linkdinProfile"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="linkdinProfile"
+                      placeholder="لینک لینکدین"
+                      invalid={!!errors.linkdinProfile}
+                    />
+                  )}
+                />
+              </Col>
+              <Col md={6} xs={12}>
+                <Label className="form-label" for="recoveryEmail">
+                  ایمیل بازیابی
+                </Label>
+                <Controller
+                  control={control}
+                  name="recoveryEmail"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="recoveryEmail"
+                      type="email"
+                      placeholder="ایمیل بازیابی"
+                      invalid={!!errors.recoveryEmail}
+                    />
+                  )}
                 />
               </Col>
               <Col xs={12}>
-                <div className="d-flex align-items-center mt-1">
-                  <div className="form-switch">
+                <Label className="form-label" for="homeAdderess">
+                  آدرس محل سکونت
+                </Label>
+                <Controller
+                  control={control}
+                  name="homeAdderess"
+                  render={({ field }) => (
                     <Input
-                      type="switch"
-                      defaultChecked
-                      id="billing-switch"
-                      name="billing-switch"
+                      {...field}
+                      id="homeAdderess"
+                      type="textarea"
+                      rows={2}
+                      placeholder="آدرس محل سکونت"
+                      invalid={!!errors.homeAdderess}
                     />
-                    <Label
-                      className="form-check-label"
-                      htmlFor="billing-switch"
-                    >
-                      <span className="switch-icon-left">
-                        <Check size={14} />
-                      </span>
-                      <span className="switch-icon-right">
-                        <X size={14} />
-                      </span>
-                    </Label>
-                  </div>
-                  <Label
-                    className="form-check-label fw-bolder"
-                    for="billing-switch"
-                  >
-                    Use as a billing address?
-                  </Label>
-                </div>
+                  )}
+                />
               </Col>
+
               <Col xs={12} className="text-center mt-2 pt-50">
                 <Button type="submit" className="me-1" color="primary">
                   Submit
