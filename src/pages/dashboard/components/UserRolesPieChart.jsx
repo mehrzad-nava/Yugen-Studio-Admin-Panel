@@ -2,14 +2,10 @@ import Chart from "react-apexcharts";
 import { useTranslation } from "react-i18next";
 import { Card, CardBody, CardTitle, CardHeader } from "reactstrap";
 
-const UserRolesPieChart = ({ series = [0, 0, 0, 0] }) => {
+const UserRolesPieChart = ({ series = [0, 0, 0, 0], isDark, colors }) => {
   const { t } = useTranslation();
-  const colors = {
-    primary: "#7367F0",
-    success: "#28C76F",
-    danger: "#EA5455",
-    warning: "#FF9F43",
-  };
+
+  const textColor = isDark ? "#b4b7bd" : "#6e6b7b";
 
   const options = {
     chart: {
@@ -26,18 +22,38 @@ const UserRolesPieChart = ({ series = [0, 0, 0, 0] }) => {
       fontFamily: "inherit",
       show: true,
       position: "bottom",
+      labels: {
+        colors: textColor,
+      },
+      markers: {
+        strokeWidth: 0,
+        offsetX: -2,
+        offsetY: 0,
+      },
     },
     stroke: { width: 0 },
-    colors: [colors.primary, colors.warning, colors.success, colors.danger],
+    colors: [
+      colors.primary.main,
+      colors.warning.main,
+      colors.success.main,
+      colors.danger.main,
+    ],
     plotOptions: {
       pie: {
         donut: {
           labels: {
             show: true,
+            name: {
+              color: textColor,
+            },
+            value: {
+              color: textColor,
+            },
             total: {
               show: true,
               showAlways: true,
               label: t("Total Roles"),
+              color: textColor,
               formatter: () =>
                 series.reduce((total, count) => total + count, 0),
             },
@@ -52,7 +68,6 @@ const UserRolesPieChart = ({ series = [0, 0, 0, 0] }) => {
       <CardHeader className="align-items-end">
         <CardTitle tag="h4">{t("User Role Distribution")}</CardTitle>
       </CardHeader>
-
       <CardBody>
         <Chart options={options} series={series} type="donut" height={300} />
       </CardBody>
