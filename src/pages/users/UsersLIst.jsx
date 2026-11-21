@@ -1,22 +1,17 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useUsers } from "../../hooks/useUsers";
-import UsersTable from "./UsersTable";
-
 import "@styles/react/apps/app-users.scss";
-import { Breadcrumb, BreadcrumbItem, Input } from "reactstrap";
-import { Link } from "react-router-dom";
 import BreadCrumbs from "../../@core/components/breadcrumbs";
-import { useFilterParams } from "../../hooks/useFilterParams";
-// import ResponsivePaginationComponent from "react-responsive-pagination";
 import PaginationComponent from "../../common/components/pagination/PaginationComponent";
 import { getPageItems } from "../../utility/utils/getPageItems";
 import SearchInput from "../../common/components/search/SearchInput";
+import { columns } from "./columns";
+import ListTable from "../../common/components/tabels/ListTable";
 
 const UsersList = () => {
-  const { get } = useFilterParams();
   const [search, setSearch] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
 
-  const pageNumber = Number(get("PageNumber")) || 1;
   const rowsOfPage = 10;
 
   const { data: users, isPending } = useUsers({
@@ -49,14 +44,25 @@ const UsersList = () => {
       <BreadCrumbs title="مدیریت کاربران" data={[{ title: "کاربران" }]} />
 
       <SearchInput
-        onSearch={setSearch}
+        onSearch={(value) => {
+          setSearch(value);
+          setPageNumber(1);
+        }}
         placeholder="جستجوی کاربران..."
         delay={500}
       />
 
-      <UsersTable users={userListByPage} isPending={isPending} />
+      <ListTable
+        columns={columns}
+        users={userListByPage}
+        isPending={isPending}
+      />
 
-      <PaginationComponent total={pageCount} pageNumber={pageNumber} />
+      <PaginationComponent
+        total={pageCount}
+        pageNumber={pageNumber}
+        onPageChange={setPageNumber}
+      />
     </div>
   );
 };

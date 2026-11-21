@@ -1,4 +1,4 @@
-import { Home, User } from "react-feather";
+import { BookOpen, Home, User } from "react-feather";
 
 export default [
   {
@@ -12,5 +12,11 @@ export default [
     title: "Users",
     icon: <User size={20} />,
     navLink: "/users",
+  },
+  {
+    id: "corsePage",
+    title: "Courses",
+    icon: <BookOpen size={20} />,
+    navLink: "/courses",
   },
 ];

@@ -1,12 +1,9 @@
 import DataTable from "react-data-table-component";
-import { Card, Spinner } from "reactstrap";
 import { ChevronDown } from "react-feather";
-
-import { columns } from "./columns";
-
+import { Card, Spinner } from "reactstrap";
 import "@styles/react/libs/tables/react-dataTable-component.scss";
 
-const UsersTable = ({ users = [], isPending = false }) => {
+const ListTable = ({columns=[] , users = [], isPending = false }) => {
   return (
     <Card className="overflow-hidden">
       <div className="react-dataTable">
@@ -28,5 +25,4 @@ const UsersTable = ({ users = [], isPending = false }) => {
     </Card>
   );
 };
-
-export default UsersTable;
+export default ListTable;

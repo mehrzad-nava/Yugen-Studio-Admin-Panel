@@ -30,14 +30,14 @@ const UserCommentSection = () => {
     mutationFn: acceptCourseComment,
 
     onSuccess: (response) => {
-      toast.success(response?.data?.message, "کامنت تایید شد");
+      toast.success(response?.data?.message || "کامنت تایید شد");
       queryClient.invalidateQueries({
         queryKey: ["user", "comments", userId, commentFilterForRec],
       });
     },
 
     onError: (error) => {
-      toast.success(error?.response?.data?.message, "تایید ناموفق");
+      toast.success(error?.response?.data?.message || "تایید ناموفق");
     },
   });
 
@@ -125,27 +125,6 @@ const UserCommentSection = () => {
         <div className="d-flex align-items-center gap-1">
           <Button
             onClick={() => {
-              acceptComment(row.commentId);
-            }}
-            disabled={
-              row.accept ||
-              (isPendingAcceptComment && acseptId === row.commentId)
-            }
-            color="success"
-            outline
-            size="sm"
-            className={`btn-icon ${
-              isPendingAcceptComment && acseptId === row.commentId
-                ? "opacity-25"
-                : ""
-            }`}
-            title="تایید کامنت"
-          >
-            <Check size={16} />
-          </Button>
-
-          <Button
-            onClick={() => {
               setSelectedComment(row);
               toggleShowModal();
             }}
@@ -157,6 +136,28 @@ const UserCommentSection = () => {
           >
             <Eye size={16} />
           </Button>
+          {!row.accept && (
+            <Button
+              onClick={() => {
+                acceptComment(row.commentId);
+              }}
+              disabled={
+                row.accept ||
+                (isPendingAcceptComment && acseptId === row.commentId)
+              }
+              color="success"
+              outline
+              size="sm"
+              className={`btn-icon ${
+                isPendingAcceptComment && acseptId === row.commentId
+                  ? "opacity-25"
+                  : ""
+              }`}
+              title="تایید کامنت"
+            >
+              <Check size={16} />
+            </Button>
+          )}
           <Button
             onClick={() => {
               deleteComment(row.commentId);
@@ -187,11 +188,18 @@ const UserCommentSection = () => {
         data={userCommnets}
         isPending={isPending}
       />
-
       <ShowDetailInfoCommentModal
         open={showModal}
         toggle={toggleShowModal}
         comment={selectedComment}
+        courseTitle={selectedComment?.courseTitle}
+        commentTitle={selectedComment?.commentTitle}
+        describe={selectedComment?.describe}
+        insertDate={selectedComment?.insertDate}
+        accept={selectedComment?.accept}
+        likeCount={selectedComment?.likeCount}
+        disslikeCount={selectedComment?.disslikeCount}
+        replyCount={selectedComment?.replyCount}
       />
     </>
   );
