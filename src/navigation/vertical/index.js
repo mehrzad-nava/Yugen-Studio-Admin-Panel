@@ -1,4 +1,4 @@
-import { Home, User } from "react-feather";
+import { BookOpen, Circle, Home, User } from "react-feather";
 
 export default [
   {
@@ -12,5 +12,24 @@ export default [
     title: "Users",
     icon: <User size={20} />,
     navLink: "/users",
+  },
+  {
+    id: "corsePage",
+    title: "مدیریت دوره ها",
+    icon: <BookOpen size={20} />,
+    children: [
+      {
+        id: "corseListPage",
+        title: "List",
+        icon: <Circle size={12} />,
+        navLink: "/courses/list",
+      },
+      {
+        id: "corseDetailPage",
+        title: "Detail",
+        icon: <Circle size={12} />,
+        navLink: "courses/details",
+      },
+    ],
   },
 ];

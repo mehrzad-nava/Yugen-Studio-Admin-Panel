@@ -6,14 +6,14 @@ import {
   sendReserveToCourse,
 } from "../../../core/services/course/course.service";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { Check, Eye, Trash2 } from "react-feather";
 
 import { Badge, Button } from "reactstrap";
 import UserProjectsList from "../view/UserProjectsList";
 
-const ReservesUserSection = ({ userDetails , isPending }) => {
+const ReservesUserSection = ({ userDetails, isPending }) => {
   const userCourseReserves = userDetails?.courseReserve.toSorted(
     (a, b) => new Date(a.insertDate) - new Date(b.insertDate),
   );
@@ -32,8 +32,6 @@ const ReservesUserSection = ({ userDetails , isPending }) => {
     staleTime: 1000 * 60 * 10,
     gcTime: 1000 * 60 * 20,
   });
-
-  // console.log("courseGroupData : ", courseGroupData);
 
   const {
     mutate: reserveToCourse,
@@ -111,6 +109,17 @@ const ReservesUserSection = ({ userDetails , isPending }) => {
       cell: (row) => (
         <div className="d-flex align-items-center gap-1">
           <Button
+            tag={Link}
+            to={`/courses/details/${row.courseId}`}
+            color="primary"
+            outline
+            size="sm"
+            className="btn-icon"
+            title="مشاهده جزئیات دوره"
+          >
+            <Eye size={16} />
+          </Button>
+          <Button
             onClick={() => {
               const groups = courseGroupData?.filter(
                 (group) => group.CourseId === row.courseId,
@@ -142,16 +151,6 @@ const ReservesUserSection = ({ userDetails , isPending }) => {
             title="تایید رزرو"
           >
             <Check size={16} />
-          </Button>
-
-          <Button
-            color="primary"
-            outline
-            size="sm"
-            className="btn-icon"
-            title="مشاهده جزئیات"
-          >
-            <Eye size={16} />
           </Button>
 
           <Button

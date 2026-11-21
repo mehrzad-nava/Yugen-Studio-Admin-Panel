@@ -13,6 +13,8 @@ import PublicRoute from "@components/routes/PublicRoute";
 // ** Utils
 import { isObjEmpty } from "@utils";
 import PrivateRoute from "../../@core/components/routes/PrivateRoute";
+import CourseListPage from "../../pages/courses/course-list/CourseListPage";
+import CourseDetailPage from "../../pages/courses/course-details/CourseDetailPage";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -59,6 +61,18 @@ const Routes = [
   {
     path: "/users/details/:id",
     element: <UserDetailsPage />,
+  },
+  {
+    path: "/courses",
+    element: <Navigate to="/courses/list" replace />,
+  },
+  {
+    path: "/courses/list",
+    element: <CourseListPage />,
+  },
+  {
+    path: "/courses/details/:id",
+    element: <CourseDetailPage />,
   },
   {
     path: "/login",

@@ -6,7 +6,6 @@ import { Nav, NavItem, NavLink, TabContent, TabPane } from "reactstrap";
 
 // ** Icons Imports
 import {
-
   Book,
   MessageSquare,
 } from "react-feather";

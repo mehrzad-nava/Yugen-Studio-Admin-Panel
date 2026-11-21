@@ -1,15 +1,20 @@
-import {
-  Badge,
-  Button,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-} from "reactstrap";
+import { Badge, Modal, ModalBody, ModalHeader } from "reactstrap";
 import { dateConversion } from "../../../utility/utils/dateConversion";
 import { BookOpen, MessageCircle, ThumbsDown, ThumbsUp } from "react-feather";
 
-const ShowDetailInfoCommentModal = ({ open, toggle, comment }) => {
+const ShowDetailInfoCommentModal = ({
+  open,
+  toggle,
+  comment,
+  courseTitle,
+  commentTitle = "",
+  describe = "",
+  insertDate = "",
+  accept = "",
+  likeCount,
+  disslikeCount,
+  replyCount,
+}) => {
   return (
     <Modal isOpen={open} toggle={toggle} centered scrollable size="lg">
       <ModalHeader toggle={toggle}>جزئیات کامنت</ModalHeader>
@@ -21,52 +26,63 @@ const ShowDetailInfoCommentModal = ({ open, toggle, comment }) => {
               <div className="bg-light-primary rounded p-1">
                 <BookOpen size={22} />
               </div>
-
               <div className="flex-grow-1">
-                <h5 className="mb-25">{comment.courseTitle}</h5>
-
-                <small className="text-muted">
-                  {dateConversion(comment.insertDate, "long")}
-                </small>
+                {courseTitle != null && (
+                  <h5 className="mb-25">{courseTitle}</h5>
+                )}
+                {insertDate && (
+                  <small className="text-muted">
+                    {dateConversion(insertDate, "long")}
+                  </small>
+                )}
               </div>
-
-              <Badge color={comment.accept ? "light-success" : "light-danger"}>
-                {comment.accept ? "تایید شده" : "تایید نشده"}
-              </Badge>
+              {accept !== "" && (
+                <Badge color={accept ? "light-success" : "light-danger"}>
+                  {accept ? "تایید شده" : "تایید نشده"}
+                </Badge>
+              )}
             </div>
 
             <hr />
 
             <small className="text-muted fw-bold">عنوان کامنت</small>
-            <h5 className="mt-50 mb-2 text-dark fw-bold">{comment.commentTitle}</h5>
-
+            <h5 className="mt-50 mb-2 text-dark fw-bold">{commentTitle}</h5>
             <small className="text-muted fw-bold">متن کامنت</small>
-            <p className="mt-50 text-dark ">{comment.describe}</p>
+            <p className="mt-50 text-dark">{describe}</p>
 
-            <hr />
+            {(likeCount != null ||
+              disslikeCount != null ||
+              replyCount != null) && (
+              <>
+                <hr />
 
-            <div className="d-flex align-items-center gap-2">
-              <div className="d-flex align-items-center gap-50">
-                <ThumbsUp size={18} className="text-success" />
-                {comment.likeCount}
-              </div>
-
-              <div className="d-flex align-items-center gap-50">
-                <ThumbsDown size={18} className="text-danger" />
-                {comment.disslikeCount}
-              </div>
-
-              <div className="d-flex align-items-center gap-50">
-                <MessageCircle size={18} />
-                {comment.replyCount}
-              </div>
-            </div>
+                <div className="d-flex align-items-center gap-2">
+                  {likeCount != null && (
+                    <div className="d-flex align-items-center gap-50">
+                      <ThumbsUp size={18} className="text-success" />
+                      {likeCount}
+                    </div>
+                  )}
+                  {disslikeCount != null && (
+                    <div className="d-flex align-items-center gap-50">
+                      <ThumbsDown size={18} className="text-danger" />
+                      {disslikeCount}
+                    </div>
+                  )}
+                  {replyCount != null && (
+                    <div className="d-flex align-items-center gap-50">
+                      <MessageCircle size={18} />
+                      {replyCount}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
           </>
         )}
       </ModalBody>
-
-      {/* <ModalFooter></ModalFooter> */}
     </Modal>
   );
 };
+
 export default ShowDetailInfoCommentModal;
