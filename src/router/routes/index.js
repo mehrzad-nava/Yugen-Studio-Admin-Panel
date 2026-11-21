@@ -15,6 +15,7 @@ import { isObjEmpty } from "@utils";
 import PrivateRoute from "../../@core/components/routes/PrivateRoute";
 import CourseListPage from "../../pages/courses/course-list/CourseListPage";
 import CourseDetailPage from "../../pages/courses/course-details/CourseDetailPage";
+import BlogsPageList from "../../pages/blogs/BlogsPageList";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -73,6 +74,14 @@ const Routes = [
   {
     path: "/courses/details/:id",
     element: <CourseDetailPage />,
+  },
+  {
+    path: "/blogs",
+    element: <Navigate to="/blogs/list" replace />,
+  },
+  {
+    path: "/blogs/list",
+    element: <BlogsPageList />,
   },
   {
     path: "/login",
