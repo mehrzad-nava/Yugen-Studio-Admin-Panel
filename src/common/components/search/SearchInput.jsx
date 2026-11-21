@@ -5,7 +5,7 @@ import { useDebouncedCallback } from "use-debounce";
 const SearchInput = ({ onSearch, placeholder = "جستجو...", delay = 700 }) => {
   const [inputValue, setInputValue] = useState("");
 
-  const debounced = useDebouncedCallback(onSearch, delay);
+  // const debounced = useDebouncedCallback(onSearch, delay);
 
   useEffect(() => {
     return () => debounced.cancel();

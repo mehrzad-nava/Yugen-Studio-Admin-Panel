@@ -2,12 +2,10 @@ import Chart from "react-apexcharts";
 import { useTranslation } from "react-i18next";
 import { Card, CardBody, CardTitle, CardHeader } from "reactstrap";
 
-const UserStats = ({ series }) => {
+const UserStats = ({ series, colors, isDark }) => {
   const { t } = useTranslation();
-  const colors = {
-    primary: "#7367F0",
-    success: "#28C76F",
-  };
+  const textColor = isDark ? "#b4b7bd" : "#6e6b7b";
+  const trackColor = isDark ? "#3B4253" : "#EBE9F1";
 
   const options = {
     labels: [t("Active Users"), t("Profile Completion")],
@@ -20,24 +18,27 @@ const UserStats = ({ series }) => {
         track: {
           strokeWidth: "100%",
           margin: 5,
+          background: trackColor,
         },
         dataLabels: {
           value: {
             fontSize: "1rem",
             fontWeight: "500",
             offsetY: 5,
+            color: textColor,
           },
           total: {
             show: true,
             label: t("Metrics"),
             fontSize: "1.286rem",
             fontWeight: "500",
+            color: textColor,
             formatter: () => t("Users"),
           },
         },
       },
     },
-    colors: [colors.primary, colors.success],
+    colors: [colors.primary.main, colors.success.main],
     stroke: {
       lineCap: "butt",
     },
@@ -47,6 +48,11 @@ const UserStats = ({ series }) => {
       position: "bottom",
       labels: {
         useSeriesColors: true,
+      },
+      markers: {
+        strokeWidth: 0,
+        offsetX: -2,
+        offsetY: -1,
       },
     },
     chart: {

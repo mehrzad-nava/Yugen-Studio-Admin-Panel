@@ -10,7 +10,7 @@ import {
   CardHeader,
 } from "reactstrap";
 
-const ReserveStats = ({ data }) => {
+const ReserveStats = ({ data, isDark, colors }) => {
   const { t } = useTranslation();
   const total = data?.allReserve ?? 0;
   const accepted = data?.allReserveAccept ?? 0;
@@ -18,10 +18,8 @@ const ReserveStats = ({ data }) => {
 
   const acceptPercent = total ? (accepted / total) * 100 : 0;
 
-  const colors = {
-    primary: "#7367F0",
-    danger: "#EA5455",
-  };
+  const textColor = isDark ? "#b4b7bd" : "#6e6b7b";
+  const trackColor = isDark ? "#3B4253" : "#EBE9F1";
 
   const options = {
     chart: {
@@ -37,7 +35,7 @@ const ReserveStats = ({ data }) => {
           size: "65%",
         },
         track: {
-          background: "#fff",
+          background: trackColor,
           strokeWidth: "100%",
         },
         dataLabels: {
@@ -50,19 +48,19 @@ const ReserveStats = ({ data }) => {
             offsetY: 15,
             fontFamily: "inherit",
             fontSize: "1.714rem",
-            // formatter: (value) => `${Number(value.toFixed(1))}%`,
+            color: textColor,
           },
         },
       },
     },
-    colors: [colors.danger],
+    colors: [colors.danger.main],
     fill: {
       type: "gradient",
       gradient: {
         shade: "dark",
         type: "horizontal",
         shadeIntensity: 0.5,
-        gradientToColors: [colors.primary],
+        gradientToColors: [colors.primary.main],
         inverseColors: true,
         opacityFrom: 1,
         opacityTo: 1,
@@ -85,7 +83,7 @@ const ReserveStats = ({ data }) => {
 
       <CardBody>
         <Row>
-          <Col sm="2" className="d-flex flex-column flex-wrap text-center">
+          <Col sm="2" className="d-flex flex-column flex-wrap text-center text-body">
             <h1 className="font-large-2 fw-bolder mt-2 mb-0">{total}</h1>
             <CardText>{t("Total Reservations")}</CardText>
           </Col>
@@ -101,7 +99,7 @@ const ReserveStats = ({ data }) => {
           </Col>
         </Row>
 
-        <div className="d-flex justify-content-between mt-1">
+        <div className="d-flex justify-content-between mt-1 text-body">
           <div className="text-center">
             <CardText className="mb-50">{t("Not Accepted")}</CardText>
             <span className="font-large-1 fw-bold">{notAccepted}</span>

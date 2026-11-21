@@ -32,7 +32,7 @@ const StatsHorizontal = ({
               </h2>
             )}
 
-            <p className="card-text">{statTitle}</p>
+            <p className="card-text text-body">{statTitle}</p>
           </div>
           <div
             className={`avatar avatar-stats p-50 m-0 ${

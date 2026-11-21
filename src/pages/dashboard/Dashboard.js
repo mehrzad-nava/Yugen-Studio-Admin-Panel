@@ -6,7 +6,10 @@ import { useUsers } from "../../hooks/useUsers";
 import { useTeachers } from "../../hooks/useTeachers";
 import { useCourses } from "../../hooks/useCourses";
 import { useQuery } from "@tanstack/react-query";
-import { getDashboardData } from "../../core/services/dashboard/dashboard.service";
+import {
+  getDashboardData,
+  getTechnologyReport,
+} from "../../core/services/dashboard/dashboard.service";
 import { formatPrice } from "../../utility/utils/formatPrice";
 import UserStats from "./components/UserStats";
 import UserRolesPieChart from "./components/UserRolesPieChart";
@@ -14,6 +17,11 @@ import ReserveStats from "./components/ReserveStats";
 import CourseStats from "./components/CourseStats";
 import ChartLoading from "./components/ChartLoading";
 import { useTranslation } from "react-i18next";
+import TechColumnChart from "./components/TechColumnChart";
+import { useContext } from "react";
+import { useSelector } from "react-redux";
+import { ThemeColors } from "../../utility/context/ThemeColors";
+import ChartError from "./components/ChartError";
 
 const Dashboard = () => {
   const { t } = useTranslation();
@@ -23,6 +31,12 @@ const Dashboard = () => {
   const dashboardQuery = useQuery({
     queryFn: getDashboardData,
     queryKey: ["dashboard", "details"],
+    select: (response) => response.data,
+  });
+
+  const technologyQuery = useQuery({
+    queryFn: getTechnologyReport,
+    queryKey: ["dashboard", "technology"],
     select: (response) => response.data,
   });
 
@@ -39,9 +53,6 @@ const Dashboard = () => {
   const roleSeries = roleQueries.map((query) => query.data?.totalCount ?? 0);
 
   const queries = [users, teachers, courses, dashboardQuery];
-
-  // const isPending = queries.some((query) => query.isPending);
-  // const isError = queries.some((query) => query.isError);
   const dataLoaded = queries.every((query) => query.isSuccess);
 
   const totalUsers = users.data?.totalCount ?? 0;
@@ -64,6 +75,10 @@ const Dashboard = () => {
   ).length;
 
   const courseSeries = [activeCourses, inactiveCourses, expiredCourses];
+
+  const { colors } = useContext(ThemeColors);
+  const skin = useSelector((state) => state.layout.skin);
+  const isDark = skin === "dark";
 
   return (
     <div>
@@ -113,15 +128,26 @@ const Dashboard = () => {
       </Row>
       <Row>
         <Col xs={12} lg={6}>
-          <UserStats series={[100, 42]} />
+          <UserStats series={[100, 42]} colors={colors} isDark={isDark} />
         </Col>
         <Col xs={12} lg={6}>
           {isRolesPending ? (
             <ChartLoading />
           ) : isRolesError ? (
-            <Alert color="danger">{t("Error fetching data")}</Alert>
+            <ChartError
+              message={t("Error fetching user roles")}
+              onRetry={() =>
+                roleQueries
+                  .filter((query) => query.isError)
+                  .forEach((query) => query.refetch())
+              }
+            />
           ) : (
-            <UserRolesPieChart series={roleSeries} />
+            <UserRolesPieChart
+              series={roleSeries}
+              isDark={isDark}
+              colors={colors}
+            />
           )}
         </Col>
       </Row>
@@ -130,11 +156,15 @@ const Dashboard = () => {
           {courses.isPending ? (
             <ChartLoading />
           ) : courses.isError ? (
-            <Alert color="danger">{t("Error fetching courses")}</Alert>
+            <ChartError
+              message={t("Error fetching courses")}
+              onRetry={courses.refetch}
+            />
           ) : (
             <CourseStats
               series={courseSeries}
               totalCount={courses.data?.totalCount}
+              isDark={isDark}
             />
           )}
         </Col>
@@ -142,10 +172,32 @@ const Dashboard = () => {
           {dashboardQuery.isPending ? (
             <ChartLoading />
           ) : dashboardQuery.isError ? (
-            <Alert color="danger">{t("Error fetching reservations")}</Alert>
+            <ChartError
+              message={t("Error fetching reservations")}
+              onRetry={dashboardQuery.refetch}
+            />
           ) : (
-            <ReserveStats data={dashboardQuery.data} />
+            <ReserveStats
+              data={dashboardQuery.data}
+              isDark={isDark}
+              colors={colors}
+            />
           )}
+        </Col>
+      </Row>
+      <Row>
+        <Col xs={12} lg={6}>
+          {technologyQuery.isError ? (
+            <ChartError
+              message={t("Error fetching technologies")}
+              onRetry={technologyQuery.refetch}
+            />
+          ) : (
+            <TechColumnChart data={technologyQuery?.data} isDark={isDark} />
+          )}
+        </Col>
+        <Col xs={12} lg={6}>
+          {/* <TechColumnChart data={technologyQuery?.data} /> */}
         </Col>
       </Row>
     </div>
