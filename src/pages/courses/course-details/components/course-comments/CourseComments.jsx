@@ -31,7 +31,7 @@ const CourseComments = () => {
     <>
       <ListTable
         columns={columns}
-        users={ListByPage ?? []}
+        data={ListByPage ?? []}
         isPending={isPending}
       />
 

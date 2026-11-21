@@ -30,7 +30,7 @@ const CourseReserves = () => {
   });
   return (
     <>
-      <ListTable columns={columns} users={ListByPage} isPending={isPending} />
+      <ListTable columns={columns} data={ListByPage} isPending={isPending} />
       <PaginationComponent
         total={pageCount}
         pageNumber={PageNumber}

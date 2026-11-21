@@ -3,13 +3,13 @@ import { ChevronDown } from "react-feather";
 import { Card, Spinner } from "reactstrap";
 import "@styles/react/libs/tables/react-dataTable-component.scss";
 
-const ListTable = ({columns=[] , users = [], isPending = false }) => {
+const ListTable = ({columns=[] , data = [], isPending = false }) => {
   return (
     <Card className="overflow-hidden">
       <div className="react-dataTable">
         <DataTable
           columns={columns}
-          data={users}
+          data={data}
           responsive
           sortIcon={<ChevronDown size={14} />}
           progressPending={isPending}

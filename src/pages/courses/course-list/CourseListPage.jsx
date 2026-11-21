@@ -44,6 +44,7 @@ const CourseListPage = () => {
     pageNumber: PageNumber,
     rowsOfPage: RowsOfPage,
   });
+  
 
   return (
     <div className="app-user-list">
@@ -61,7 +62,7 @@ const CourseListPage = () => {
       />
       <ListTable
         columns={columns}
-        users={courseListByPage}
+        data={courseListByPage}
         isPending={isPending}
       />
       <PaginationComponent
