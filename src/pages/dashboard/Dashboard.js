@@ -186,7 +186,6 @@ const Dashboard = () => {
         </Col>
       </Row>
       <Row>
-        <Col xs={12} lg={6}>
           {technologyQuery.isError ? (
             <ChartError
               message={t("Error fetching technologies")}
@@ -195,10 +194,6 @@ const Dashboard = () => {
           ) : (
             <TechColumnChart data={technologyQuery?.data} isDark={isDark} />
           )}
-        </Col>
-        <Col xs={12} lg={6}>
-          {/* <TechColumnChart data={technologyQuery?.data} /> */}
-        </Col>
       </Row>
     </div>
   );

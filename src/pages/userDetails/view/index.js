@@ -12,10 +12,10 @@ import { Row, Col, Alert } from 'reactstrap'
 // ** User View Components
 import UserTabs from './Tabs'
 import PlanCard from './PlanCard'
-import UserInfoCard from './UserInfoCard'
 
 // ** Styles
 import '@styles/react/apps/app-users.scss'
+import UserInfoCard from '../components/user-info/UserInfoCard'
 
 const UserView = () => {
   // ** Store Vars

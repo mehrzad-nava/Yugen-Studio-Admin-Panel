@@ -4,6 +4,19 @@ import { BookOpen, Users, Star, ThumbsUp } from "react-feather";
 import { dateConversion } from "../../../../utility/utils/dateConversion";
 import { Link } from "react-router-dom";
 
+const InfoCardBtn = ({ color, text }) => {
+  return (
+    <Button
+      color={color}
+      className="w-100"
+      tag={Link}
+      // to={`/courses/edit/${detail?.courseId}`}
+    >
+      {text}
+    </Button>
+  );
+};
+
 const CourseInfoCard = ({ detail }) => {
   const courseImage = detail?.tumbImageAddress || detail?.imageAddress;
 
@@ -44,7 +57,7 @@ const CourseInfoCard = ({ detail }) => {
         </CardBody>
       </Card>
 
-      <Row className="mt-2 g-1">
+      <Row className="g-1 mb-0">
         <Col xs={4}>
           <Card className="border rounded text-center p-1">
             <Users
@@ -60,7 +73,7 @@ const CourseInfoCard = ({ detail }) => {
           <Card className="border rounded text-center p-1">
             <Star
               size={20}
-              className="text-muted mb-50  d-flex justify-content-center w-100"
+              className="text-muted mb-50 d-flex justify-content-center w-100"
             />
             <h6 className="text-muted mb-50">امتیاز دوره</h6>
             <h4 className="fw-bolder mb-0">
@@ -132,15 +145,11 @@ const CourseInfoCard = ({ detail }) => {
       </Card>
 
       <Card>
-        <CardBody className="d-flex flex-column gap-1">
-          <Button
-            color="primary"
-            className="w-100"
-            tag={Link}
-            to={`/courses/edit/${detail?.courseId}`}
-          >
-            ویرایش دوره
-          </Button>
+        <CardBody className="d-flex flex-column gap-2">
+          <InfoCardBtn color="primary" text="ویرایش دوره" />
+          <InfoCardBtn color="danger" text="غیرفعال" />
+          <InfoCardBtn color="info" text="تکنولوژزی و دسته‌بندی" />
+          <InfoCardBtn color="warning" text="وضعیت دوره" />
         </CardBody>
       </Card>
     </>

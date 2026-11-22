@@ -1,50 +1,9 @@
-// ** React Imports
-import { useState, Fragment } from "react";
-
-// ** Reactstrap Imports
-import {
-  Row,
-  Col,
-  Card,
-  Form,
-  CardBody,
-  Button,
-  Badge,
-  Modal,
-  Input,
-  Label,
-  ModalBody,
-  ModalHeader,
-  Spinner,
-} from "reactstrap";
-
-// ** Third Party Components
-import Swal from "sweetalert2";
+import { useEffect } from "react";
+import { Row, Col, Form, Button, Modal, Input, Label, ModalBody, ModalHeader } from "reactstrap";
 import Select from "react-select";
-import { Check, Briefcase, X } from "react-feather";
 import { useForm, Controller } from "react-hook-form";
-import withReactContent from "sweetalert2-react-content";
-
-// ** Custom Components
-import Avatar from "@components/avatar";
-
-// ** Utils
 import { selectThemeColors } from "@utils";
-
-// ** Styles
 import "@styles/react/libs/react-select/_react-select.scss";
-
-const roleColors = {
-  superadmin: "light-info",
-  admin: "light-danger",
-  teacher: "light-success",
-  student: "light-primary",
-};
-
-const statusColors = {
-  active: "light-success",
-  inactive: "light-secondary",
-};
 
 const statusOptions = [
   { value: true, label: "فعال" },
@@ -56,34 +15,10 @@ const genderOptions = [
   { value: false, label: "زن" },
 ];
 
-const countryOptions = [
-  { value: "uk", label: "UK" },
-  { value: "usa", label: "USA" },
-  { value: "france", label: "France" },
-  { value: "russia", label: "Russia" },
-  { value: "canada", label: "Canada" },
-];
-
-const languageOptions = [
-  { value: "english", label: "English" },
-  { value: "spanish", label: "Spanish" },
-  { value: "french", label: "French" },
-  { value: "german", label: "German" },
-  { value: "dutch", label: "Dutch" },
-];
-
-const MySwal = withReactContent(Swal);
-
-const UserInfoCard = ({ user, isPending }) => {
-  // ** State
-  const [show, setShow] = useState(false);
-  const userRolesLength = user?.roles.length;
-
-  // ** Hook
+const EditUserInfoModal = ({ user, isOpen, toggle }) => {
   const {
     reset,
     control,
-    setError,
     handleSubmit,
     formState: { errors },
   } = useForm({
@@ -105,47 +40,6 @@ const UserInfoCard = ({ user, isPending }) => {
     },
   });
 
-  // ** render user img
-  const renderUserImg = () => {
-    if (user !== null && user?.currentPictureAddress?.length) {
-      return (
-        <img
-          height="110"
-          width="110"
-          alt="user-avatar"
-          src={user?.currentPictureAddress}
-          className="img-fluid rounded mt-3 mb-2 object-fit-cover"
-        />
-      );
-    } else {
-      return (
-        <Avatar
-          initials
-          color={"light-primary"}
-          className="rounded mt-3 mb-2"
-          imgClassName="object-fit-cover"
-          content={
-            user?.fName && user?.lName ? `${user?.fName} ${user?.lName}` : ""
-          }
-          contentStyles={{
-            borderRadius: 0,
-            fontSize: "calc(48px)",
-            width: "100%",
-            height: "100%",
-          }}
-          style={{
-            height: "110px",
-            width: "110px",
-          }}
-        />
-      );
-    }
-  };
-
-  const onSubmit = (data) => {
-    console.log(data);
-  };
-
   const handleReset = () => {
     reset({
       username: user?.userName ?? "",
@@ -165,150 +59,23 @@ const UserInfoCard = ({ user, isPending }) => {
     });
   };
 
-  const handleSuspendedClick = () => {
-    return MySwal.fire({
-      title: "Are you sure?",
-      text: "You won't be able to revert user!",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonText: "Yes, Suspend user!",
-      customClass: {
-        confirmButton: "btn btn-primary",
-        cancelButton: "btn btn-outline-danger ms-1",
-      },
-      buttonsStyling: false,
-    }).then(function (result) {
-      if (result.value) {
-        MySwal.fire({
-          icon: "success",
-          title: "Suspended!",
-          text: "User has been suspended.",
-          customClass: {
-            confirmButton: "btn btn-success",
-          },
-        });
-      } else if (result.dismiss === MySwal.DismissReason.cancel) {
-        MySwal.fire({
-          title: "Cancelled",
-          text: "Cancelled Suspension :)",
-          icon: "error",
-          customClass: {
-            confirmButton: "btn btn-success",
-          },
-        });
-      }
-    });
+  useEffect(() => {
+    if (isOpen) handleReset();
+  }, [isOpen, user, reset]);
+
+  const onSubmit = (data) => {
+    console.log(data);
   };
 
   return (
-    <Fragment>
-      <Card>
-        <CardBody>
-          <div className="user-avatar-section">
-            <div className="d-flex align-items-center flex-column">
-              {renderUserImg()}
-              <div className="d-flex flex-column align-items-center text-center">
-                <div className="user-info">
-                  <h4>
-                    {user !== null && user
-                      ? `${user?.fName} ${user?.lName}`
-                      : "Eleanor Aguilar"}
-                  </h4>
-                  {user !== null && user
-                    ? user?.roles.map((role, index) => (
-                        <Badge
-                          key={index}
-                          color={roleColors[role.roleName]}
-                          className="text-capitalize me-1"
-                        >
-                          {role.roleName}
-                        </Badge>
-                      ))
-                    : null}
-                </div>
-              </div>
-            </div>
-          </div>
-          <h4 className="fw-bolder border-bottom pb-50 mb-1">Description</h4>
-          <div className="info-container mb-1">
-            <span>{user?.userAbout}</span>
-          </div>
-          <h4 className="fw-bolder border-bottom pb-50 mb-1">Details</h4>
-          <div className="info-container">
-            {user !== null && user ? (
-              <ul className="list-unstyled">
-                <li className="mb-75">
-                  <span className="fw-bolder me-25">نام کاربری:</span>
-                  <span>{user?.userName || "کاربر نام کاربری ندارد"}</span>
-                </li>
-                <li className="mb-75">
-                  <span className="fw-bolder me-25">ایمیل:</span>
-                  <span>{user?.gmail}</span>
-                </li>
-                <li className="mb-75">
-                  <span className="fw-bolder me-25">وضعیت:</span>
-                  <Badge
-                    className="text-capitalize"
-                    color={
-                      statusColors[user?.active ? "active" : "inactive"] ?? null
-                    }
-                  >
-                    {user?.active ? "Active" : "Inactive"}
-                  </Badge>
-                </li>
-                <li className="mb-75">
-                  <span className="fw-bolder me-25">نقش:</span>
-                  {user !== null && user
-                    ? user?.roles.map((role, index) => (
-                        <span key={index} className="text-capitalize">
-                          {index === userRolesLength - 1
-                            ? `${role.roleName}`
-                            : `${role.roleName}, `}
-                        </span>
-                      ))
-                    : null}
-                </li>
-                <li className="mb-75">
-                  <span className="fw-bolder me-25">زبان:</span>
-                  <span>English</span>
-                </li>
-                <li className="mb-75">
-                  <span className="fw-bolder me-25">کشور:</span>
-                  <span>Iran</span>
-                </li>
-              </ul>
-            ) : null}
-          </div>
-          <div className="d-flex justify-content-center pt-2">
-            <Button
-              color="primary"
-              disabled={isPending || !user}
-              onClick={() => {
-                handleReset();
-                setShow(true);
-              }}
-            >
-              ویرایش
-            </Button>
-            <Button
-              className="ms-1"
-              color="danger"
-              outline
-              onClick={handleSuspendedClick}
-            >
-              بن کردن
-            </Button>
-          </div>
-        </CardBody>
-      </Card>
       <Modal
-        isOpen={show}
-        toggle={() => setShow(!show)}
+        isOpen={isOpen}
+        toggle={toggle}
         className="modal-dialog-centered modal-lg"
       >
         <ModalHeader
           className="bg-transparent"
-          toggle={() => setShow(!show)}
+          toggle={toggle}
         ></ModalHeader>
         <ModalBody className="px-sm-5 pt-50 pb-5">
           <div className="text-center mb-2">
@@ -316,7 +83,7 @@ const UserInfoCard = ({ user, isPending }) => {
           </div>
           <Form onSubmit={handleSubmit(onSubmit)}>
             <Row className="gy-1 pt-75">
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="firstName">
                   نام
                 </Label>
@@ -333,7 +100,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="lastName">
                   نام خانوادگی
                 </Label>
@@ -351,7 +118,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="username">
                   نام کاربری
                 </Label>
@@ -407,7 +174,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="status">
                   وضعیت:
                 </Label>
@@ -430,7 +197,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="gender">
                   جنسیت
                 </Label>
@@ -453,7 +220,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="phoneNumber">
                   شماره تلفن
                 </Label>
@@ -471,7 +238,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="nationalCode">
                   کد ملی
                 </Label>
@@ -488,7 +255,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="birthDay">
                   تاریخ تولد
                 </Label>
@@ -505,7 +272,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="telegramLink">
                   آیدی تلگرام
                 </Label>
@@ -522,7 +289,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="linkdinProfile">
                   لینکدین
                 </Label>
@@ -539,7 +306,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   )}
                 />
               </Col>
-              <Col md={6} xs={12}>
+              <Col md={4} xs={12}>
                 <Label className="form-label" for="recoveryEmail">
                   ایمیل بازیابی
                 </Label>
@@ -587,7 +354,7 @@ const UserInfoCard = ({ user, isPending }) => {
                   outline
                   onClick={() => {
                     handleReset();
-                    setShow(false);
+                    toggle();
                   }}
                 >
                   Discard
@@ -597,8 +364,7 @@ const UserInfoCard = ({ user, isPending }) => {
           </Form>
         </ModalBody>
       </Modal>
-    </Fragment>
   );
 };
 
-export default UserInfoCard;
+export default EditUserInfoModal;

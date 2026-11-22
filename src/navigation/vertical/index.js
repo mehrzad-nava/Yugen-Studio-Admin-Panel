@@ -15,12 +15,12 @@ export default [
   },
   {
     id: "corsePage",
-    title: "مدیریت دوره ها",
+    title: "Course Management",
     icon: <BookOpen size={20} />,
     children: [
       {
         id: "corseListPage",
-        title: "List",
+        title: "Course List",
         icon: <Circle size={12} />,
         navLink: "/courses/list",
       },

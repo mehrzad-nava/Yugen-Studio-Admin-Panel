@@ -49,7 +49,7 @@ const CourseListPage = () => {
     <div className="app-user-list">
       <BreadCrumbs
         title="مدیریت کاربران"
-        data={[{ title: "دوره ها" }, { title: "فهرست" }]}
+        data={[{ title: "دوره ها" }, { title: "لیست دوره ها" }]}
       />
       <SearchInput
         onSearch={(value) => {
