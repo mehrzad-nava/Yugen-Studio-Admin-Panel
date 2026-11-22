@@ -10,7 +10,6 @@ import { getPageItems } from "../../../utility/utils/getPageItems";
 import { dateConversion } from "../../../utility/utils/dateConversion";
 
 const CourseListPage = () => {
-  const [search, setSearch] = useState("");
   const RowsOfPage = 10;
 
   const { data: courses, isPending } = useQuery({
@@ -26,6 +25,8 @@ const CourseListPage = () => {
   });
 
   const coursesList = courses?.courseDtos ?? [];
+  
+  const [search, setSearch] = useState("");
   const query = search.toLowerCase().trim();
   const filteredCourses = coursesList.filter(
     (course) =>
@@ -44,12 +45,11 @@ const CourseListPage = () => {
     pageNumber: PageNumber,
     rowsOfPage: RowsOfPage,
   });
-  
 
   return (
     <div className="app-user-list">
       <BreadCrumbs
-        title="مدیریت کاربران"
+        title="مدیریت دوره ها"
         data={[{ title: "دوره ها" }, { title: "فهرست" }]}
       />
       <SearchInput
@@ -57,7 +57,7 @@ const CourseListPage = () => {
           setSearch(value);
           setPageNumber(1);
         }}
-        placeholder="جستجوی کاربران..."
+        placeholder="جستجوی دوره ها..."
         delay={500}
       />
       <ListTable
