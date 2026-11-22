@@ -22,7 +22,6 @@ const UsersList = () => {
   const allUsers = users?.listUser ?? [];
   const filteredUsers = allUsers.filter((user) => {
     const fullName = `${user.fName ?? ""} ${user.lName ?? ""}`;
-
     return (
       fullName.toLowerCase().includes(search.toLowerCase()) ||
       user.gmail?.toLowerCase().includes(search.toLowerCase()) ||
@@ -54,7 +53,7 @@ const UsersList = () => {
 
       <ListTable
         columns={columns}
-        users={userListByPage}
+        data={userListByPage}
         isPending={isPending}
       />
 

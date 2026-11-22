@@ -1,8 +1,16 @@
 import Avatar from "@components/avatar";
-import { Archive, FileText, MoreVertical, Trash2 } from "react-feather";
+import {
+  Archive,
+  Edit,
+  Eye,
+  FileText,
+  MoreVertical,
+  Trash2,
+} from "react-feather";
 import { Link } from "react-router-dom";
 import {
   Badge,
+  Button,
   DropdownItem,
   DropdownMenu,
   DropdownToggle,
@@ -89,43 +97,30 @@ export const columns = [
     name: "عملیات",
     minWidth: "100px",
     cell: (row) => (
-      <div className="column-action">
-        <UncontrolledDropdown>
-          <DropdownToggle tag="div" className="btn btn-sm">
-            <MoreVertical size={14} className="cursor-pointer" />
-          </DropdownToggle>
-          <DropdownMenu>
-            <DropdownItem
-              tag={Link}
-              className="w-100"
-              to={`/users/details/${row.id}`}
-            >
-              <FileText size={14} className="me-50" />
-              <span className="align-middle">جزئیات</span>
-            </DropdownItem>
-            <DropdownItem
-              tag="a"
-              href="/"
-              className="w-100"
-              onClick={(e) => e.preventDefault()}
-            >
-              <Archive size={14} className="me-50" />
-              <span className="align-middle">ویرایش</span>
-            </DropdownItem>
-            <DropdownItem
-              tag="a"
-              href="/"
-              className="w-100"
-              onClick={(e) => {
-                e.preventDefault();
-                store.dispatch(deleteUser(row.id));
-              }}
-            >
-              <Trash2 size={14} className="me-50" />
-              <span className="align-middle">حذف</span>
-            </DropdownItem>
-          </DropdownMenu>
-        </UncontrolledDropdown>
+      <div className="d-flex gap-1">
+        <Button
+          tag={Link}
+          to={`/users/details/${row.id}`}
+          color="primary"
+          size="sm"
+          outline
+          className="btn-icon"
+          title="مشاهده جزئیات"
+        >
+          <Eye size={16} />
+        </Button>
+
+        <Button
+          tag={Link}
+          // to={`/courses/edit/${row.courseId}`}
+          color="warning"
+          size="sm"
+          outline
+          className="btn-icon"
+          title="ویرایش دوره"
+        >
+          <Edit size={16} />
+        </Button>
       </div>
     ),
   },

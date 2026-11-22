@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Input } from "reactstrap";
-import { useFilterParams } from "../../../hooks/useFilterParams";
 import { useDebouncedCallback } from "use-debounce";
 
 const SearchInput = ({ onSearch, placeholder = "جستجو...", delay = 700 }) => {

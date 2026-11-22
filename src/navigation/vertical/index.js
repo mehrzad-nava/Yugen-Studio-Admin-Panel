@@ -24,11 +24,18 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/courses/list",
       },
+    ],
+  },
+  {
+    id: "blogsPage",
+    title: "مدریت اخبار",
+    icon: <BookOpen size={20} />,
+    children: [
       {
-        id: "corseDetailPage",
-        title: "Detail",
+        id: "blogListPage",
+        title: "List",
         icon: <Circle size={12} />,
-        navLink: "courses/details",
+        navLink: "/blogs/list",
       },
     ],
   },

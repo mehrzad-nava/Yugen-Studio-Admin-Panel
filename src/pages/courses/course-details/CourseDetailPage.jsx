@@ -22,8 +22,6 @@ const CourseDetailPage = () => {
     gcTime: 1000 * 60 * 15,
   });
 
-  console.log(courseDetail);
-
   const DetailCourseTabs = [
     {
       id: 1,

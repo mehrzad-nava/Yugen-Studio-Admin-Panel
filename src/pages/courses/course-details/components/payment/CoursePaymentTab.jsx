@@ -29,7 +29,7 @@ const CoursePaymentTab = () => {
     <>
       <ListTable
         columns={columns}
-        users={ListByPage}
+        data={ListByPage}
         isPending={isPending}
       />
       <PaginationComponent

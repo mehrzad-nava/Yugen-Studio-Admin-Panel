@@ -18,7 +18,7 @@ export const columns = [
           img={row.tumbImageAddress || undefined}
           initials
           color="light-primary"
-          content={row.fName || "کاربر"}
+          content={row.fName || "دوره"}
           className="me-1"
           imgWidth={"40px"}
           imgHeight={"40px"}
