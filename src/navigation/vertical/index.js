@@ -15,7 +15,7 @@ export default [
   },
   {
     id: "corsePage",
-    title: "مدیریت دوره ها",
+    title: "مدیریت دوره‌ها",
     icon: <BookOpen size={20} />,
     children: [
       {

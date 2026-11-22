@@ -6,11 +6,10 @@ import CreateTabsWithSection from "../../../common/components/create-tabs/Create
 import { AlignJustify, MessageSquare } from "react-feather";
 import BlogInfoCard from "./components/BlogInfoCard";
 import { getBlogById } from "../../../core/services/blogs/blogs.service";
+import BlogMoreDetailsTabs from "./components/more-detail/BlogMoreDetailsTabs";
 
 const BlogDetailPage = () => {
   const { id } = useParams();
-  console.log(id);
-
   const { data: blogDetail, isPending } = useQuery({
     queryKey: ["blog", "details", id],
     queryFn: () => getBlogById(id),
@@ -27,22 +26,21 @@ const BlogDetailPage = () => {
       id: 1,
       title: "جزئیات",
       Icon: AlignJustify,
-      Section: Test,
-      //   props: { detail: courseDetail },
+      Section: BlogMoreDetailsTabs,
+      props: { detail: blogDetail?.detailsNewsDto },
     },
     {
       id: 2,
-      title: "کامنت ها",
+      title: "کامنت‌ها",
       Icon: MessageSquare,
       Section: Test,
     },
   ];
-
   return (
     <div className="app-user-view">
       <BreadCrumbs
         title="جزئیات خبر"
-        data={[{ title: "اخبار", link: "/courses" }, { title: "جزئیات خبر" }]}
+        data={[{ title: "اخبار", link: "/blogs" }, { title: "جزئیات خبر" }]}
       />
       <Row>
         <Col xl="4" lg="5" xs={{ order: 1 }} md={{ order: 0, size: 5 }}>
