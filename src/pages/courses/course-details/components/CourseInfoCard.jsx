@@ -3,22 +3,23 @@ import { Users, Star, ThumbsUp } from "react-feather";
 import { dateConversion } from "../../../../utility/utils/dateConversion";
 import { Link } from "react-router-dom";
 import SideCardInfo from "../../../../common/components/sharing-details/SideCardInfo";
+import CourseEditModal from "./course-edit-modal/CourseEditModal";
+import { useState } from "react";
 
-const InfoCardBtn = ({ color, text }) => {
+const InfoCardBtn = ({ color, text, tag = "button", children, onClick }) => {
   return (
-    <Button
-      color={color}
-      className="w-100"
-      tag={Link}
-      // to={`/courses/edit/${detail?.courseId}`}
-    >
-      {text}
+    <Button color={color} className="w-100" tag={tag} onClick={onClick}>
+      <span>{text}</span>
+      {children}
     </Button>
   );
 };
 
 const CourseInfoCard = ({ detail }) => {
   const courseImage = detail?.tumbImageAddress || detail?.imageAddress;
+  const [show, setShow] = useState(false);
+
+  console.log(detail);
 
   const rowCubeData = [
     {
@@ -89,7 +90,17 @@ const CourseInfoCard = ({ detail }) => {
 
       <Card>
         <CardBody className="d-flex flex-column gap-2">
-          <InfoCardBtn color="primary" text="ویرایش دوره" />
+          <InfoCardBtn
+            color="primary"
+            text="ویرایش دوره"
+            onClick={() => setShow(true)}
+          >
+            <CourseEditModal
+              initialDetails={detail}
+              isOpen={show}
+              toggle={() => setShow(false)}
+            />
+          </InfoCardBtn>
           <InfoCardBtn color="danger" text="غیرفعال" />
           <InfoCardBtn color="info" text="تکنولوژزی و دسته‌بندی" />
           <InfoCardBtn color="warning" text="وضعیت دوره" />
