@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { Formik, Field } from "formik";
+import * as Yup from "yup";
 import {
   Row,
   Col,
@@ -9,60 +10,59 @@ import {
   Label,
   ModalBody,
   ModalHeader,
+  FormFeedback,
 } from "reactstrap";
 import Select from "react-select";
-import { useForm, Controller } from "react-hook-form";
 import { selectThemeColors } from "@utils";
 import "@styles/react/libs/react-select/_react-select.scss";
+import { useEditCourse } from "../../../../../hooks/useEditCourse";
 
 const statusOptions = [
   { value: true, label: "فعال" },
   { value: false, label: "غیرفعال" },
 ];
 
-const CourseEditModal = ({ initialDetails, isOpen, toggle }) => {
-  const {
-    reset,
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    defaultValues: {
-      title: "",
-      miniDescribe: "",
-      describe: "",
-      capacity: 0,
-      cost: 0,
-      active: true,
-      startTime: "",
-      endTime: "",
-      googleTitle: "",
-      imageAddress: "",
-      tumbImageAddress: "",
+const validationSchema = Yup.object({
+  title: Yup.string().trim().required("عنوان دوره الزامی است"),
+  capacity: Yup.number()
+    .integer("ظرفیت باید عدد صحیح باشد")
+    .min(0, "ظرفیت نمی‌تواند منفی باشد")
+    .required("ظرفیت دوره الزامی است"),
+  cost: Yup.number()
+    .min(0, "هزینه نمی‌تواند منفی باشد")
+    .required("هزینه دوره الزامی است"),
+  active: Yup.boolean().required(),
+  endTime: Yup.string().test(
+    "end-after-start",
+    "تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد",
+    function (value) {
+      return !value || !this.parent.startTime || value >= this.parent.startTime;
     },
-  });
+  ),
+  teacherName: Yup.string().trim().required("نام استاد الزامی است"),
+  courseStatusName: Yup.string().trim().required("نام استاد الزامی است"),
+});
 
-  useEffect(() => {
-    if (!isOpen) return;
+const CourseEditModal = ({ initialDetails, isOpen, toggle }) => {
+  const { mutate: editCourse, isPending: isEditCoursePending } =
+    useEditCourse();
 
-    reset({
-      title: initialDetails?.title ?? "",
-      miniDescribe: initialDetails?.miniDescribe ?? "",
-      describe: initialDetails?.describe ?? "",
-      capacity: initialDetails?.capacity ?? 0,
-      cost: initialDetails?.cost ?? 0,
-      active: initialDetails?.active ?? initialDetails?.isActive ?? true,
-      startTime: initialDetails?.startTime?.split("T")[0] ?? "",
-      endTime: initialDetails?.endTime?.split("T")[0] ?? "",
-      googleTitle: initialDetails?.googleTitle ?? "",
-      imageAddress: initialDetails?.imageAddress ?? "",
-      tumbImageAddress: initialDetails?.tumbImageAddress ?? "",
-    });
-  }, [initialDetails, isOpen, reset]);
-
-  const onSubmit = (data) => {
-    console.log(data);
+  const initialValues = {
+    title: initialDetails?.title ?? "",
+    miniDescribe: initialDetails?.miniDescribe ?? "",
+    describe: initialDetails?.describe ?? "",
+    capacity: initialDetails?.capacity ?? 0,
+    cost: initialDetails?.cost ?? 0,
+    teacherName: initialDetails?.teacherName ?? "",
+    courseStatusName: initialDetails?.courseStatusName ?? "",
+    active: initialDetails?.active ?? initialDetails?.isActive ?? true,
+    startTime: initialDetails?.startTime?.split("T")[0] ?? "",
+    endTime: initialDetails?.endTime?.split("T")[0] ?? "",
+    googleTitle: initialDetails?.googleTitle ?? "",
+    imageAddress: initialDetails?.imageAddress ?? "",
+    tumbImageAddress: initialDetails?.tumbImageAddress ?? "",
   };
+
   return (
     <Modal
       isOpen={isOpen}
@@ -75,35 +75,46 @@ const CourseEditModal = ({ initialDetails, isOpen, toggle }) => {
           <h1 className="mb-1 font-bold">ویرایش اطلاعات دوره</h1>
         </div>
 
-        <Form onSubmit={handleSubmit(onSubmit)}>
-          <Row className="gy-1 pt-75">
-            <Col md={8} xs={12}>
-              <Label className="form-label" for="title">
-                عنوان دوره
-              </Label>
-              <Controller
-                name="title"
-                control={control}
-                rules={{ required: true }}
-                render={({ field }) => (
-                  <Input
-                    {...field}
+        <Formik
+          key={isOpen ? "opened" : "closed"}
+          initialValues={initialValues}
+          enableReinitialize
+          validationSchema={validationSchema}
+          onSubmit={(values) => {
+            editCourse(values);
+            console.log(values);
+          }}
+        >
+          {({
+            values,
+            errors,
+            touched,
+            dirty,
+            handleSubmit,
+            setFieldValue,
+            setFieldTouched,
+            isSubmitting,
+          }) => (
+            <Form onSubmit={handleSubmit}>
+              <Row className="gy-1 pt-75">
+                <Col md={8} xs={12}>
+                  <Label className="form-label" for="title">
+                    عنوان دوره
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="title"
                     id="title"
                     placeholder="عنوان دوره"
-                    invalid={!!errors.title}
+                    invalid={!!(touched.title && errors.title)}
                   />
-                )}
-              />
-            </Col>
+                  <FormFeedback>{errors.title}</FormFeedback>
+                </Col>
 
-            <Col md={4} xs={12}>
-              <Label className="form-label" for="active">
-                وضعیت فعالیت
-              </Label>
-              <Controller
-                name="active"
-                control={control}
-                render={({ field }) => (
+                <Col md={4} xs={12}>
+                  <Label className="form-label" for="active">
+                    وضعیت فعالیت
+                  </Label>
                   <Select
                     inputId="active"
                     isClearable={false}
@@ -112,201 +123,175 @@ const CourseEditModal = ({ initialDetails, isOpen, toggle }) => {
                     options={statusOptions}
                     theme={selectThemeColors}
                     value={statusOptions.find(
-                      (option) => option.value === field.value,
+                      (option) => option.value === values.active,
                     )}
-                    onChange={(option) => field.onChange(option.value)}
+                    onChange={(option) => setFieldValue("active", option.value)}
+                    onBlur={() => setFieldTouched("active", true)}
                   />
-                )}
-              />
-            </Col>
+                </Col>
 
-            <Col xs={12}>
-              <Label className="form-label" for="miniDescribe">
-                توضیحات کوتاه
-              </Label>
-              <Controller
-                name="miniDescribe"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    {...field}
+                <Col xs={12}>
+                  <Label className="form-label" for="miniDescribe">
+                    توضیحات کوتاه
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="miniDescribe"
                     id="miniDescribe"
                     type="textarea"
                     rows={2}
                     placeholder="توضیحات کوتاه دوره"
                   />
-                )}
-              />
-            </Col>
+                </Col>
 
-            <Col xs={12}>
-              <Label className="form-label" for="describe">
-                توضیحات کامل
-              </Label>
-              <Controller
-                name="describe"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    {...field}
+                <Col xs={12}>
+                  <Label className="form-label" for="describe">
+                    توضیحات کامل
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="describe"
                     id="describe"
                     type="textarea"
                     rows={3}
                     placeholder="توضیحات دوره"
                   />
-                )}
-              />
-            </Col>
+                </Col>
 
-            <Col md={4} xs={12}>
-              <Label className="form-label" for="capacity">
-                ظرفیت دوره
-              </Label>
-              <Controller
-                name="capacity"
-                control={control}
-                rules={{ min: 0 }}
-                render={({ field }) => (
-                  <Input
-                    {...field}
+                <Col md={4} xs={12}>
+                  <Label className="form-label" for="capacity">
+                    ظرفیت دوره
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="capacity"
                     id="capacity"
                     type="number"
                     min={0}
-                    invalid={!!errors.capacity}
+                    invalid={!!(touched.capacity && errors.capacity)}
                   />
-                )}
-              />
-            </Col>
+                  <FormFeedback>{errors.capacity}</FormFeedback>
+                </Col>
 
-            <Col md={4} xs={12}>
-              <Label className="form-label" for="cost">
-                هزینه دوره
-              </Label>
-              <Controller
-                name="cost"
-                control={control}
-                rules={{ min: 0 }}
-                render={({ field }) => (
-                  <Input
-                    {...field}
+                <Col md={4} xs={12}>
+                  <Label className="form-label" for="cost">
+                    هزینه دوره
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="cost"
                     id="cost"
                     type="number"
                     min={0}
-                    invalid={!!errors.cost}
+                    invalid={!!(touched.cost && errors.cost)}
                   />
-                )}
-              />
-            </Col>
+                  <FormFeedback>{errors.cost}</FormFeedback>
+                </Col>
 
-            <Col md={4} xs={12}>
-              <Label className="form-label" for="teacherName">
-                استاد دوره
-              </Label>
-              <Input
-                id="teacherName"
-                value={initialDetails?.teacherName ?? ""}
-                readOnly
-              />
-            </Col>
-
-            <Col md={4} xs={12}>
-              <Label className="form-label" for="startTime">
-                تاریخ شروع
-              </Label>
-              <Controller
-                name="startTime"
-                control={control}
-                render={({ field }) => (
-                  <Input {...field} id="startTime" type="date" />
-                )}
-              />
-            </Col>
-
-            <Col md={4} xs={12}>
-              <Label className="form-label" for="endTime">
-                تاریخ پایان
-              </Label>
-              <Controller
-                name="endTime"
-                control={control}
-                render={({ field }) => (
-                  <Input {...field} id="endTime" type="date" />
-                )}
-              />
-            </Col>
-
-            <Col md={4} xs={12}>
-              <Label className="form-label" for="courseStatusName">
-                وضعیت دوره
-              </Label>
-              <Input
-                id="courseStatusName"
-                value={initialDetails?.courseStatusName ?? ""}
-                readOnly
-              />
-            </Col>
-
-            <Col xs={12}>
-              <Label className="form-label" for="googleTitle">
-                عنوان گوگل
-              </Label>
-              <Controller
-                name="googleTitle"
-                control={control}
-                render={({ field }) => (
+                <Col md={4} xs={12}>
+                  <Label className="form-label" for="teacherName">
+                    استاد دوره
+                  </Label>
                   <Input
-                    {...field}
+                    id="teacherName"
+                    value={initialDetails?.teacherName ?? ""}
+                  />
+                </Col>
+
+                <Col md={4} xs={12}>
+                  <Label className="form-label" for="startTime">
+                    تاریخ شروع
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="startTime"
+                    id="startTime"
+                    type="date"
+                  />
+                </Col>
+
+                <Col md={4} xs={12}>
+                  <Label className="form-label" for="endTime">
+                    تاریخ پایان
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="endTime"
+                    id="endTime"
+                    type="date"
+                    invalid={!!(touched.endTime && errors.endTime)}
+                  />
+                  <FormFeedback>{errors.endTime}</FormFeedback>
+                </Col>
+
+                <Col md={4} xs={12}>
+                  <Label className="form-label" for="courseStatusName">
+                    وضعیت دوره
+                  </Label>
+                  <Input
+                    id="courseStatusName"
+                    value={initialDetails?.courseStatusName ?? ""}
+                  />
+                </Col>
+
+                <Col xs={12}>
+                  <Label className="form-label" for="googleTitle">
+                    عنوان گوگل
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="googleTitle"
                     id="googleTitle"
                     placeholder="عنوان دوره در گوگل"
                   />
-                )}
-              />
-            </Col>
+                </Col>
 
-            <Col md={6} xs={12}>
-              <Label className="form-label" for="imageAddress">
-                آدرس تصویر اصلی
-              </Label>
-              <Controller
-                name="imageAddress"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    {...field}
+                <Col md={6} xs={12}>
+                  <Label className="form-label" for="imageAddress">
+                    آدرس تصویر اصلی
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="imageAddress"
                     id="imageAddress"
                     placeholder="آدرس تصویر اصلی"
                   />
-                )}
-              />
-            </Col>
+                </Col>
 
-            <Col md={6} xs={12}>
-              <Label className="form-label" for="tumbImageAddress">
-                آدرس تصویر بندانگشتی
-              </Label>
-              <Controller
-                name="tumbImageAddress"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    {...field}
+                <Col md={6} xs={12}>
+                  <Label className="form-label" for="tumbImageAddress">
+                    آدرس تصویر بندانگشتی
+                  </Label>
+                  <Field
+                    as={Input}
+                    name="tumbImageAddress"
                     id="tumbImageAddress"
                     placeholder="آدرس تصویر بندانگشتی"
                   />
-                )}
-              />
-            </Col>
+                </Col>
 
-            <Col xs={12} className="text-center mt-2 pt-50">
-              <Button type="submit" className="me-1" color="primary">
-                ثبت تغییرات
-              </Button>
-              <Button type="button" color="secondary" outline onClick={toggle}>
-                انصراف
-              </Button>
-            </Col>
-          </Row>
-        </Form>
+                <Col xs={12} className="text-center mt-2 pt-50">
+                  <Button
+                    type="submit"
+                    className="me-1"
+                    color="primary"
+                    disabled={isSubmitting || !dirty}
+                  >
+                    ثبت تغییرات
+                  </Button>
+                  <Button
+                    type="button"
+                    color="secondary"
+                    outline
+                    onClick={toggle}
+                  >
+                    انصراف
+                  </Button>
+                </Col>
+              </Row>
+            </Form>
+          )}
+        </Formik>
       </ModalBody>
     </Modal>
   );
