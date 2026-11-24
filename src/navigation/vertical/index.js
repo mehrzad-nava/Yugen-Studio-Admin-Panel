@@ -14,7 +14,7 @@ export default [
     navLink: "/users",
   },
   {
-    id: "corsePage",
+    id: "coursePage",
     title: "Course Management",
     icon: <BookOpen size={20} />,
     children: [
@@ -23,6 +23,12 @@ export default [
         title: "Course List",
         icon: <Circle size={12} />,
         navLink: "/courses/list",
+      },
+      {
+        id: "courseCreatePage",
+        title: "Create New Course",
+        icon: <Circle size={12} />,
+        navLink: "/courses/create",
       },
     ],
   },
