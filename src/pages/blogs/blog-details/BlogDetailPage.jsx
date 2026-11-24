@@ -7,6 +7,7 @@ import { AlignJustify, MessageSquare } from "react-feather";
 import BlogInfoCard from "./components/BlogInfoCard";
 import { getBlogById } from "../../../core/services/blogs/blogs.service";
 import BlogMoreDetailsTabs from "./components/more-detail/BlogMoreDetailsTabs";
+import BlogCommentList from "./components/comment-blog/BlogCommentList";
 
 const BlogDetailPage = () => {
   const { id } = useParams();
@@ -17,10 +18,7 @@ const BlogDetailPage = () => {
     staleTime: 1000 * 60 * 10,
   });
 
-  console.log(blogDetail);
-
-  const Test = () => <>tab section</>;
-
+  // console.log(blogDetail);
   const DetailBlogsTabs = [
     {
       id: 1,
@@ -33,7 +31,7 @@ const BlogDetailPage = () => {
       id: 2,
       title: "کامنت‌ها",
       Icon: MessageSquare,
-      Section: Test,
+      Section: BlogCommentList,
     },
   ];
   return (

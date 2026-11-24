@@ -17,6 +17,7 @@ import CourseListPage from "../../pages/courses/course-list/CourseListPage";
 import CourseDetailPage from "../../pages/courses/course-details/CourseDetailPage";
 import BlogsPageList from "../../pages/blogs/blogs-list/BlogsPageList";
 import BlogDetailPage from "../../pages/blogs/blog-details/BlogDetailPage";
+import TechnologyManagement from "../../pages/courses/technology/TechnologyManagement";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -75,6 +76,10 @@ const Routes = [
   {
     path: "/courses/details/:id",
     element: <CourseDetailPage />,
+  },
+  {
+    path: "/courses/technology",
+    element: <TechnologyManagement />,
   },
   {
     path: "/blogs",

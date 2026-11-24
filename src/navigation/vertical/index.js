@@ -24,6 +24,12 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/courses/list",
       },
+      {
+        id: "corseTechnologyPage",
+        title: "تکنولوژی‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/courses/technology",
+      },
     ],
   },
   {

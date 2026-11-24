@@ -12,3 +12,13 @@ export const getAdminNewsList = () => {
 export const getBlogById = (id) => {
   return apiClient.get(`/News/${id}`);
 };
+
+export const getAdminBlogComments = (blogId) => {
+  return apiClient.get("/News/GetAdminNewsComments", {
+    params: { NewsId: blogId },
+  });
+};
+
+export const updateBlogComment = (data) => {
+  return apiClient.put("/News/UpdateNewsComment", data);
+};

@@ -25,7 +25,7 @@ const CourseListPage = () => {
   });
 
   const coursesList = courses?.courseDtos ?? [];
-  
+
   const [search, setSearch] = useState("");
   const query = search.toLowerCase().trim();
   const filteredCourses = coursesList.filter(
