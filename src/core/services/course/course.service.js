@@ -100,7 +100,7 @@ export const updateCourseDetails = ({
     EndTime: endTime,
     GoogleSchema: googleSchema,
     GoogleTitle: googleTitle,
-    CoursePrerequisiteId: coursePrerequisiteId, 
+    CoursePrerequisiteId: coursePrerequisiteId,
     ShortLink: shortLink,
     TumbImageAddress: tumbImageAddress,
     ImageAddress: imageAddress,
@@ -114,3 +114,5 @@ export const updateCourseDetails = ({
 
   return apiClient.put("/Course", formData);
 };
+
+

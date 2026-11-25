@@ -1,0 +1,49 @@
+
+.popover.course-date-popover {
+  width: max-content;
+  max-width: none;
+  background-color: #fff;
+  border-color: #ebe9f1;
+  z-index: 100;
+
+  .popover-body {
+    max-height: 450px;
+    overflow-y: auto;
+    background-color: #fff;
+    color: #6e6b7b;
+  }
+
+  .popover-arrow::after {
+    border-top-color: #fff;
+  }
+
+  .rdp-root {
+    --rdp-accent-color: #7367f0;
+    color: #6e6b7b;
+  }
+
+  .rdp-caption_label,
+  .rdp-footer,
+  .rdp-chevron,
+  .rdp-weekday,
+  .rdp-day_button {
+    color: #7367f0;
+  }
+
+  .rdp-chevron {
+    fill: #7367f0;
+  }
+
+  .rdp-selected .rdp-day_button {
+    background-color: #7367f0;
+    color: #fff;
+    border-color: #7367f0;
+    box-shadow: 0 0 10px rgba(115, 103, 240, 0.35);
+  }
+
+  .rdp-today:not(.rdp-selected) .rdp-day_button {
+    color: #7367f0;
+    font-weight: bold;
+  }
+}
+

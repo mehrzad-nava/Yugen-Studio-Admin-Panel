@@ -17,6 +17,7 @@ import CourseListPage from "../../pages/courses/course-list/CourseListPage";
 import CourseDetailPage from "../../pages/courses/course-details/CourseDetailPage";
 import BlogsPageList from "../../pages/blogs/blogs-list/BlogsPageList";
 import BlogDetailPage from "../../pages/blogs/blog-details/BlogDetailPage";
+import CreateCoursePage from "../../pages/courses/create-course/CreateCoursePage";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -75,6 +76,10 @@ const Routes = [
   {
     path: "/courses/details/:id",
     element: <CourseDetailPage />,
+  },
+  {
+    path: "/courses/create",
+    element: <CreateCoursePage />,
   },
   {
     path: "/blogs",
@@ -163,11 +168,20 @@ const MergeLayoutRoutes = (layout, defaultLayout) => {
                 LayoutWrapper
               : Fragment;
 
-          route.element = (
-            <Wrapper {...(isBlank === false ? getRouteMeta(route) : {})}>
-              <RouteTag route={route}>{route.element}</RouteTag>
-            </Wrapper>
-          );
+          let element = route.element;
+
+          if (element) {
+            const Wrapper =
+              isObjEmpty(element.props) && !isBlank ? LayoutWrapper : Fragment;
+
+            element = (
+              <Wrapper {...(!isBlank ? getRouteMeta(route) : {})}>
+                <RouteTag route={route}>{element}</RouteTag>
+              </Wrapper>
+            );
+          }
+
+          LayoutRoutes.push({ ...route, element });
         }
 
         // Push route to LayoutRoutes
