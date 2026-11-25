@@ -40,6 +40,43 @@ export const courseGroup = () => {
   });
 };
 
+export const getCourseGroups = (courseId, teacherId) => {
+  return apiClient.get("/CourseGroup/GetCourseGroup", {
+    params: {
+      CourseId: courseId,
+      TeacherId: teacherId,
+    },
+  });
+};
+
+export const addCourseGroup = (data) => {
+  const formData = new FormData();
+  formData.append("GroupName", data.GroupName);
+  formData.append("CourseId", data.CourseId);
+  formData.append("GroupCapacity", data.GroupCapacity);
+
+  return apiClient.post("/CourseGroup", formData);
+};
+
+export const updateCourseGroup = (data) => {
+  const formData = new FormData();
+  formData.append("Id", data.Id);
+  formData.append("GroupName", data.GroupName);
+  formData.append("CourseId", data.CourseId);
+  formData.append("GroupCapacity", data.GroupCapacity);
+
+  return apiClient.put("/CourseGroup", formData);
+};
+
+export const deleteCourseGroup = (id) => {
+  const formData = new FormData();
+  formData.append("Id", id);
+
+  return apiClient.delete("/CourseGroup", {
+    data: formData,
+  });
+};
+
 export const courseList = ({ PageNumber, RowsOfPage }) => {
   return apiClient.get("Course/CourseList", {
     params: {
@@ -52,6 +89,16 @@ export const courseList = ({ PageNumber, RowsOfPage }) => {
 export const getCoursePayments = (courseId) => {
   return apiClient.get("/CoursePayment", {
     params: { CourseId: courseId },
+  });
+};
+
+export const getCourseUserList = (id) => {
+  return apiClient.get("/CourseUser/GetCourseUserList", {
+    params: {
+      PageNumber: 1,
+      RowsOfPage: 99999999,
+      CourseId: id,
+    },
   });
 };
 
@@ -139,6 +186,10 @@ export const updateCourseDetails = ({ id, ...data }) => {
   formData.append("Id", id);
 
   return apiClient.put("/Course", formData);
+};
+
+export const activeAndDeactiveCourse = (data) => {
+  return apiClient.put("/Course/ActiveAndDeactiveCourse", data);
 };
 
 // ============== CREATE COURSE ==> ADD COURSE TECH ===============

@@ -6,8 +6,9 @@ import PaginationComponent from "../../../../../common/components/pagination/Pag
 import { useCourseReserveColumns } from "./columns";
 import { getPageItems } from "../../../../../utility/utils/getPageItems";
 import { useState } from "react";
+import AcceptReserveModal from "./components/AcceptReserveModal";
 
-const CourseReserves = () => {
+const CourseReserves = ({ TeacherId }) => {
   const { id } = useParams();
 
   const { data: reserves, isPending } = useQuery({
@@ -19,7 +20,8 @@ const CourseReserves = () => {
     gcTime: 1000 * 60 * 10,
   });
 
-  const { columns } = useCourseReserveColumns();
+  const [selectedReserve, setSelectedReserve] = useState(null);
+  const { columns } = useCourseReserveColumns(setSelectedReserve);
 
   const [PageNumber, setPageNumber] = useState(1);
   const pageCount = Math.ceil(reserves?.length / 10);
@@ -35,6 +37,13 @@ const CourseReserves = () => {
         total={pageCount}
         pageNumber={PageNumber}
         onPageChange={setPageNumber}
+      />
+
+      <AcceptReserveModal
+        open={Boolean(selectedReserve)}
+        toggle={() => setSelectedReserve(null)}
+        reserve={selectedReserve}
+        TeacherId={TeacherId}
       />
     </>
   );

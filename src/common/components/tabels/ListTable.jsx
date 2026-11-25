@@ -18,7 +18,7 @@ const ListTable = ({columns=[] , data = [], isPending = false }) => {
               <Spinner color="primary" />
             </div>
           }
-          noDataComponent="کاربری یافت نشد"
+          noDataComponent="داده‌ای یافت نشد"
           className="react-dataTable"
         />
       </div>

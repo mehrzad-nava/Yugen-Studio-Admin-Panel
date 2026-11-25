@@ -5,11 +5,20 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
 import { getCourseById } from "../../../core/services/course/course.service";
 import CreateTabsWithSection from "../../../common/components/create-tabs/CreateTabsWithSection";
-import { AlignJustify, Book, CreditCard, MessageSquare } from "react-feather";
+import {
+  AlignJustify,
+  Book,
+  Box,
+  CreditCard,
+  MessageSquare,
+  Users,
+} from "react-feather";
 import DetailsTabSection from "./components/more-detail/DetailsTabSection";
 import CourseComments from "./components/course-comments/CourseComments";
 import CourseReserves from "./components/reservaion/CourseReserves";
 import CoursePaymentTab from "./components/payment/CoursePaymentTab";
+import CourseStudentsTab from "./components/course-students/CourseStudentsTab";
+import CourseGroupsTab from "./components/course-group/CourseGroupsTab";
 
 const CourseDetailPage = () => {
   const { id } = useParams();
@@ -22,6 +31,7 @@ const CourseDetailPage = () => {
     gcTime: 1000 * 60 * 15,
   });
 
+  console.log(courseDetail);
 
   const DetailCourseTabs = [
     {
@@ -39,15 +49,33 @@ const CourseDetailPage = () => {
     },
     {
       id: 3,
-      title: "رزور ها",
-      Icon: Book,
-      Section: CourseReserves,
+      title: "کاربران دوره",
+      Icon: Users,
+      Section: CourseStudentsTab,
+      props: { courseId: courseDetail?.courseId },
     },
     {
       id: 4,
-      title: "پرداخت ها",
+      title: "رزرو‌ها",
+      Icon: Book,
+      Section: CourseReserves,
+      props: { TeacherId: courseDetail?.teacherId },
+    },
+    {
+      id: 5,
+      title: "پرداخت‌ها",
       Icon: CreditCard,
       Section: CoursePaymentTab,
+    },
+    {
+      id: 6,
+      title: "گروه‌ها",
+      Icon: Box,
+      Section: CourseGroupsTab,
+      props: {
+        CourseId: courseDetail?.courseId,
+        TeacherId: courseDetail?.teacherId,
+      },
     },
   ];
 

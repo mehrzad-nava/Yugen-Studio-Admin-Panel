@@ -1,4 +1,4 @@
-import { BookOpen, Circle, Home, User } from "react-feather";
+import { BookOpen, Circle, Home, MessageSquare, User } from "react-feather";
 
 export default [
   {
@@ -6,12 +6,6 @@ export default [
     title: "Dashboard",
     icon: <Home size={20} />,
     navLink: "/dashboard",
-  },
-  {
-    id: "usersPage",
-    title: "Users",
-    icon: <User size={20} />,
-    navLink: "/users",
   },
   {
     id: "coursePage",
@@ -23,6 +17,36 @@ export default [
         title: "Course List",
         icon: <Circle size={12} />,
         navLink: "/courses/list",
+      },
+      {
+        id: "courseTechnologyPage",
+        title: "تکنولوژی‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/courses/technology",
+      },
+      {
+        id: "courselevelPage",
+        title: "سطح دور‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/courses/level",
+      },
+      {
+        id: "courseStatusPage",
+        title: "وضعیت دور‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/courses/status",
+      },
+      {
+        id: "courseDepartmentPage",
+        title: "مدیریت دپارتمان",
+        icon: <Circle size={12} />,
+        navLink: "/courses/department",
+      },
+      {
+        id: "courseClassPage",
+        title: "مدیریت کلاس‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/courses/classroom",
       },
       {
         id: "courseCreatePage",
@@ -44,5 +68,17 @@ export default [
         navLink: "/blogs/list",
       },
     ],
+  },
+  {
+    id: "usersPage",
+    title: "Users",
+    icon: <User size={20} />,
+    navLink: "/users",
+  },
+  {
+    id: "commentsPage",
+    title: "Comments",
+    icon: <MessageSquare size={20} />,
+    navLink: "/comments",
   },
 ];
