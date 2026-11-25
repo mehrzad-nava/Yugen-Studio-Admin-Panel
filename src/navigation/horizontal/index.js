@@ -14,7 +14,7 @@ export default [
     navLink: "/users",
   },
   {
-    id: "corsePage",
+    id: "coursePage",
     title: "Courses",
     icon: <BookOpen size={20} />,
     navLink: "/courses",

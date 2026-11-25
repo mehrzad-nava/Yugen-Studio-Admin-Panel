@@ -61,7 +61,7 @@ const Wizard = forwardRef((props, ref) => {
           >
             <button type="button" className="step-trigger">
               <span className="bs-stepper-box">
-                {step.icon ? step.icon : index + 1}
+                {step.icon ? step.icon : (index + 1).toLocaleString("fa-IR")}
               </span>
               <span className="bs-stepper-label">
                 <span className="bs-stepper-title">{step.title}</span>
@@ -148,6 +148,6 @@ Wizard.propTypes = {
       subtitle: PropTypes.string,
       icon: PropTypes.any,
       content: PropTypes.any.isRequired,
-    })
+    }),
   ).isRequired,
 };

@@ -8,13 +8,13 @@ import { Row, Col, Alert } from "reactstrap";
 // ** User View Components
 import UserTabs from "./view/Tabs";
 import PlanCard from "./view/PlanCard";
-import UserInfoCard from "./view/UserInfoCard";
 
 // ** Styles
 import "@styles/react/apps/app-users.scss";
 import { useQuery } from "@tanstack/react-query";
 import { getUserDetails } from "../../core/services/users/users.service";
 import BreadCrumbs from "../../@core/components/breadcrumbs";
+import UserInfoCard from "./components/user-info/UserInfoCard";
 
 const UserDetailsPage = () => {
   const { id } = useParams();

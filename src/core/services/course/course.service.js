@@ -1,3 +1,4 @@
+import { Form } from "react-hook-form";
 import apiClient from "../../api/apiClient";
 
 export const getAllCourses = () => {
@@ -51,3 +52,67 @@ export const getCoursePayments = (courseId) => {
     params: { CourseId: courseId },
   });
 };
+
+export const updateCourseDetails = ({
+  id,
+  title,
+  describe,
+  miniDescribe,
+  capacity,
+  courseTypeId,
+  sessionNumber,
+  currentCoursePaymentNumber,
+  tremId,
+  classId,
+  courseLvlId,
+  teacherId,
+  cost,
+  uniqeUrlString,
+  image,
+  startTime,
+  endTime,
+  googleSchema,
+  googleTitle,
+  coursePrerequisiteId,
+  shortLink,
+  tumbImageAddress,
+  imageAddress,
+}) => {
+  const formData = new FormData();
+
+  const fields = {
+    Id: id,
+    Title: title,
+    Describe: describe,
+    MiniDescribe: miniDescribe,
+    Capacity: capacity,
+    CourseTypeId: courseTypeId,
+    SessionNumber: sessionNumber,
+    CurrentCoursePaymentNumber: currentCoursePaymentNumber,
+    TremId: tremId,
+    ClassId: classId,
+    CourseLvlId: courseLvlId,
+    TeacherId: teacherId,
+    Cost: cost,
+    UniqeUrlString: uniqeUrlString,
+    Image: image,
+    StartTime: startTime,
+    EndTime: endTime,
+    GoogleSchema: googleSchema,
+    GoogleTitle: googleTitle,
+    CoursePrerequisiteId: coursePrerequisiteId,
+    ShortLink: shortLink,
+    TumbImageAddress: tumbImageAddress,
+    ImageAddress: imageAddress,
+  };
+
+  Object.entries(fields).forEach(([key, value]) => {
+    if (value != null) {
+      formData.append(key, value);
+    }
+  });
+
+  return apiClient.put("/Course", formData);
+};
+
+

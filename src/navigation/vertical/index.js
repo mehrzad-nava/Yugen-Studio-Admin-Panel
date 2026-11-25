@@ -15,12 +15,12 @@ export default [
   },
   {
     id: "coursePage",
-    title: "مدیریت دوره‌ها",
+    title: "Course Management",
     icon: <BookOpen size={20} />,
     children: [
       {
-        id: "courseListPage",
-        title: "List",
+        id: "corseListPage",
+        title: "Course List",
         icon: <Circle size={12} />,
         navLink: "/courses/list",
       },
@@ -47,6 +47,12 @@ export default [
         title: "مدیریت دپارتمان",
         icon: <Circle size={12} />,
         navLink: "/courses/department",
+      },
+      {
+        id: "courseCreatePage",
+        title: "Create New Course",
+        icon: <Circle size={12} />,
+        navLink: "/courses/create",
       },
     ],
   },

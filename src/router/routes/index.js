@@ -17,10 +17,14 @@ import CourseListPage from "../../pages/courses/course-list/CourseListPage";
 import CourseDetailPage from "../../pages/courses/course-details/CourseDetailPage";
 import BlogsPageList from "../../pages/blogs/blogs-list/BlogsPageList";
 import BlogDetailPage from "../../pages/blogs/blog-details/BlogDetailPage";
+<<<<<<< HEAD
 import TechnologyManagement from "../../pages/courses/technology/TechnologyManagement";
 import CourseLevelManagement from "../../pages/courses/course-level/CourseLevelManagement";
 import CourseStatusManagement from "../../pages/courses/course-status/CourseStatusManagement";
 import DepartmentManagement from "../../pages/courses/department/DepartmentManagement";
+=======
+import CreateCoursePage from "../../pages/courses/create-course/CreateCoursePage";
+>>>>>>> 72fc2040268cab6c62d4080567ef8a6db112c5bf
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -95,6 +99,9 @@ const Routes = [
   {
     path: "/courses/department",
     element: <DepartmentManagement />,
+  },{
+    path: "/courses/create",
+    element: <CreateCoursePage />,
   },
   {
     path: "/blogs",
@@ -183,11 +190,20 @@ const MergeLayoutRoutes = (layout, defaultLayout) => {
                 LayoutWrapper
               : Fragment;
 
-          route.element = (
-            <Wrapper {...(isBlank === false ? getRouteMeta(route) : {})}>
-              <RouteTag route={route}>{route.element}</RouteTag>
-            </Wrapper>
-          );
+          let element = route.element;
+
+          if (element) {
+            const Wrapper =
+              isObjEmpty(element.props) && !isBlank ? LayoutWrapper : Fragment;
+
+            element = (
+              <Wrapper {...(!isBlank ? getRouteMeta(route) : {})}>
+                <RouteTag route={route}>{element}</RouteTag>
+              </Wrapper>
+            );
+          }
+
+          LayoutRoutes.push({ ...route, element });
         }
 
         // Push route to LayoutRoutes
