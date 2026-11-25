@@ -56,7 +56,7 @@ const TechnologyManagement = () => {
           setSearch(value);
           setPageNumber(1);
         }}
-        placeholder="جستجوی دوره ها..."
+        placeholder="جستجوی تکنولوژی‌ها..."
         delay={500}
       />
       <Row>

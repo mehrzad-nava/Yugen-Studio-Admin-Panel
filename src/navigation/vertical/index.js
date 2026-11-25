@@ -14,21 +14,39 @@ export default [
     navLink: "/users",
   },
   {
-    id: "corsePage",
+    id: "coursePage",
     title: "مدیریت دوره‌ها",
     icon: <BookOpen size={20} />,
     children: [
       {
-        id: "corseListPage",
+        id: "courseListPage",
         title: "List",
         icon: <Circle size={12} />,
         navLink: "/courses/list",
       },
       {
-        id: "corseTechnologyPage",
+        id: "courseTechnologyPage",
         title: "تکنولوژی‌ها",
         icon: <Circle size={12} />,
         navLink: "/courses/technology",
+      },
+      {
+        id: "courselevelPage",
+        title: "سطح دور‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/courses/level",
+      },
+      {
+        id: "courseStatusPage",
+        title: "وضعیت دور‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/courses/status",
+      },
+      {
+        id: "courseDepartmentPage",
+        title: "مدیریت دپارتمان",
+        icon: <Circle size={12} />,
+        navLink: "/courses/department",
       },
     ],
   },

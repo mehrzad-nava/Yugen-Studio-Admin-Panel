@@ -18,6 +18,9 @@ import CourseDetailPage from "../../pages/courses/course-details/CourseDetailPag
 import BlogsPageList from "../../pages/blogs/blogs-list/BlogsPageList";
 import BlogDetailPage from "../../pages/blogs/blog-details/BlogDetailPage";
 import TechnologyManagement from "../../pages/courses/technology/TechnologyManagement";
+import CourseLevelManagement from "../../pages/courses/course-level/CourseLevelManagement";
+import CourseStatusManagement from "../../pages/courses/course-status/CourseStatusManagement";
+import DepartmentManagement from "../../pages/courses/department/DepartmentManagement";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -80,6 +83,18 @@ const Routes = [
   {
     path: "/courses/technology",
     element: <TechnologyManagement />,
+  },
+  {
+    path: "/courses/level",
+    element: <CourseLevelManagement />,
+  },
+  {
+    path: "/courses/status",
+    element: <CourseStatusManagement />,
+  },
+  {
+    path: "/courses/department",
+    element: <DepartmentManagement />,
   },
   {
     path: "/blogs",
