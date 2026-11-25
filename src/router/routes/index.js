@@ -22,6 +22,8 @@ import CourseLevelManagement from "../../pages/courses/course-level/CourseLevelM
 import CourseStatusManagement from "../../pages/courses/course-status/CourseStatusManagement";
 import DepartmentManagement from "../../pages/courses/department/DepartmentManagement";
 import CreateCoursePage from "../../pages/courses/create-course/CreateCoursePage";
+import AllCommentsList from "../../pages/comments/AllCommentsList";
+import ClassRoomPage from "../../pages/courses/class-room/ClassRoomPage";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -96,7 +98,12 @@ const Routes = [
   {
     path: "/courses/department",
     element: <DepartmentManagement />,
-  },{
+  },
+  {
+    path: "/courses/classroom",
+    element: <ClassRoomPage />,
+  },
+  {
     path: "/courses/create",
     element: <CreateCoursePage />,
   },
@@ -111,6 +118,10 @@ const Routes = [
   {
     path: "/blogs/details/:id",
     element: <BlogDetailPage />,
+  },
+  {
+    path: "/comments",
+    element: <AllCommentsList />,
   },
   {
     path: "/login",

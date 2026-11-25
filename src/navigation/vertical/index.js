@@ -1,4 +1,4 @@
-import { BookOpen, Circle, Home, User } from "react-feather";
+import { BookOpen, Circle, Home, MessageSquare, User } from "react-feather";
 
 export default [
   {
@@ -6,12 +6,6 @@ export default [
     title: "Dashboard",
     icon: <Home size={20} />,
     navLink: "/dashboard",
-  },
-  {
-    id: "usersPage",
-    title: "Users",
-    icon: <User size={20} />,
-    navLink: "/users",
   },
   {
     id: "coursePage",
@@ -49,6 +43,12 @@ export default [
         navLink: "/courses/department",
       },
       {
+        id: "courseClassPage",
+        title: "مدیریت کلاس‌ها",
+        icon: <Circle size={12} />,
+        navLink: "/courses/classroom",
+      },
+      {
         id: "courseCreatePage",
         title: "Create New Course",
         icon: <Circle size={12} />,
@@ -68,5 +68,17 @@ export default [
         navLink: "/blogs/list",
       },
     ],
+  },
+  {
+    id: "usersPage",
+    title: "Users",
+    icon: <User size={20} />,
+    navLink: "/users",
+  },
+  {
+    id: "commentsPage",
+    title: "Comments",
+    icon: <MessageSquare size={20} />,
+    navLink: "/comments",
   },
 ];

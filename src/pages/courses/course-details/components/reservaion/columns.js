@@ -1,16 +1,12 @@
 import Avatar from "@components/avatar";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, Eye, Trash2 } from "react-feather";
 import { Badge, Button } from "reactstrap";
-import {
-  courseGroup,
-  deleteCourseReserve,
-  sendReserveToCourse,
-} from "../../../../../core/services/course/course.service";
+import { deleteCourseReserve } from "../../../../../core/services/course/course.service";
 import toast from "react-hot-toast";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
-export const useCourseReserveColumns = () => {
+export const useCourseReserveColumns = (setSelectedReserve) => {
   const { id } = useParams();
   const queryClient = useQueryClient();
 
@@ -19,34 +15,6 @@ export const useCourseReserveColumns = () => {
       queryKey: ["course", "reserves", id],
     });
   };
-
-  const { data: courseGroupData } = useQuery({
-    queryKey: ["course", "group", "reserve"],
-    queryFn: courseGroup,
-    select: (response) => response.data.courseGroupDtos,
-    staleTime: 1000 * 60 * 10,
-    gcTime: 1000 * 60 * 20,
-  });
-
-  const {
-    mutate: reserveToCourse,
-    isPending: acseptIsPending,
-    variables: acseptId,
-  } = useMutation({
-    mutationFn: sendReserveToCourse,
-
-    onSuccess: (response) => {
-      toast.success(response?.data?.message);
-    },
-
-    onError: (error) => {
-      toast.error(error?.response?.data?.message);
-    },
-
-    onSettled: () => {
-      return userDetailInvalidate();
-    },
-  });
 
   const {
     mutate: deleteReserve,
@@ -143,39 +111,19 @@ export const useCourseReserveColumns = () => {
             <Eye size={16} />
           </Button>
 
-          <Button
-            onClick={() => {
-              const groups = courseGroupData?.filter(
-                (group) => group.CourseId === row.courseId,
-              );
-
-              if (!groups?.length) {
-                return toast.error("برای این دوره گروهی تعریف نشده است");
-              } else if (groups?.length === 1) {
-                return reserveToCourse({
-                  courseId: row.courseId,
-                  courseGroupId: groups[0].groupId,
-                  studentId: row.studentId,
-                });
-              } else toast.error("مشکلی در تایید دوره پیش آمده !");
-            }}
-            disabled={
-              row.accept ||
-              !courseGroupData ||
-              (acseptIsPending && acseptId?.courseId === row.courseId)
-            }
-            color="success"
-            outline
-            size="sm"
-            className={`btn-icon ${
-              acseptIsPending && acseptId?.courseId === row.courseId
-                ? "opacity-25"
-                : ""
-            }`}
-            title="تایید رزرو"
-          >
-            <Check size={16} />
-          </Button>
+          {!row.accept && (
+            <Button
+              onClick={() => setSelectedReserve(row)}
+              disabled={row.accept}
+              color="success"
+              outline
+              size="sm"
+              className="btn-icon"
+              title="تایید رزرو"
+            >
+              <Check size={16} />
+            </Button>
+          )}
 
           <Button
             onClick={() => deleteReserve(row.id)}

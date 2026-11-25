@@ -11,3 +11,11 @@ export const updateTechnology = (data) => {
 export const addTechnology = (data) => {
   return apiClient.post("/Technology", data);
 };
+
+export const addCourseTechnology = ({ courseId, data }) => {
+  return apiClient.post("/Course/AddCourseTechnology", data, {
+    params: {
+      courseId,
+    },
+  });
+};

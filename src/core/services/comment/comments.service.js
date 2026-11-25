@@ -19,3 +19,12 @@ export const deleteCourseComment = (id) => {
 export const getCourseCommnets = (id) => {
   return apiClient.get(`/Course/GetCourseCommnets/${id}`);
 };
+
+export const getAllCourseComments = () => {
+  return apiClient.get("/Course/CommentManagment", {
+    params: {
+      PageNumber: 1,
+      RowsOfPage: 9999,
+    },
+  });
+};
