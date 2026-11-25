@@ -1098,7 +1098,8 @@
   // input
   input.form-control,
   select.form-select,
-  textarea.form-control {
+  textarea.form-control,
+  button.form-control {
     background-color: $theme-dark-input-bg;
     color: $theme-dark-body-color;
 

@@ -1,51 +1,36 @@
 import { Field, useFormikContext } from "formik";
 import { Row, Col, Input, Label, Button, FormFeedback } from "reactstrap";
 import { ChevronLeft, ChevronRight } from "react-feather";
-import CourseDescriptionEditor from "../CourseDescriptionEditor";
-import DateFormField from "../../components/DateFormField";
+import CourseDescriptionEditor from "../components/form-editorjs-field/FormEditorField";
 import { NumericFormat } from "react-number-format";
+import DateFormField from "../components/form-date-field/DateFormField";
+import FormField from "../components/form-field/FormField";
+import FormEditorField from "../components/form-editorjs-field/FormEditorField";
 
-const FormField = ({
-  labelText,
-  name,
-  type = "text",
-  min = undefined,
-  placeholder,
-}) => {
-  const { touched, errors } = useFormikContext();
-  return (
-    <Col md={6} xs={12}>
-      <Label className="form-label" for={name}>
-        {labelText}
-      </Label>
-      <Field
-        as={Input}
-        name={name}
-        id={name}
-        type={type}
-        min={min}
-        placeholder={placeholder}
-        invalid={touched[name] && errors[name]}
-      />
-      <FormFeedback>{errors[name]}</FormFeedback>
-    </Col>
-  );
-};
+const stepFields = [
+  "title",
+  "miniDescribe",
+  "cost",
+  "currentCoursePaymentNumber",
+  "capacity",
+  "sessionNumber",
+  "describe",
+  "startTime",
+  "endTime",
+];
 
 const CourseInfoStep = ({ onNext }) => {
   const { values, errors, validateForm, setFieldTouched, setFieldValue } =
     useFormikContext();
-
   const handleNext = async () => {
     const validationErrors = await validateForm();
-
-    if (Object.keys(validationErrors).length) {
-      Object.keys(validationErrors).forEach((name) => {
+    const stepErrors = stepFields.filter((name) => validationErrors[name]);
+    if (stepErrors.length) {
+      stepErrors.forEach((name) => {
         setFieldTouched(name, true, false);
       });
       return;
     }
-
     onNext();
   };
 
@@ -106,7 +91,7 @@ const CourseInfoStep = ({ onNext }) => {
               ساخت به کمک AI
             </Button>
           </div>
-          <CourseDescriptionEditor name="describe" />
+          <FormEditorField name="describe" />
         </Col>
         <DateFormField labelText="زمان شروع دوره" name="startTime" />
         <DateFormField labelText="زمان پایان دوره" name="endTime" />

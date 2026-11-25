@@ -3,7 +3,7 @@ import { Users, Star, ThumbsUp } from "react-feather";
 import { dateConversion } from "../../../../utility/utils/dateConversion";
 import { Link } from "react-router-dom";
 import SideCardInfo from "../../../../common/components/sharing-details/SideCardInfo";
-import CourseEditModal from "./course-edit-modal/CourseEditModal";
+// import CourseEditModal from "./course-edit-modal/CourseEditModal";
 import { useState } from "react";
 
 const InfoCardBtn = ({ color, text, tag = "button", children, onClick }) => {
@@ -95,11 +95,11 @@ const CourseInfoCard = ({ detail }) => {
             text="ویرایش دوره"
             onClick={() => setShow(true)}
           >
-            <CourseEditModal
+            {/* <CourseEditModal
               initialDetails={detail}
               isOpen={show}
               toggle={() => setShow(false)}
-            />
+            /> */}
           </InfoCardBtn>
           <InfoCardBtn color="danger" text="غیرفعال" />
           <InfoCardBtn color="info" text="تکنولوژزی و دسته‌بندی" />

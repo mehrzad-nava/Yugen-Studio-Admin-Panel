@@ -1,8 +1,17 @@
-import { Form } from "react-hook-form";
 import apiClient from "../../api/apiClient";
 
+// ============== GET COURSES ===============
 export const getAllCourses = () => {
   return apiClient.get("/Course/CourseList");
+};
+
+export const getCourseById = (id) => {
+  return apiClient.get(`/Course/${id}`);
+};
+
+// ============== COURSE RESERVES ===============
+export const getCourseReserves = (courseId) => {
+  return apiClient.get(`/CourseReserve/${courseId}`);
 };
 
 export const sendReserveToCourse = ({ courseId, courseGroupId, studentId }) => {
@@ -21,6 +30,7 @@ export const deleteCourseReserve = (id) => {
   });
 };
 
+// ============== GET COURSE DETAILS ===============
 export const courseGroup = () => {
   return apiClient.get("/CourseGroup", {
     params: {
@@ -39,22 +49,23 @@ export const courseList = ({ PageNumber, RowsOfPage }) => {
   });
 };
 
-export const getCourseById = (id) => {
-  return apiClient.get(`/Course/${id}`);
-};
-
-export const getCourseReserves = (courseId) => {
-  return apiClient.get(`/CourseReserve/${courseId}`);
-};
-
 export const getCoursePayments = (courseId) => {
   return apiClient.get("/CoursePayment", {
     params: { CourseId: courseId },
   });
 };
 
-export const updateCourseDetails = ({
-  id,
+export const getCourseTypes = () => apiClient.get("/CourseType/GetCourseTypes");
+
+export const getAllCourseLevels = () =>
+  apiClient.get("/CourseLevel/GetAllCourseLevel");
+
+export const getCourseStatuses = () => apiClient.get("/Status");
+
+export const getAllTerms = () => apiClient.get("/Term");
+
+// ============== CREATE AND UPDATE COURSE ===============
+const courseFormData = ({
   title,
   describe,
   miniDescribe,
@@ -81,7 +92,6 @@ export const updateCourseDetails = ({
   const formData = new FormData();
 
   const fields = {
-    Id: id,
     Title: title,
     Describe: describe,
     MiniDescribe: miniDescribe,
@@ -112,7 +122,33 @@ export const updateCourseDetails = ({
     }
   });
 
+  return formData;
+};
+
+export const createCourse = ({ courseStatusId, ...data }) => {
+  const formData = courseFormData(data);
+  if (courseStatusId != null) {
+    formData.append("CourseStatusId", courseStatusId);
+  }
+
+  return apiClient.post("/Course", formData);
+};
+
+export const updateCourseDetails = ({ id, ...data }) => {
+  const formData = courseFormData(data);
+  formData.append("Id", id);
+
   return apiClient.put("/Course", formData);
 };
 
+// ============== CREATE COURSE ==> ADD COURSE TECH ===============
 
+export const addCourseTechnology = ({ courseId, technologyIds }) => {
+  return apiClient.post(
+    "/Course/AddCourseTechnology",
+    technologyIds.map((techId) => ({ techId })),
+    {
+      params: { courseId },
+    },
+  );
+};

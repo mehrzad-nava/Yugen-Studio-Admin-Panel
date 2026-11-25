@@ -4,7 +4,7 @@ import StatsHorizontal from "@components/widgets/stats/StatsHorizontal";
 import { BookOpen, CreditCard, UserCheck, Users } from "react-feather";
 import { useUsers } from "../../hooks/useUsers";
 import { useTeachers } from "../../hooks/useTeachers";
-import { useCourses } from "../../hooks/useCourses";
+import { useCourses } from "../../hooks/course-hooks/useCourses";
 import { useQuery } from "@tanstack/react-query";
 import {
   getDashboardData,

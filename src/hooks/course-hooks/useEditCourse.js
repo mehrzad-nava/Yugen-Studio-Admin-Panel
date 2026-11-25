@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { updateCourseDetails } from "../core/services/course/course.service";
+import { updateCourseDetails } from "../../core/services/course/course.service";
 import toast from "react-hot-toast";
 
 export const useEditCourse = () => {

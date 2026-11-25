@@ -1,5 +1,5 @@
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import { getAllCourses } from "../core/services/course/course.service";
+import { getAllCourses } from "../../core/services/course/course.service";
 
 export const useCourses = () => {
   return useQuery({
