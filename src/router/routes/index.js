@@ -21,9 +21,12 @@ import TechnologyManagement from "../../pages/courses/technology/TechnologyManag
 import CourseLevelManagement from "../../pages/courses/course-level/CourseLevelManagement";
 import CourseStatusManagement from "../../pages/courses/course-status/CourseStatusManagement";
 import DepartmentManagement from "../../pages/courses/department/DepartmentManagement";
-import CreateCoursePage from "../../pages/courses/create-course/CreateCoursePage";
 import AllCommentsList from "../../pages/comments/AllCommentsList";
 import ClassRoomPage from "../../pages/courses/class-room/ClassRoomPage";
+import EditCoursePage from "../../pages/courses/course-update-create/edit-course/EditCoursePage";
+import CreateCoursePage from "../../pages/courses/course-update-create/create-course/CreateCoursePage";
+import CreateBlogPage from "../../pages/blogs/blog-update-create/create-blog/CreateBlogPage";
+import EditBlogPage from "../../pages/blogs/blog-update-create/edit-blog/EditBlogPage";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -84,6 +87,14 @@ const Routes = [
     element: <CourseDetailPage />,
   },
   {
+    path: "/courses/create",
+    element: <CreateCoursePage />,
+  },
+  {
+    path: "/courses/edit/:id",
+    element: <EditCoursePage />,
+  },
+  {
     path: "/courses/technology",
     element: <TechnologyManagement />,
   },
@@ -104,10 +115,6 @@ const Routes = [
     element: <ClassRoomPage />,
   },
   {
-    path: "/courses/create",
-    element: <CreateCoursePage />,
-  },
-  {
     path: "/blogs",
     element: <Navigate to="/blogs/list" replace />,
   },
@@ -118,6 +125,14 @@ const Routes = [
   {
     path: "/blogs/details/:id",
     element: <BlogDetailPage />,
+  },
+  {
+    path: "/blogs/create",
+    element: <CreateBlogPage />,
+  },
+  {
+    path: "/blogs/edit/:id",
+    element: <EditBlogPage />,
   },
   {
     path: "/comments",

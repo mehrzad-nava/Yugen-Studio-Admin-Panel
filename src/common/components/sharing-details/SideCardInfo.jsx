@@ -2,7 +2,7 @@ import { BookOpen } from "react-feather";
 import { Badge, Card, CardBody, CardImg, Col, Row } from "reactstrap";
 
 const SideCardInfo = ({
-  courseImage,
+  blogImage,
   title,
   isActive,
   userName,
@@ -14,10 +14,10 @@ const SideCardInfo = ({
     <>
       <Card className="overflow-hidden">
         <div className="position-relative">
-          {courseImage ? (
+          {blogImage ? (
             <CardImg
               top
-              src={courseImage}
+              src={blogImage}
               alt={title}
               style={{
                 height: "180px",
@@ -47,7 +47,7 @@ const SideCardInfo = ({
         </CardBody>
       </Card>
 
-      <Row className="mt-2 g-1">
+      <Row className="g-1">
         {rowCubeData &&
           rowCubeData.map((el, index) => {
             const { Icon, title, content } = el;

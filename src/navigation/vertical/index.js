@@ -19,6 +19,12 @@ export default [
         navLink: "/courses/list",
       },
       {
+        id: "courseCreatePage",
+        title: "Create New Course",
+        icon: <Circle size={12} />,
+        navLink: "/courses/create",
+      },
+      {
         id: "courseTechnologyPage",
         title: "تکنولوژی‌ها",
         icon: <Circle size={12} />,
@@ -48,24 +54,24 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/courses/classroom",
       },
-      {
-        id: "courseCreatePage",
-        title: "Create New Course",
-        icon: <Circle size={12} />,
-        navLink: "/courses/create",
-      },
     ],
   },
   {
     id: "blogsPage",
-    title: "مدریت اخبار",
+    title: "مدریت بلاگ‌ها",
     icon: <BookOpen size={20} />,
     children: [
       {
         id: "blogListPage",
-        title: "List",
+        title: "Blog List",
         icon: <Circle size={12} />,
         navLink: "/blogs/list",
+      },
+      {
+        id: "blogCreatePage",
+        title: "Create New Blog",
+        icon: <Circle size={12} />,
+        navLink: "/blogs/create",
       },
     ],
   },

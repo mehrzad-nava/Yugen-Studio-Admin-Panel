@@ -9,7 +9,6 @@ import {
 import MoreDetailTab from "../../../../../common/components/sharing-details/MoreDetailTab";
 
 const BlogMoreDetailsTabs = ({ detail }) => {
-    
   const statsData = [
     {
       Icon: Eye,
@@ -52,7 +51,7 @@ const BlogMoreDetailsTabs = ({ detail }) => {
     },
     {
       Icon: Star,
-      title: "امتیاز خبر",
+      title: "امتیاز بلاگ",
       content: detail?.newsRate?.avg?.toFixed(1) ?? 0,
       color: "warning",
     },
@@ -68,7 +67,7 @@ const BlogMoreDetailsTabs = ({ detail }) => {
 
   return (
     <MoreDetailTab
-      title="جزئیات خبر"
+      title="جزئیات بلاگ"
       statsData={statsData}
       interactionData={interactionData}
       miniDescribe={detail?.miniDescribe}
