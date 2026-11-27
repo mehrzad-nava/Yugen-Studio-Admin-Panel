@@ -7,24 +7,14 @@ export const getTermWithId = ({ Id }) => apiClient.get(`/Term/${Id}`);
 
 // ================= POST ====================
 
-export const addTerm = ({ termName, departmentId, startDate, endDate }) =>
-  apiClient.post("/Term", { termName, departmentId, startDate, endDate });
+export const addTerm = (data) => apiClient.post("/Term", data);
+
+export const addTermCloseDate = (data) =>
+  apiClient.post("/Term/AddTermCloseDate", data);
 
 // ================= PUT ====================
 
-export const updateTerm = ({
-  id,
-  termName,
-  departmentId,
-  startDate,
-  endDate,
-  expire,
-}) =>
-  apiClient.put("/Term", {
-    id,
-    termName,
-    departmentId,
-    startDate,
-    endDate,
-    expire,
-  });
+export const updateTerm = (data) => apiClient.put("/Term", data);
+
+export const updateTermCloseDate = (data) =>
+  apiClient.put("/Term/UpdateTermCloseDate", data);

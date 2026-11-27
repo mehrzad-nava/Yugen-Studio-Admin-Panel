@@ -3,7 +3,7 @@ import { getAllClassrooms } from "../../../core/services/classroom/classroom.ser
 import { useState } from "react";
 import { getPageItems } from "../../../utility/utils/getPageItems";
 import { getClassRoomColumns } from "./columns";
-import { Card, CardBody, Col, Row } from "reactstrap";
+import { Col, Row } from "reactstrap";
 import SearchInput from "../../../common/components/search/SearchInput";
 import ListTable from "../../../common/components/tabels/ListTable";
 import PaginationComponent from "../../../common/components/pagination/PaginationComponent";
@@ -11,6 +11,7 @@ import BreadCrumbs from "../../../@core/components/breadcrumbs";
 import ClassRoomSideCard from "./components/ClassRoomSideCard";
 import ClassRoomDetailModal from "./components/ClassRoomDetailModal";
 import AddClassRoomModal from "./components/AddClassRoomModal";
+import EditClassRoomModal from "./components/EditClassRoomModal";
 
 const ClassRoomPage = () => {
   const { data: classrooms, isPending } = useQuery({
@@ -20,8 +21,6 @@ const ClassRoomPage = () => {
     staleTime: 1000 * 60 * 10,
     gcTime: 1000 * 60 * 15,
   });
-
-  console.log(classrooms);
 
   const [selectedClassRoom, setSelectedClassRoom] = useState(null);
   const [showDetailModal, setShowDetailModal] = useState(false);
@@ -96,7 +95,11 @@ const ClassRoomPage = () => {
           setShowEditModal(true);
         }}
       />
-
+      <EditClassRoomModal
+        open={showEditModal}
+        toggle={() => setShowEditModal(false)}
+        classroom={selectedClassRoom}
+      />
       <AddClassRoomModal
         open={showAddModal}
         toggle={() => setShowAddModal(false)}

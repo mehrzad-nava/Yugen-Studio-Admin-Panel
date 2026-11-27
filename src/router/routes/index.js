@@ -24,6 +24,8 @@ import DepartmentManagement from "../../pages/courses/department/DepartmentManag
 import CreateCoursePage from "../../pages/courses/create-course/CreateCoursePage";
 import AllCommentsList from "../../pages/comments/AllCommentsList";
 import ClassRoomPage from "../../pages/courses/class-room/ClassRoomPage";
+import TermManagement from "../../pages/courses/term/TermManagement";
+import BuildingsPage from "../../pages/buildings/BuildingsPage";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -104,6 +106,10 @@ const Routes = [
     element: <ClassRoomPage />,
   },
   {
+    path: "/courses/term",
+    element: <TermManagement />,
+  },
+  {
     path: "/courses/create",
     element: <CreateCoursePage />,
   },
@@ -123,6 +129,10 @@ const Routes = [
     path: "/comments",
     element: <AllCommentsList />,
   },
+  {
+    path: "/buildings",
+    element: <BuildingsPage />,
+  },  
   {
     path: "/login",
     element: <Login />,

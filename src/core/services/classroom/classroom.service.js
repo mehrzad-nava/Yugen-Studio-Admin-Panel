@@ -7,14 +7,8 @@ export const getClassroomWithId = ({ Id }) => apiClient.get(`/ClassRoom/${Id}`);
 
 // ================= POST ====================
 
-export const createClassroom = ({ id, classRoomName, capacity, buildingId }) =>
-  apiClient.post("/ClassRoom", { id, classRoomName, capacity, buildingId });
+export const createClassroom = (data) => apiClient.post("/ClassRoom", data);
 
 // ================= PUT ====================
 
-export const updateClassroomWithId = ({
-  id,
-  classRoomName,
-  capacity,
-  buildingId,
-}) => apiClient.put("/ClassRoom", { id, classRoomName, capacity, buildingId });
+export const updateClassroomWithId = (data) => apiClient.put("/ClassRoom", data);

@@ -3,37 +3,15 @@ import apiClient from "../../api/apiClient";
 
 export const getAllBuildings = () => apiClient.get("/Building");
 
-export const getBuildingWithId = ({ Id }) => apiClient.get(`/Building/${Id}`);
+export const getBuildingWithId = (id) => apiClient.get(`/Building/${id}`);
 
 // ================= POST =====================
 
-export const createBuilding = ({
-  id,
-  buildingName,
-  floor,
-  latitude,
-  longitude,
-}) =>
-  apiClient.post("/Building", { id, buildingName, floor, latitude, longitude });
+export const createBuilding = (data) => apiClient.post("/Building", data);
 
 // ================= PUT =====================
 
-export const updateBuildingWithId = ({
-  id,
-  buildingName,
-  floor,
-  latitude,
-  longitude,
-  active,
-}) =>
-  apiClient.put("/Building", {
-    id,
-    buildingName,
-    floor,
-    latitude,
-    longitude,
-    active,
-  });
+export const updateBuildingWithId = (data) => apiClient.put("/Building", data);
 
-export const changeBuildingActiveState = ({ active, id }) =>
-  apiClient.put("/Building", { active, id });
+export const changeBuildingActiveState = (data) =>
+  apiClient.put("/Building/Active", data);
