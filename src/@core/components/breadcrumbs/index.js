@@ -25,7 +25,7 @@ import {
 
 const BreadCrumbs = (props) => {
   // ** Props
-  const { data, title } = props;
+  const { data = [], title } = props;
 
   const renderBreadCrumbs = () => {
     return data.map((item, index) => {

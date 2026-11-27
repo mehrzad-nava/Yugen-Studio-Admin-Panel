@@ -27,6 +27,8 @@ import EditCoursePage from "../../pages/courses/course-update-create/edit-course
 import CreateCoursePage from "../../pages/courses/course-update-create/create-course/CreateCoursePage";
 import CreateBlogPage from "../../pages/blogs/blog-update-create/create-blog/CreateBlogPage";
 import EditBlogPage from "../../pages/blogs/blog-update-create/edit-blog/EditBlogPage";
+import TermManagement from "../../pages/courses/term/TermManagement";
+import BuildingsPage from "../../pages/buildings/BuildingsPage";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -115,6 +117,10 @@ const Routes = [
     element: <ClassRoomPage />,
   },
   {
+    path: "/courses/term",
+    element: <TermManagement />,
+  },
+  {
     path: "/blogs",
     element: <Navigate to="/blogs/list" replace />,
   },
@@ -138,6 +144,10 @@ const Routes = [
     path: "/comments",
     element: <AllCommentsList />,
   },
+  {
+    path: "/buildings",
+    element: <BuildingsPage />,
+  },  
   {
     path: "/login",
     element: <Login />,

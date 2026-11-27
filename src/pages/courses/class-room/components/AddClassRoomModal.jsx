@@ -11,20 +11,20 @@ import {
 } from "reactstrap";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Select from "react-select";
 import { selectThemeColors } from "@utils";
 import { getBuildingList } from "../../../../core/services/department/department.service";
+import { createClassroom } from "../../../../core/services/classroom/classroom.service";
+import toast from "react-hot-toast";
 
 const validationSchema = Yup.object({
   classRoomName: Yup.string().trim().required("نام کلاس الزامی است"),
-
   capacity: Yup.number()
     .typeError("ظرفیت باید عدد باشد")
     .integer("ظرفیت باید عدد صحیح باشد")
     .min(1, "ظرفیت باید حداقل یک نفر باشد")
     .required("ظرفیت کلاس الزامی است"),
-
   buildingId: Yup.string().required("انتخاب ساختمان الزامی است"),
 });
 
@@ -34,6 +34,21 @@ const AddClassRoomModal = ({ open, toggle }) => {
     queryFn: getBuildingList,
     select: (response) => response.data,
     staleTime: 1000 * 60 * 10,
+  });
+
+  const queryClient = useQueryClient();
+  const { mutate: addClassRoom, isPending: isAdding } = useMutation({
+    mutationFn: createClassroom,
+    onSuccess: async (response) => {
+      toast.success(response?.data?.message || "کلاس با موفقیت اضافه شد");
+      await queryClient.invalidateQueries({
+        queryKey: ["classroom", "list"],
+      });
+      toggle();
+    },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message || "افزودن کلاس ناموفق بود");
+    },
   });
 
   const options =
@@ -50,7 +65,7 @@ const AddClassRoomModal = ({ open, toggle }) => {
     },
     validationSchema,
     onSubmit: (values) => {
-      console.log(values);
+      addClassRoom(values);
     },
   });
 
@@ -109,6 +124,7 @@ const AddClassRoomModal = ({ open, toggle }) => {
                 formik.setFieldValue("buildingId", option?.value ?? "")
               }
               isLoading={isPending}
+              isDisabled={isAdding}
               placeholder="ساختمان را انتخاب کنید"
             />
 
@@ -123,8 +139,8 @@ const AddClassRoomModal = ({ open, toggle }) => {
             انصراف
           </Button>
 
-          <Button color="primary" type="submit">
-            افزودن کلاس
+          <Button color="primary" type="submit" disabled={isAdding}>
+            {isAdding ? "در حال افزودن..." : "افزودن کلاس"}
           </Button>
         </ModalFooter>
       </Form>
