@@ -2,9 +2,9 @@ import { useFormikContext } from "formik";
 import { Row, Col, Input, Label, Button, FormFeedback } from "reactstrap";
 import { ChevronLeft, ChevronRight } from "react-feather";
 import { NumericFormat } from "react-number-format";
-import FormField from "../../../../create/form-field-components/form-field/FormField";
-import FormEditorField from "../../../../create/form-field-components/form-editorjs-field/FormEditorField";
-import DateFormField from "../../../../create/form-field-components/form-date-field/DateFormField";
+import FormField from "../../../../../common/components/form-field-components/form-field/FormField";
+import FormEditorField from "../../../../../common/components/form-field-components/form-editorjs-field/FormEditorField";
+import DateFormField from "../../../../../common/components/form-field-components/form-date-field/DateFormField";
 
 const stepFields = [
   "title",

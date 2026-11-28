@@ -2,24 +2,24 @@ import apiClient from "../../api/apiClient";
 // ================= GET =====================
 
 // for Admin access
-export const getAllScheduals = ({ startDate, endDate, courseId }) =>
+export const getAllSchedules = ({ startDate, endDate, courseId }) =>
   apiClient.get("/Schedual/GetAdminScheduals", {
     params: { startDate, endDate, courseId },
   });
 
 // for Teacher access
-export const getAllSchedualsForTeacher = ({ startDate, endDate }) =>
+export const getAllTeacherSchedules = ({ startDate, endDate }) =>
   apiClient.get("/Schedual/GetTeacherScheduals", {
     params: { startDate, endDate },
   });
 
 // for Admin and Teacher access
-export const getAllStudentSchedualsWithId = ({
+export const getAllStudentSchedulesWithId = ({
   startDate,
   endDate,
   StudentId,
 }) =>
-  apiClient.get("/Schedual/GetAdminScheduals", {
+  apiClient.get("/Schedual/GetStudentScheduals", {
     params: { startDate, endDate, StudentId },
   });
 
@@ -28,7 +28,7 @@ export const getAllStudentSchedualsWithId = ({
 export const addSchedule = ({
   courseGroupId,
   startDate,
-  startDate,
+  startTime,
   endTime,
   weekNumber,
   rowEffect,

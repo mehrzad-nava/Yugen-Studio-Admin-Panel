@@ -2,7 +2,7 @@ import { useFormikContext } from "formik";
 import { Row, Button } from "reactstrap";
 import { ChevronLeft, ChevronRight } from "react-feather";
 
-import FormImageUploader from "../../../../create/form-field-components/form-image-uploader/FormImageUploder";
+import FormImageUploader from "../../../../../common/components/form-field-components/form-image-uploader/FormImageUploder";
 
 const stepFields = ["image"];
 
@@ -12,9 +12,7 @@ const BlogCoverStep = ({ onNext, onPrevious, imageUrl }) => {
   const handleNext = async () => {
     const validationErrors = await validateForm();
 
-    const stepErrors = stepFields.filter(
-      (name) => validationErrors[name],
-    );
+    const stepErrors = stepFields.filter((name) => validationErrors[name]);
 
     if (stepErrors.length) {
       stepErrors.forEach((name) => {
@@ -30,32 +28,19 @@ const BlogCoverStep = ({ onNext, onPrevious, imageUrl }) => {
     <>
       <h5 className="mb-25">کاور بلاگ</h5>
 
-      <p className="text-muted mb-2">
-        تصویر اصلی بلاگ را انتخاب و آپلود کنید
-      </p>
+      <p className="text-muted mb-2">تصویر اصلی بلاگ را انتخاب و آپلود کنید</p>
 
       <Row>
-        <FormImageUploader
-          labelText="تصویر بلاگ"
-          imageUrl={imageUrl}
-        />
+        <FormImageUploader labelText="تصویر بلاگ" imageUrl={imageUrl} />
       </Row>
 
       <div className="d-flex justify-content-between mt-2">
-        <Button
-          type="button"
-          color="primary"
-          onClick={onPrevious}
-        >
+        <Button type="button" color="primary" onClick={onPrevious}>
           <ChevronRight size={14} className="me-50" />
           قبلی
         </Button>
 
-        <Button
-          type="button"
-          color="primary"
-          onClick={handleNext}
-        >
+        <Button type="button" color="primary" onClick={handleNext}>
           بعدی
           <ChevronLeft size={14} className="ms-50" />
         </Button>

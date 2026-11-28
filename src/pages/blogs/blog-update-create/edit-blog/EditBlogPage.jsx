@@ -60,7 +60,7 @@ const EditBlogPage = () => {
 
       const response = await editBlog(blogData);
 
-      toast.success(response?.data?.message ?? "بلاگ با موفقیت ویرایش شد");
+      toast.success(response?.data?.message);
 
       queryClient.invalidateQueries({
         queryKey: ["list", "blogs"],
@@ -72,7 +72,7 @@ const EditBlogPage = () => {
 
       navigate("/blogs/list");
     } catch (error) {
-      toast.error(error?.response?.data?.message ?? "خطا در ویرایش بلاگ");
+      toast.error(error?.response?.data?.message);
     }
   };
 

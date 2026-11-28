@@ -1,8 +1,8 @@
 import { useFormikContext } from "formik";
 import { Row, Button } from "reactstrap";
 import { ChevronLeft, ChevronRight } from "react-feather";
-import FormField from "../../../../create/form-field-components/form-field/FormField";
-import FormSelectField from "../../../../create/form-field-components/form-select-field/FormSelectField";
+import FormField from "../../../../../common/components/form-field-components/form-field/FormField";
+import FormSelectField from "../../../../../common/components/form-field-components/form-select-field/FormSelectField";
 import { useCourseFormOptions } from "../../../../../hooks/course-hooks/useCourseFormOptions";
 
 const stepFields = [

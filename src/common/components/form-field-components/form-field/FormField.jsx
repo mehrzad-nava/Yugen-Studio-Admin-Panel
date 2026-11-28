@@ -10,10 +10,11 @@ const FormField = ({
   disabled = false,
   placeholder,
   isUnknown,
+  md = 6,
 }) => {
   const { touched, errors } = useFormikContext();
   return (
-    <Col md={6} xs={12}>
+    <Col md={md} xs={12}>
       <Label className="form-label" for={name}>
         {labelText}
       </Label>

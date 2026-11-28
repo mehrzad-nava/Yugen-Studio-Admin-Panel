@@ -2,9 +2,9 @@ import { useFormikContext } from "formik";
 import { Row, Button } from "reactstrap";
 import { ChevronLeft, ChevronRight } from "react-feather";
 import { useDropzone } from "react-dropzone";
-import FormField from "../../../../create/form-field-components/form-field/FormField";
+import FormField from "../../../../../common/components/form-field-components/form-field/FormField";
 import "@styles/react/libs/file-uploader/file-uploader.scss";
-import FormImageUploader from "../../../../create/form-field-components/form-image-uploader/FormImageUploder";
+import FormImageUploader from "../../../../../common/components/form-field-components/form-image-uploader/FormImageUploder";
 
 const stepFields = [
   "googleTitle",

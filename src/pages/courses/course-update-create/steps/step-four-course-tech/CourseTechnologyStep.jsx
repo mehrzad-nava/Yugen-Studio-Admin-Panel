@@ -1,7 +1,7 @@
 import { useFormikContext } from "formik";
 import { Row, Button } from "reactstrap";
 import { ChevronLeft, ChevronRight } from "react-feather";
-import FormSelectField from "../../../../create/form-field-components/form-select-field/FormSelectField";
+import FormSelectField from "../../../../../common/components/form-field-components/form-select-field/FormSelectField";
 import { formFieldOptions } from "../../../../../utility/utils/selectOptions";
 import { useTechnologies } from "../../../../../hooks/useTechnologies";
 

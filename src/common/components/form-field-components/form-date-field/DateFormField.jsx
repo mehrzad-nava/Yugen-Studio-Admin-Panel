@@ -8,7 +8,7 @@ import "@daypicker/react/style.css";
 import "./DateFormField.scss";
 import { dateConversion } from "../../../../utility/utils/dateConversion";
 
-const DateFormField = ({ labelText, name }) => {
+const DateFormField = ({ labelText, name, md = 6 }) => {
   const { i18n } = useTranslation("common");
 
   const isPersian = i18n.language === "fa";
@@ -49,7 +49,7 @@ const DateFormField = ({ labelText, name }) => {
   };
 
   return (
-    <Col md={6} xs={12}>
+    <Col md={md} xs={12}>
       <Label className="form-label" for={name}>
         {labelText}
       </Label>

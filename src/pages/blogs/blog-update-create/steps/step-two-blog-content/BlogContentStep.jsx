@@ -2,7 +2,7 @@ import { useFormikContext } from "formik";
 import { Row, Col, Button, Label } from "reactstrap";
 import { ChevronLeft, ChevronRight } from "react-feather";
 
-import FormEditorField from "../../../../create/form-field-components/form-editorjs-field/FormEditorField";
+import FormEditorField from "../../../../../common/components/form-field-components/form-editorjs-field/FormEditorField";
 
 const stepFields = ["describe"];
 

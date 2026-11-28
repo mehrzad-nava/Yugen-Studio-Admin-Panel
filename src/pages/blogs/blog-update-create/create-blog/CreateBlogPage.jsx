@@ -47,7 +47,7 @@ const CreateBlogPage = () => {
 
       navigate("/blogs/list");
     } catch (error) {
-      toast.error(error?.response?.data?.message ?? "خطا در ایجاد بلاگ");
+      toast.error(error?.response?.data?.message);
     }
   };
 

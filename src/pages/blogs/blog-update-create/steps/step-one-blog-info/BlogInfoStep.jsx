@@ -2,8 +2,8 @@ import { useFormikContext } from "formik";
 import { Row, Col, Button, Input, Label } from "reactstrap";
 import { ChevronLeft, ChevronRight } from "react-feather";
 
-import FormField from "../../../../create/form-field-components/form-field/FormField";
-import FormSelectField from "../../../../create/form-field-components/form-select-field/FormSelectField";
+import FormField from "../../../../../common/components/form-field-components/form-field/FormField";
+import FormSelectField from "../../../../../common/components/form-field-components/form-select-field/FormSelectField";
 
 import { formFieldOptions } from "../../../../../utility/utils/selectOptions";
 import { useBlogCategories } from "../../../../../hooks/blog-books/useBlogCategories";

@@ -56,7 +56,7 @@ const FormImageUploader = ({ labelText, imageUrl = "" }) => {
           <UploadCloud size={48} className="text-primary mb-1" />
           <h5>فایل ها را اینجا بکشید یا کلیک کنید</h5>
           <p className="text-secondary mb-0">
-            فایل ها را اینجا رها کنید یا روی{" "}
+            فایل ها را اینجا رها کنید یا روی
             <span className="text-primary">مرور</span> کلیک کنید
           </p>
         </div>

@@ -1,4 +1,12 @@
-import { BookOpen, Circle, Home, Layers, MessageSquare, User } from "react-feather";
+import {
+  BookOpen,
+  Calendar,
+  Circle,
+  Home,
+  Layers,
+  MessageSquare,
+  User,
+} from "react-feather";
 
 export default [
   {
@@ -84,6 +92,19 @@ export default [
         title: "Create New Blog",
         icon: <Circle size={12} />,
         navLink: "/blogs/create",
+      },
+    ],
+  },
+  {
+    id: "scheduleManagement",
+    title: "مدیریت بازه زمانی",
+    icon: <Calendar size={20} />,
+    children: [
+      {
+        id: "adminSchedule",
+        title: "بازه زمانی ادمین",
+        icon: <Circle size={12} />,
+        navLink: "/schedule/admin",
       },
     ],
   },
