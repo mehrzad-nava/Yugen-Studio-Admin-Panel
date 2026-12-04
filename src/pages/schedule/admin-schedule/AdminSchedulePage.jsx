@@ -1,34 +1,31 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Row, Col, Card, Spinner } from "reactstrap";
-
 import ScheduleSidebar from "../components/ScheduleSidebar";
 import ScheduleCalendar from "../components/ScheduleCalender";
 import AddScheduleModal from "../components/add-schedule-modal/AddScheduleModal";
-
-import { useAdminSchedules } from "../../../hooks/schedule-hooks/useAdminSchedules";
 import { mapSchedulesToEvents } from "../../../utility/utils/mapSchedulesToEvents";
-
 import "@styles/react/apps/app-calendar.scss";
 import { useQuery } from "@tanstack/react-query";
 import { courseList } from "../../../core/services/course/course.service";
 import { formFieldOptions } from "../../../utility/utils/selectOptions";
 import SessionDetailsModal from "../components/session-details-modal/SessionDetailsModal";
+import { useAdminSchedule } from "../../../hooks/schedule-hooks/useAdminSchedule";
 
 const AdminSchedulePage = () => {
   const [dateRange, setDateRange] = useState({
     startDate: "",
     endDate: "",
   });
-
   const [courseId, setCourseId] = useState("");
   const [addScheduleModal, setAddScheduleModal] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const calendarRef = useRef(null);
 
   const {
     data: schedules,
     isFetching,
     isError,
-  } = useAdminSchedules({
+  } = useAdminSchedule({
     ...dateRange,
     courseId,
   });
@@ -64,17 +61,40 @@ const AdminSchedulePage = () => {
     setSelectedEvent(null);
   };
 
+  const selectedSchedule = schedules?.find(
+    (schedule) => schedule.id === selectedEvent?.id,
+  );
+
+  const handleApplyDateRange = ({ startDate, endDate }) => {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    start.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
+    end.setDate(end.getDate() + 1);
+    calendarRef.current?.getApi().changeView("listRange", {
+      start,
+      end,
+    });
+  };
+
+  const handleResetDateRange = () => {
+    calendarRef.current?.getApi().changeView("dayGridMonth");
+  };
+
   return (
     <Card className="app-calendar overflow-hidden border mb-0">
       <Row className="g-0">
         <Col lg={2} xs={12} className="border-end">
           <ScheduleSidebar
             courseOptions={courseOptions}
-            courses={courses}
             isCoursesPending={isCoursesPending}
+            isCoursesError={isCoursesError}
             onAddSchedule={openAddScheduleModal}
             courseId={courseId}
             setCourseId={setCourseId}
+            onApplyDateRange={handleApplyDateRange}
+            onResetDateRange={handleResetDateRange}
           />
         </Col>
         <Col lg={10} xs={12}>
@@ -95,6 +115,7 @@ const AdminSchedulePage = () => {
             </div>
           )}
           <ScheduleCalendar
+            calendarRef={calendarRef}
             events={events}
             onEventClick={handleEventClick}
             onDatesSet={setDateRange}
@@ -115,6 +136,7 @@ const AdminSchedulePage = () => {
       {selectedEvent && (
         <SessionDetailsModal
           event={selectedEvent}
+          attendanceStatus={selectedSchedule?.AP}
           toggle={closeSessionDetailsModal}
         />
       )}

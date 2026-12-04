@@ -3,7 +3,6 @@ import {
   Modal,
   ModalHeader,
   ModalBody,
-  ModalFooter,
   Button,
   Spinner,
   Row,
@@ -21,8 +20,11 @@ import {
 import { useSessionDetails } from "../../../../hooks/session-hooks/useSessionDetails";
 import AddSessionFileModal from "./add-session-file-modal/AddSessionFileModal";
 import SessionFiles from "./SessionFiles";
+import SessionHomeworkModal from "./session-homework-modal/SessionHomeworkModal";
+import SessionStudentsModal from "./session-students-modal/SessionStudentsModal";
+import SessionAttendance from "./SessionAttendance";
 
-const SessionDetailsModal = ({ event, toggle }) => {
+const SessionDetailsModal = ({ event, toggle, attendanceStatus }) => {
   const {
     data: sessionDetails,
     isPending,
@@ -31,8 +33,20 @@ const SessionDetailsModal = ({ event, toggle }) => {
 
   const [addFileModal, setAddFileModal] = useState(false);
 
+  const [homeworkModal, setHomeworkModal] = useState(false);
+
+  const [studentsModal, setStudentsModal] = useState(false);
+
+  const toggleHomeworkModal = () => {
+    setHomeworkModal((prev) => !prev);
+  };
+
   const toggleAddFileModal = () => {
     setAddFileModal((prev) => !prev);
+  };
+
+  const toggleStudentsModal = () => {
+    setStudentsModal((prev) => !prev);
   };
 
   const sessionFiles = sessionDetails?.sessionFileDtos ?? [];
@@ -91,42 +105,53 @@ const SessionDetailsModal = ({ event, toggle }) => {
                   </div>
                 </Col>
               </Row>
+              <SessionAttendance
+                sessionId={event.id}
+                attendanceStatus={attendanceStatus}
+              />
               <div className="d-flex flex-wrap gap-1 mb-2">
                 <Button color="primary" outline onClick={toggleAddFileModal}>
                   <FilePlus size={16} className="me-50" />
                   افزودن فایل
                 </Button>
-                <Button color="primary" outline disabled>
+                <Button color="primary" outline onClick={toggleHomeworkModal}>
                   <Clipboard size={16} className="me-50" />
                   تکالیف
                 </Button>
-                <Button color="primary" outline disabled>
+                <Button color="primary" outline onClick={toggleStudentsModal}>
                   <Users size={16} className="me-50" />
                   دانشجویان
                 </Button>
               </div>
 
               <hr />
-              
-              <SessionFiles
-                sessionFiles={sessionFiles}
-                sessionId={event.id}
-                canDelete
-              />
+
+              <SessionFiles sessionFiles={sessionFiles} sessionId={event.id} />
             </>
           )}
         </ModalBody>
-        <ModalFooter>
-          <Button color="secondary" outline onClick={toggle}>
-            بستن
-          </Button>
-        </ModalFooter>
       </Modal>
       {addFileModal && (
         <AddSessionFileModal
           open={addFileModal}
           toggle={toggleAddFileModal}
           sessionId={event.id}
+        />
+      )}
+      {homeworkModal && (
+        <SessionHomeworkModal
+          open={homeworkModal}
+          toggle={toggleHomeworkModal}
+          sessionId={event.id}
+          sessionTitle={sessionDetails?.sessionTitle}
+        />
+      )}
+      {studentsModal && (
+        <SessionStudentsModal
+          open={studentsModal}
+          toggle={toggleStudentsModal}
+          sessionId={event.id}
+          sessionTitle={sessionDetails?.sessionTitle}
         />
       )}
     </>

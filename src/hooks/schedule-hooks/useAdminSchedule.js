@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getAllSchedules } from "../../core/services/schedule/schedule.service";
 
-export const useAdminSchedules = ({ startDate, endDate, courseId }) =>
+export const useAdminSchedule = ({ startDate, endDate, courseId }) =>
   useQuery({
     queryKey: ["schedules", "admin", startDate, endDate, courseId],
     queryFn: () =>

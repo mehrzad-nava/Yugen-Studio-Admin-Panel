@@ -1,11 +1,8 @@
 import { Button, Input, Label } from "reactstrap";
 import { Plus } from "react-feather";
 import Select from "react-select";
-import { useQuery } from "@tanstack/react-query";
 import { selectThemeColors } from "@utils";
-
-import { courseList } from "../../../core/services/course/course.service";
-import { formFieldOptions } from "../../../utility/utils/selectOptions";
+import ScheduleDateFilter from "./session-details-modal/schedule-date-filter/ScheduleDateFilter";
 
 const ScheduleSidebar = ({
   onAddSchedule,
@@ -13,6 +10,14 @@ const ScheduleSidebar = ({
   setCourseId,
   isCoursesPending,
   courseOptions = [],
+  showCourseFilter = true,
+  onApplyDateRange,
+  onResetDateRange,
+  showStudentFilter = false,
+  studentOptions = [],
+  isStudentsPending = false,
+  studentId,
+  setStudentId,
 }) => {
   return (
     <div className="p-2">
@@ -20,30 +25,55 @@ const ScheduleSidebar = ({
         <Plus size={16} className="me-50" />
         افزودن زمان‌بندی
       </Button>
-      <div className="mb-1">
-        <Label className="form-label">انتخاب دوره</Label>
-        <Select
-          theme={selectThemeColors}
-          className="react-select"
-          classNamePrefix="select"
-          options={courseOptions}
-          isLoading={isCoursesPending}
-          placeholder="دوره را انتخاب کنید"
-          value={
-            courseOptions.find((option) => option.value === courseId) ?? null
-          }
-          onChange={(option) => setCourseId(option?.value ?? "")}
-        />
-      </div>
-
-      <div className="mb-1">
-        <Label className="form-label">تاریخ شروع</Label>
-        <Input placeholder="انتخاب تاریخ شروع" disabled />
-      </div>
-      <div className="mb-1">
-        <Label className="form-label">تاریخ پایان</Label>
-        <Input placeholder="انتخاب تاریخ پایان" disabled />
-      </div>
+      {showCourseFilter && (
+        <div className="mb-1">
+          <Label className="form-label">انتخاب دوره</Label>
+          <Select
+            theme={selectThemeColors}
+            className="react-select"
+            classNamePrefix="select"
+            options={courseOptions}
+            isLoading={isCoursesPending}
+            placeholder="دوره را انتخاب کنید"
+            value={
+              courseOptions.find((option) => option.value === courseId) ?? null
+            }
+            onChange={(option) => setCourseId(option?.value ?? "")}
+          />
+        </div>
+      )}
+      {showStudentFilter && (
+        <div className="mb-1">
+          <Label className="form-label">انتخاب دانشجو</Label>
+          <Select
+            theme={selectThemeColors}
+            className="react-select"
+            classNamePrefix="select"
+            options={studentOptions}
+            isLoading={isStudentsPending}
+            placeholder="دانشجو را انتخاب کنید"
+            noOptionsMessage={() => "دانشجویی یافت نشد"}
+            isClearable
+            value={
+              studentOptions.find((option) => option.value === studentId) ??
+              null
+            }
+            onChange={(option) => setStudentId(option?.value ?? "")}
+          />
+        </div>
+      )}
+      <ScheduleDateFilter
+        onApplyDateRange={onApplyDateRange}
+        onResetDateRange={onResetDateRange}
+        disabled={
+          (showCourseFilter && !courseId) || (showStudentFilter && !studentId)
+        }
+        disabledMessage={
+          showStudentFilter
+            ? "ابتدا یک دانشجو انتخاب کنید"
+            : "ابتدا یک دوره انتخاب کنید"
+        }
+      />
     </div>
   );
 };

@@ -8,7 +8,12 @@ import faLocale from "@fullcalendar/core/locales/fa";
 
 import { Card, CardBody } from "reactstrap";
 
-const ScheduleCalendar = ({ events = [], onEventClick, onDatesSet }) => {
+const ScheduleCalendar = ({
+  calendarRef,
+  events = [],
+  onEventClick,
+  onDatesSet,
+}) => {
   const calendarOptions = {
     plugins: [dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin],
 
@@ -24,7 +29,7 @@ const ScheduleCalendar = ({ events = [], onEventClick, onDatesSet }) => {
     locale: faLocale,
     direction: "rtl",
     firstDay: 6,
-
+    
     buttonText: {
       today: "امروز",
       month: "ماه",
@@ -55,7 +60,7 @@ const ScheduleCalendar = ({ events = [], onEventClick, onDatesSet }) => {
   return (
     <Card className="shadow-none border-0 mb-0 rounded-0">
       <CardBody className="pb-0">
-        <FullCalendar {...calendarOptions} />
+        <FullCalendar ref={calendarRef} {...calendarOptions} />
       </CardBody>
     </Card>
   );

@@ -34,7 +34,7 @@ const initialValues = {
 const AddScheduleModal = ({
   open,
   toggle,
-  defaultCourseId,
+  defaultCourseId = "",
   isCoursesPending,
   isCoursesError,
   courseOptions = [],
@@ -66,7 +66,7 @@ const AddScheduleModal = ({
       });
       toast.success(response?.data?.message);
       await queryClient.invalidateQueries({
-        queryKey: ["schedules", "admin"],
+        queryKey: ["schedules"],
       });
       toggle();
     } catch (error) {
@@ -82,7 +82,7 @@ const AddScheduleModal = ({
       keyboard={!isSaving}
       centered
     >
-      <ModalHeader toggle={!isSaving && toggle}>افزودن زمان‌بندی</ModalHeader>
+      <ModalHeader>افزودن زمان‌بندی</ModalHeader>
       <Formik
         initialValues={{
           ...initialValues,
@@ -136,7 +136,7 @@ const AddScheduleModal = ({
                     }
                   />
                   {(isCoursesError || isGroupsError) && (
-                    <small className="text-danger"> 
+                    <small className="text-danger">
                       خطا در دریافت اطلاعات دوره‌ها یا گروه‌ها
                     </small>
                   )}

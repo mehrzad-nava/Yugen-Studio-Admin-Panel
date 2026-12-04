@@ -106,6 +106,19 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/schedule/admin",
       },
+      {
+        id: "teacherSchedule",
+        title: "بازه زمانی استاد",
+        icon: <Circle size={12} />,
+        navLink: "/schedule/teacher",
+        allowedRoles: ["teacher", "admin", "superadmin"],
+      },
+      {
+        id: "studentSchedule",
+        title: "بازه زمانی دانشجو",
+        icon: <Circle size={12} />,
+        navLink: "/schedule/student",
+      },
     ],
   },
   {

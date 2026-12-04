@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Input } from "reactstrap";
 import { useDebouncedCallback } from "use-debounce";
 
-const SearchInput = ({ onSearch, placeholder = "جستجو...", delay = 700 }) => {
+const SearchInput = ({ onSearch, placeholder = "جستجو...", delay = 0 }) => {
   const [inputValue, setInputValue] = useState("");
 
   const debounced = useDebouncedCallback(onSearch, delay);
@@ -21,7 +21,11 @@ const SearchInput = ({ onSearch, placeholder = "جستجو...", delay = 700 }) =
         value={inputValue}
         onChange={(e) => {
           setInputValue(e.target.value);
-          debounced(e.target.value);
+          if (delay > 0) {
+            debounced(e.target.value);
+          } else {
+            onSearch(e.target.value);
+          }
         }}
       />
     </div>

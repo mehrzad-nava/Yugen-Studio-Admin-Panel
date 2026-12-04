@@ -8,7 +8,6 @@ import {
   Row,
   Label,
   Input,
-  FormFeedback,
 } from "reactstrap";
 
 import { Formik, Form } from "formik";
@@ -72,15 +71,7 @@ const AddSessionFileModal = ({ open, toggle, sessionId }) => {
       validationSchema={validationSchema}
       onSubmit={handleAddFile}
     >
-      {({
-        values,
-        errors,
-        touched,
-        setFieldValue,
-        setFieldTouched,
-        submitCount,
-        isSubmitting,
-      }) => (
+      {({ values, errors, setFieldValue, submitCount, isSubmitting }) => (
         <Modal
           isOpen={open}
           toggle={isSubmitting ? undefined : toggle}
@@ -88,9 +79,7 @@ const AddSessionFileModal = ({ open, toggle, sessionId }) => {
           keyboard={!isSubmitting}
           centered
         >
-          <ModalHeader toggle={isSubmitting ? undefined : toggle}>
-            افزودن فایل جلسه
-          </ModalHeader>
+          <ModalHeader>افزودن فایل جلسه</ModalHeader>
 
           <Form>
             <ModalBody>

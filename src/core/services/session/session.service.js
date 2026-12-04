@@ -8,6 +8,16 @@ export const getSessionDetails = (sessionId) =>
     },
   });
 
+export const getSessionHomework = (sessionId) =>
+  apiClient.get("/Session/GetSessionHomeWork", {
+    params: {
+      SessionId: sessionId,
+    },
+  });
+
+export const getSingleSchedule = (scheduleId) =>
+  apiClient.get(`/Schedual/GetStudentScheduals/${scheduleId}`);
+
 // ================= POST =====================
 export const addSessionFile = ({ sessionId, files }) => {
   const formData = new FormData();
@@ -20,15 +30,19 @@ export const addSessionFile = ({ sessionId, files }) => {
   return apiClient.post("/Session/AddSessionFile", formData);
 };
 
-export const addSessionFileWithUrl = ({
-  sessionId,
-  url,
-}) =>
+export const addSessionFileWithUrl = ({ sessionId, url }) =>
   apiClient.post("/Session/AddSessionFileWithUrl", null, {
     params: {
       SessionId: sessionId,
       Url: url,
     },
+  });
+
+export const addSessionHomework = ({ sessionId, hwTitle, hwDescribe }) =>
+  apiClient.post("/Session/AddSessionHomeWork", {
+    sessionId,
+    hwTitle,
+    hwDescribe,
   });
 
 // ================= DELETE =====================

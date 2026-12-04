@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Spinner } from "reactstrap";
+import { Button, Collapse, Spinner } from "reactstrap";
 import { FileText, Link, ExternalLink, Trash2 } from "react-feather";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -25,7 +25,7 @@ const getFileInfo = (file) => {
   }
 };
 
-const SessionFiles = ({ sessionFiles = [], sessionId, canDelete = false }) => {
+const SessionFiles = ({ sessionFiles = [], sessionId }) => {
   const queryClient = useQueryClient();
 
   const [selectedFileId, setSelectedFileId] = useState(null);
@@ -112,53 +112,45 @@ const SessionFiles = ({ sessionFiles = [], sessionId, canDelete = false }) => {
                     </Button>
                   )}
 
-                  {canDelete && (
-                    <Button
-                      type="button"
-                      color="flat-danger"
-                      className="btn-icon flex-shrink-0"
-                      disabled={isDeleting}
-                      onClick={() => setSelectedFileId(file.id)}
-                      aria-label="حذف فایل"
-                    >
-                      {isRemoving ? (
-                        <Spinner size="sm" />
-                      ) : (
-                        <Trash2 size={18} />
-                      )}
-                    </Button>
-                  )}
+                  <Button
+                    type="button"
+                    color="flat-danger"
+                    className="btn-icon flex-shrink-0"
+                    disabled={isDeleting}
+                    onClick={() => setSelectedFileId(file.id)}
+                    aria-label="حذف فایل"
+                  >
+                    {isRemoving ? <Spinner size="sm" /> : <Trash2 size={18} />}
+                  </Button>
                 </div>
 
-                {canDelete && isSelected && (
-                  <div className="border-top pt-1 mt-1">
-                    <p className="text-danger mb-1">
-                      از حذف این فایل مطمئن هستید؟
-                    </p>
+                <Collapse isOpen={isSelected} className="border-top pt-1 mt-1">
+                  <p className="text-danger mb-1">
+                    از حذف این فایل مطمئن هستید؟
+                  </p>
 
-                    <div className="d-flex gap-1">
-                      <Button
-                        size="sm"
-                        color="danger"
-                        disabled={isDeleting}
-                        onClick={() => removeFile(file.id)}
-                      >
-                        {isRemoving && <Spinner size="sm" className="me-50" />}
-                        حذف فایل
-                      </Button>
+                  <div className="d-flex gap-1">
+                    <Button
+                      size="sm"
+                      color="danger"
+                      disabled={isDeleting}
+                      onClick={() => removeFile(file.id)}
+                    >
+                      {isRemoving && <Spinner size="sm" className="me-50" />}
+                      حذف فایل
+                    </Button>
 
-                      <Button
-                        size="sm"
-                        color="secondary"
-                        outline
-                        disabled={isDeleting}
-                        onClick={() => setSelectedFileId(null)}
-                      >
-                        انصراف
-                      </Button>
-                    </div>
+                    <Button
+                      size="sm"
+                      color="secondary"
+                      outline
+                      disabled={isDeleting}
+                      onClick={() => setSelectedFileId(null)}
+                    >
+                      انصراف
+                    </Button>
                   </div>
-                )}
+                </Collapse>
               </div>
             );
           })}

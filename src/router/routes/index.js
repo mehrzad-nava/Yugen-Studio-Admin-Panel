@@ -9,10 +9,11 @@ import LayoutWrapper from "@src/@core/layouts/components/layout-wrapper";
 
 // ** Route Components
 import PublicRoute from "@components/routes/PublicRoute";
+import PrivateRoute from "../../@core/components/routes/PrivateRoute";
 
 // ** Utils
 import { isObjEmpty } from "@utils";
-import PrivateRoute from "../../@core/components/routes/PrivateRoute";
+import { useSelector } from "react-redux";
 
 const CourseListPage = lazy(() =>
   import("../../pages/courses/course-list/CourseListPage"),
@@ -78,9 +79,16 @@ const AllCommentsList = lazy(() =>
 
 const BuildingsPage = lazy(() => import("../../pages/buildings/BuildingsPage"));
 
-// ** Schedule Pages
 const AdminSchedulePage = lazy(() =>
   import("../../pages/schedule/admin-schedule/AdminSchedulePage"),
+);
+
+const TeacherSchedulePage = lazy(() =>
+  import("../../pages/schedule/teacher-schedule/TeacherSchedulePage"),
+);
+
+const StudentSchedulePage = lazy(() =>
+  import("../../pages/schedule/student-schedule/StudentSchedulePage"),
 );
 
 const getLayout = {
@@ -106,12 +114,23 @@ const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
 
+const HomeRedirect = () => {
+  const roles = useSelector((state) => state.auth.roles);
+
+  const isAdmin = roles.some((role) => ["admin", "superadmin"].includes(role));
+
+  return <Navigate to={isAdmin ? "/dashboard" : "/schedule/teacher"} replace />;
+};
+
 // ** Merge Routes
 const Routes = [
   {
     path: "/",
     index: true,
-    element: <Navigate replace to={DefaultRoute} />,
+    element: <HomeRedirect />,
+    meta: {
+      allowedRoles: ["admin", "superadmin", "teacher"],
+    },
   },
   {
     path: "/dashboard",
@@ -206,6 +225,17 @@ const Routes = [
     element: <AdminSchedulePage />,
   },
   {
+    path: "/schedule/teacher",
+    element: <TeacherSchedulePage />,
+    meta: {
+      allowedRoles: ["teacher", "admin", "superadmin"],
+    },
+  },
+  {
+    path: "/schedule/student",
+    element: <StudentSchedulePage />,
+  },
+  {
     path: "/login",
     element: <Login />,
     meta: {
@@ -266,7 +296,7 @@ const MergeLayoutRoutes = (layout, defaultLayout) => {
         ((route.meta === undefined || route.meta.layout === undefined) &&
           defaultLayout === layout)
       ) {
-        const RouteTag = PublicRoute;
+        const RouteTag = layout === "blank" ? PublicRoute : PrivateRoute;
 
         // ** Check for public or private route
         if (route.meta) {
@@ -288,7 +318,9 @@ const MergeLayoutRoutes = (layout, defaultLayout) => {
 
             element = (
               <Wrapper {...(!isBlank ? getRouteMeta(route) : {})}>
-                <RouteTag route={route}>{element}</RouteTag>
+                <RouteTag route={route} allowedRoles={route.meta?.allowedRoles}>
+                  {element}
+                </RouteTag>
               </Wrapper>
             );
           }
@@ -320,7 +352,7 @@ const getRoutes = (layout) => {
         layoutItem === "blank" ? (
           getLayout[layoutItem] || getLayout[defaultLayout]
         ) : (
-          <PrivateRoute>
+          <PrivateRoute allowedRoles={["admin", "superadmin", "teacher"]}>
             {getLayout[layoutItem] || getLayout[defaultLayout]}
           </PrivateRoute>
         ),
