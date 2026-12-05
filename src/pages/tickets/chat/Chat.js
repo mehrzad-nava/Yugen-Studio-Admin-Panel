@@ -70,7 +70,10 @@ const ChatLog = (props) => {
   // ** Scroll to chat bottom
   const scrollToBottom = () => {
     const chatContainer = ReactDOM.findDOMNode(chatArea.current);
-    chatContainer.scrollTop = Number.MAX_SAFE_INTEGER;
+    chatContainer.scrollTo({
+      top: chatContainer.scrollHeight,
+      behavior: "smooth",
+    });
   };
 
   useEffect(() => {
@@ -304,7 +307,7 @@ const ChatLog = (props) => {
           <ChatWrapper
             ref={chatArea}
             className="user-chats"
-            options={{ wheelPropagation: false }}
+            options={{ wheelPropagation: false, suppressScrollX: true }}
           >
             <div className="chats">{renderChats()}</div>
           </ChatWrapper>

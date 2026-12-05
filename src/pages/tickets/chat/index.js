@@ -54,7 +54,7 @@ const AppChat = ({ type, fetchTickets }) => {
     queryFn: () => getTicketMessages(selectedTicketId),
     select: (response) => response.data,
     enabled: Boolean(selectedTicketId),
-    refetchInterval: 10000,
+    refetchInterval: 5000,
     refetchIntervalInBackground: false,
   });
 
