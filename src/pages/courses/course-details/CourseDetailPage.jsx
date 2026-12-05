@@ -9,8 +9,11 @@ import {
   AlignJustify,
   Book,
   Box,
+  Clipboard,
   CreditCard,
+  MessageCircle,
   MessageSquare,
+  UserCheck,
   Users,
 } from "react-feather";
 import DetailsTabSection from "./components/more-detail/DetailsTabSection";
@@ -19,6 +22,9 @@ import CourseReserves from "./components/reservaion/CourseReserves";
 import CoursePaymentTab from "./components/payment/CoursePaymentTab";
 import CourseStudentsTab from "./components/course-students/CourseStudentsTab";
 import CourseGroupsTab from "./components/course-group/CourseGroupsTab";
+import CourseSocialGroupsTab from "./components/course-social-groups/CourseSocialGroupsTab";
+import CourseAssistantsTab from "./components/course-assistants/CourseAssistantsTab";
+import AssistantWorksTab from "./components/assistant-works/AssistantWorksTab";
 
 const CourseDetailPage = () => {
   const { id } = useParams();
@@ -76,6 +82,27 @@ const CourseDetailPage = () => {
         CourseId: courseDetail?.courseId,
         TeacherId: courseDetail?.teacherId,
       },
+    },
+    {
+      id: 7,
+      title: "گروه‌های مجازی",
+      Icon: MessageCircle,
+      Section: CourseSocialGroupsTab,
+      props: { CourseId: courseDetail?.courseId },
+    },
+    {
+      id: 8,
+      title: "دستیاران",
+      Icon: UserCheck,
+      Section: CourseAssistantsTab,
+      props: { CourseId: courseDetail?.courseId },
+    },
+    {
+      id: 9,
+      title: "وظایف دستیاران",
+      Icon: Clipboard,
+      Section: AssistantWorksTab,
+      props: { CourseId: courseDetail?.courseId },
     },
   ];
 

@@ -1,4 +1,12 @@
-import { BookOpen, Circle, Home, Layers, MessageSquare, User } from "react-feather";
+import {
+  BookOpen,
+  Circle,
+  Home,
+  Layers,
+  LifeBuoy,
+  MessageSquare,
+  User,
+} from "react-feather";
 
 export default [
   {
@@ -73,6 +81,12 @@ export default [
         icon: <Circle size={12} />,
         navLink: "/blogs/list",
       },
+      {
+        id: "blogCategoriesPage",
+        title: "دسته بندی مقالات",
+        icon: <Circle size={12} />,
+        navLink: "/blogs/categories",
+      },
     ],
   },
   {
@@ -92,5 +106,11 @@ export default [
     title: "ساختمان‌ها",
     icon: <Layers size={20} />,
     navLink: "/buildings",
+  },
+  {
+    id: "ticketPage",
+    title: "تیکت‌ها",
+    icon: <LifeBuoy size={20} />,
+    navLink: "/tickets",
   },
 ];

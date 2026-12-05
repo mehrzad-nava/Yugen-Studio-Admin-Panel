@@ -14,6 +14,16 @@ export const getAllCoursesReservedByUsers = () => {
   return apiClient.get("/CourseReserve");
 };
 
+export const changeUserRole = ({ enable, roleId, userId }) => {
+  return apiClient.post(
+    "/User/AddUserAccess",
+    { roleId, userId },
+    {
+      params: { Enable: enable },
+    },
+  );
+};
+
 export const commentManagment = ({
   PageNumber,
   RowsOfPage,

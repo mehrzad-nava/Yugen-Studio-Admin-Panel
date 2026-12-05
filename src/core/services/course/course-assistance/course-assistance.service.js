@@ -3,15 +3,15 @@ import apiClient from "../../../api/apiClient";
 
 export const getAllCourseAssistance = () => apiClient.get("/CourseAssistance");
 
-export const getCourseAssistanceWithId = ({ Id }) =>
-  apiClient.get(`/CourseAssistance/${Id}`);
+export const getCourseAssistanceWithId = (id) =>
+  apiClient.get(`/CourseAssistance/${id}`);
 
 // ================= POST ====================
 
-export const addCourseAssistance = ({ courseId, userId }) =>
-  apiClient.post("/CourseAssistance", { courseId, userId });
+export const addCourseAssistance = (data) =>
+  apiClient.post("/CourseAssistance", data);
 
 // ================= PUT ====================
 
-export const updateCourseAssistanceWithId = ({ courseId, userId, id }) =>
-  apiClient.put("/CourseAssistance", { courseId, userId, id });
+export const updateCourseAssistanceWithId = (data) =>
+  apiClient.put("/CourseAssistance", data);

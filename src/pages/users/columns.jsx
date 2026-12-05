@@ -5,6 +5,7 @@ import {
   Eye,
   FileText,
   MoreVertical,
+  Shield,
   Trash2,
 } from "react-feather";
 import { Link } from "react-router-dom";
@@ -25,7 +26,7 @@ const roleColors = {
   student: "light-primary",
 };
 
-export const columns = [
+export const getUserColumns = (setSelectedUser, setShowRoleModal) => [
   {
     name: "شناسه",
     selector: (row) => row.id,
@@ -35,9 +36,6 @@ export const columns = [
   {
     name: "کاربر",
     minWidth: "250px",
-    selector: (row) => row.userName,
-    sortable: true,
-
     cell: (row) => (
       <div className="d-flex align-items-center">
         <Avatar
@@ -74,7 +72,6 @@ export const columns = [
   {
     name: "نقش",
     minWidth: "330px",
-
     cell: (row) => (
       <div className="d-flex flex-wrap gap-1">
         {row.roles.length !== 0 ? (
@@ -95,7 +92,9 @@ export const columns = [
   },
   {
     name: "عملیات",
-    minWidth: "100px",
+    minWidth: "110px",
+    grow: 0,
+    center: true,
     cell: (row) => (
       <div className="d-flex gap-1">
         <Button
@@ -109,17 +108,18 @@ export const columns = [
         >
           <Eye size={16} />
         </Button>
-
         <Button
-          tag={Link}
-          // to={`/courses/edit/${row.courseId}`}
           color="warning"
           size="sm"
           outline
           className="btn-icon"
-          title="ویرایش دوره"
+          title="مدیریت نقش‌ها"
+          onClick={() => {
+            setSelectedUser(row);
+            setShowRoleModal(true);
+          }}
         >
-          <Edit size={16} />
+          <Shield size={16} className="text-warning" />
         </Button>
       </div>
     ),

@@ -4,20 +4,15 @@ import apiClient from "../../../api/apiClient";
 export const getAllCourseSocialGroups = () =>
   apiClient.get("/CourseSocialGroup");
 
-export const getCourseSocialGroupWithId = ({ Id }) =>
+export const getCourseSocialGroupWithId = (Id) =>
   apiClient.get(`/CourseSocialGroup/${Id}`);
 
 // ================= POST ====================
 
-export const addCourseSocialGroup = ({ groupName, groupLink, courseId }) =>
-  apiClient.post("/CourseSocialGroup", { groupName, groupLink, courseId });
+export const addCourseSocialGroup = (data) =>
+  apiClient.post("/CourseSocialGroup", data);
 
 // ================= PUT ====================
 
-export const updateCourseSocialGroupWithId = ({
-  groupName,
-  groupLink,
-  courseId,
-  id,
-}) =>
-  apiClient.put("/CourseSocialGroup", { groupName, groupLink, courseId, id });
+export const updateCourseSocialGroupWithId = (data) =>
+  apiClient.put("/CourseSocialGroup", data);

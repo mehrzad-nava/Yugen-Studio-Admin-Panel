@@ -26,6 +26,8 @@ import AllCommentsList from "../../pages/comments/AllCommentsList";
 import ClassRoomPage from "../../pages/courses/class-room/ClassRoomPage";
 import TermManagement from "../../pages/courses/term/TermManagement";
 import BuildingsPage from "../../pages/buildings/BuildingsPage";
+import BlogCategoriesPage from "../../pages/blogs/blog-categories/BlogCategoriesPage";
+import TicketsPage from "../../pages/tickets/TicketsPage";
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -122,6 +124,10 @@ const Routes = [
     element: <BlogsPageList />,
   },
   {
+    path: "/blogs/categories",
+    element: <BlogCategoriesPage />,
+  },
+  {
     path: "/blogs/details/:id",
     element: <BlogDetailPage />,
   },
@@ -132,7 +138,12 @@ const Routes = [
   {
     path: "/buildings",
     element: <BuildingsPage />,
-  },  
+  },
+
+  {
+    path: "/tickets",
+    element: <TicketsPage />,
+  },
   {
     path: "/login",
     element: <Login />,

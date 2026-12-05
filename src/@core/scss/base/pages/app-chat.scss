@@ -24,6 +24,7 @@ $chat-profile-sidebar-head-height: 200px;
   .content-area-wrapper {
     border: 1px solid $border-color;
     border-radius: $card-border-radius;
+    height: calc(100dvh - 224px) !important;
   }
 
   // chat admin profile sidebar

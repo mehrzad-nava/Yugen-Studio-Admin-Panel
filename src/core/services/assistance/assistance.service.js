@@ -3,34 +3,15 @@ import apiClient from "../../api/apiClient";
 
 export const getAssistanceWork = () => apiClient.get("/AssistanceWork");
 
+export const getAssistanceWorkWithId = (id) =>
+  apiClient.get(`/AssistanceWork/${id}`);
+
 // ================= POST =====================
 
-export const createAssistanceWork = ({
-  worktitle,
-  workDescribe,
-  assistanceId,
-  workDate,
-}) =>
-  apiClient.post("AssistanceWork", {
-    worktitle,
-    workDescribe,
-    assistanceId,
-    workDate,
-  });
+export const createAssistanceWork = (data) =>
+  apiClient.post("/AssistanceWork", data);
 
 // ================= PUT =====================
 
-export const updateAssistanceWorkWithId = ({
-  worktitle,
-  workDescribe,
-  assistanceId,
-  workDate,
-  id,
-}) =>
-  apiClient.put("AssistanceWork", {
-    worktitle,
-    workDescribe,
-    assistanceId,
-    workDate,
-    id,
-  });
+export const updateAssistanceWorkWithId = (data) =>
+  apiClient.put("/AssistanceWork", data);
