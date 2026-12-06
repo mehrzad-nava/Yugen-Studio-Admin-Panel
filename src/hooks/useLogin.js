@@ -1,6 +1,6 @@
 import toast from "react-hot-toast";
 import { loginUser } from "@src/core/services/auth/auth.service";
-import { setToken, setUserId } from "@store/authSlice";
+import { setToken, setUserId, setRoles } from "@store/authSlice";
 import { useMutation } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -19,24 +19,34 @@ export const useLogin = ({ showToast = true } = {}) => {
     onSuccess: (response, formData) => {
       const token = response?.data?.token;
       const userId = response?.data?.id;
-      const isAdmin = response?.data?.roles?.includes("admin");
+      const roles = response?.data?.roles ?? [];
+
+      const hasAccess = roles.some((role) =>
+        ["admin", "teacher", "superadmin"].includes(role),
+      );
+
+      if (!token || !hasAccess) {
+        showToast && toast.error("شما دسترسی به پنل ادمین ندارید");
+
+        return;
+      }
 
       removeItemFromStorages("token");
       removeItemFromStorages("userId");
-      if (isAdmin) {
-        const storage = formData.rememberMe ? localStorage : sessionStorage;
-        storage.setItem("token", token);
-        storage.setItem("userId", String(userId));
+      removeItemFromStorages("roles");
 
-        dispatch(setToken(token));
-        dispatch(setUserId(userId));
+      const storage = formData.rememberMe ? localStorage : sessionStorage;
+      storage.setItem("token", token);
+      storage.setItem("userId", String(userId));
+      storage.setItem("roles", JSON.stringify(roles));
 
-        // nextStep(); will add after knowing how the 2fa api check works
-        navigateToPath("/");
-        showToast && toast.success(response?.data?.message);
-      } else {
-        showToast && toast.error("شما دسترسی به پنل ادمین ندارید");
-      }
+      dispatch(setToken(token));
+      dispatch(setUserId(userId));
+      dispatch(setRoles(roles));
+
+      // nextStep(); will add after knowing how the 2fa api check works
+      navigateToPath("/", { replace: true });
+      showToast && toast.success(response?.data?.message);
     },
 
     onError: (error) => {

@@ -19,7 +19,7 @@ import {
   updateAssistanceWorkWithId,
 } from "../../../../../../core/services/assistance/assistance.service";
 import toast from "react-hot-toast";
-import DateFormField from "../../../../create-course/components/form-date-field/DateFormField";
+import DateFormField from "@src/common/components/form-field-components/form-date-field/DateFormField";
 
 const validationSchema = Yup.object({
   worktitle: Yup.string().trim().required("عنوان وظیفه الزامی است"),

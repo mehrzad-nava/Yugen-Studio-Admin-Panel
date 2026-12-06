@@ -411,3 +411,11 @@ $fc-day-toggle-btn-padding: 0.55rem 1.5rem;
     }
   }
 }
+
+/* rtl:ignore */
+.fc-toolbar-title,
+.fc-list-day-text,
+.fc-event-title,
+.fc-list-event-title {
+  direction: rtl;
+}

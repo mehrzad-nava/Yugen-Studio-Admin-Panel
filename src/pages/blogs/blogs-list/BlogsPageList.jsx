@@ -35,8 +35,8 @@ const BlogsPageList = () => {
   return (
     <>
       <BreadCrumbs
-        title="مدیریت اخبار"
-        data={[{ title: "اخبار" }, { title: "فهرست" }]}
+        title="مدیریت بلاگ‌ها"
+        data={[{ title: "بلاگ‌ها" }, { title: "لیست بلاگ‌ها" }]}
       />
       <SearchInput
         onSearch={(value) => {

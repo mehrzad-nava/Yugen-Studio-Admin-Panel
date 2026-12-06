@@ -9,25 +9,93 @@ import LayoutWrapper from "@src/@core/layouts/components/layout-wrapper";
 
 // ** Route Components
 import PublicRoute from "@components/routes/PublicRoute";
+import PrivateRoute from "../../@core/components/routes/PrivateRoute";
 
 // ** Utils
 import { isObjEmpty } from "@utils";
-import PrivateRoute from "../../@core/components/routes/PrivateRoute";
-import CourseListPage from "../../pages/courses/course-list/CourseListPage";
-import CourseDetailPage from "../../pages/courses/course-details/CourseDetailPage";
-import BlogsPageList from "../../pages/blogs/blogs-list/BlogsPageList";
-import BlogDetailPage from "../../pages/blogs/blog-details/BlogDetailPage";
-import TechnologyManagement from "../../pages/courses/technology/TechnologyManagement";
-import CourseLevelManagement from "../../pages/courses/course-level/CourseLevelManagement";
-import CourseStatusManagement from "../../pages/courses/course-status/CourseStatusManagement";
-import DepartmentManagement from "../../pages/courses/department/DepartmentManagement";
-import CreateCoursePage from "../../pages/courses/create-course/CreateCoursePage";
-import AllCommentsList from "../../pages/comments/AllCommentsList";
-import ClassRoomPage from "../../pages/courses/class-room/ClassRoomPage";
-import TermManagement from "../../pages/courses/term/TermManagement";
-import BuildingsPage from "../../pages/buildings/BuildingsPage";
-import BlogCategoriesPage from "../../pages/blogs/blog-categories/BlogCategoriesPage";
-import TicketsPage from "../../pages/tickets/TicketsPage";
+import { useSelector } from "react-redux";
+
+const CourseListPage = lazy(() =>
+  import("../../pages/courses/course-list/CourseListPage"),
+);
+
+const CourseDetailPage = lazy(() =>
+  import("../../pages/courses/course-details/CourseDetailPage"),
+);
+
+const CreateCoursePage = lazy(() =>
+  import(
+    "../../pages/courses/course-update-create/create-course/CreateCoursePage"
+  ),
+);
+
+const EditCoursePage = lazy(() =>
+  import("../../pages/courses/course-update-create/edit-course/EditCoursePage"),
+);
+
+const TechnologyManagement = lazy(() =>
+  import("../../pages/courses/technology/TechnologyManagement"),
+);
+
+const CourseLevelManagement = lazy(() =>
+  import("../../pages/courses/course-level/CourseLevelManagement"),
+);
+
+const CourseStatusManagement = lazy(() =>
+  import("../../pages/courses/course-status/CourseStatusManagement"),
+);
+
+const DepartmentManagement = lazy(() =>
+  import("../../pages/courses/department/DepartmentManagement"),
+);
+
+const ClassRoomPage = lazy(() =>
+  import("../../pages/courses/class-room/ClassRoomPage"),
+);
+
+const TermManagement = lazy(() =>
+  import("../../pages/courses/term/TermManagement"),
+);
+
+const BlogsPageList = lazy(() =>
+  import("../../pages/blogs/blogs-list/BlogsPageList"),
+);
+
+const BlogDetailPage = lazy(() =>
+  import("../../pages/blogs/blog-details/BlogDetailPage"),
+);
+
+const CreateBlogPage = lazy(() =>
+  import("../../pages/blogs/blog-update-create/create-blog/CreateBlogPage"),
+);
+
+const EditBlogPage = lazy(() =>
+  import("../../pages/blogs/blog-update-create/edit-blog/EditBlogPage"),
+);
+
+const AllCommentsList = lazy(() =>
+  import("../../pages/comments/AllCommentsList"),
+);
+
+const BuildingsPage = lazy(() => import("../../pages/buildings/BuildingsPage"));
+
+const AdminSchedulePage = lazy(() =>
+  import("../../pages/schedule/admin-schedule/AdminSchedulePage"),
+);
+
+const TeacherSchedulePage = lazy(() =>
+  import("../../pages/schedule/teacher-schedule/TeacherSchedulePage"),
+);
+
+const StudentSchedulePage = lazy(() =>
+  import("../../pages/schedule/student-schedule/StudentSchedulePage"),
+);
+
+const BlogCategoriesPage = lazy(() =>
+  import("../../pages/blogs/blog-categories/BlogCategoriesPage"),
+);
+
+const TicketsPage = lazy(() => import("../../pages/tickets/TicketsPage"));
 
 const getLayout = {
   blank: <BlankLayout />,
@@ -52,12 +120,23 @@ const ForgotPassword = lazy(() => import("../../pages/ForgotPassword"));
 const Error = lazy(() => import("../../pages/Error"));
 const Sample = lazy(() => import("../../pages/Sample"));
 
+const HomeRedirect = () => {
+  const roles = useSelector((state) => state.auth.roles);
+
+  const isAdmin = roles.some((role) => ["admin", "superadmin"].includes(role));
+
+  return <Navigate to={isAdmin ? "/dashboard" : "/schedule/teacher"} replace />;
+};
+
 // ** Merge Routes
 const Routes = [
   {
     path: "/",
     index: true,
-    element: <Navigate replace to={DefaultRoute} />,
+    element: <HomeRedirect />,
+    meta: {
+      allowedRoles: ["admin", "superadmin", "teacher"],
+    },
   },
   {
     path: "/dashboard",
@@ -88,6 +167,14 @@ const Routes = [
     element: <CourseDetailPage />,
   },
   {
+    path: "/courses/create",
+    element: <CreateCoursePage />,
+  },
+  {
+    path: "/courses/edit/:id",
+    element: <EditCoursePage />,
+  },
+  {
     path: "/courses/technology",
     element: <TechnologyManagement />,
   },
@@ -112,10 +199,6 @@ const Routes = [
     element: <TermManagement />,
   },
   {
-    path: "/courses/create",
-    element: <CreateCoursePage />,
-  },
-  {
     path: "/blogs",
     element: <Navigate to="/blogs/list" replace />,
   },
@@ -132,6 +215,14 @@ const Routes = [
     element: <BlogDetailPage />,
   },
   {
+    path: "/blogs/create",
+    element: <CreateBlogPage />,
+  },
+  {
+    path: "/blogs/edit/:id",
+    element: <EditBlogPage />,
+  },
+  {
     path: "/comments",
     element: <AllCommentsList />,
   },
@@ -143,6 +234,21 @@ const Routes = [
   {
     path: "/tickets",
     element: <TicketsPage />,
+  },
+  {
+    path: "/schedule/admin",
+    element: <AdminSchedulePage />,
+  },
+  {
+    path: "/schedule/teacher",
+    element: <TeacherSchedulePage />,
+    meta: {
+      allowedRoles: ["teacher", "admin", "superadmin"],
+    },
+  },
+  {
+    path: "/schedule/student",
+    element: <StudentSchedulePage />,
   },
   {
     path: "/login",
@@ -205,7 +311,7 @@ const MergeLayoutRoutes = (layout, defaultLayout) => {
         ((route.meta === undefined || route.meta.layout === undefined) &&
           defaultLayout === layout)
       ) {
-        const RouteTag = PublicRoute;
+        const RouteTag = layout === "blank" ? PublicRoute : PrivateRoute;
 
         // ** Check for public or private route
         if (route.meta) {
@@ -227,7 +333,9 @@ const MergeLayoutRoutes = (layout, defaultLayout) => {
 
             element = (
               <Wrapper {...(!isBlank ? getRouteMeta(route) : {})}>
-                <RouteTag route={route}>{element}</RouteTag>
+                <RouteTag route={route} allowedRoles={route.meta?.allowedRoles}>
+                  {element}
+                </RouteTag>
               </Wrapper>
             );
           }
@@ -259,7 +367,7 @@ const getRoutes = (layout) => {
         layoutItem === "blank" ? (
           getLayout[layoutItem] || getLayout[defaultLayout]
         ) : (
-          <PrivateRoute>
+          <PrivateRoute allowedRoles={["admin", "superadmin", "teacher"]}>
             {getLayout[layoutItem] || getLayout[defaultLayout]}
           </PrivateRoute>
         ),

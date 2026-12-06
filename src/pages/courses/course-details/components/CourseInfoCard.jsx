@@ -1,7 +1,7 @@
 import { Card, CardBody, Button } from "reactstrap";
 import { Users, Star, ThumbsUp } from "react-feather";
 import { dateConversion } from "../../../../utility/utils/dateConversion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import SideCardInfo from "../../../../common/components/sharing-details/SideCardInfo";
 // import CourseEditModal from "./course-edit-modal/CourseEditModal";
 import { useState } from "react";
@@ -34,6 +34,9 @@ const InfoCardBtn = ({
 };
 
 const CourseInfoCard = ({ detail }) => {
+  const navigate = useNavigate();
+  console.log(detail);
+
   const queryClient = useQueryClient();
   const { mutate: toggleCourseActive, isPending } = useMutation({
     mutationFn: activeAndDeactiveCourse,
@@ -54,7 +57,6 @@ const CourseInfoCard = ({ detail }) => {
   });
 
   const courseImage = detail?.tumbImageAddress || detail?.imageAddress;
-  const [show, setShow] = useState(false);
   const [showTechnologyModal, setShowTechnologyModal] = useState(false);
   const [showStatusModal, setShowStatusModal] = useState(false);
 
@@ -129,14 +131,8 @@ const CourseInfoCard = ({ detail }) => {
           <InfoCardBtn
             color="primary"
             text="ویرایش دوره"
-            onClick={() => setShow(true)}
-          >
-            {/* <CourseEditModal
-              initialDetails={detail}
-              isOpen={show}
-              toggle={() => setShow(false)}
-            /> */}
-          </InfoCardBtn>
+            onClick={() => navigate(`/courses/edit/${detail.courseId}`)}
+          ></InfoCardBtn>
           <InfoCardBtn
             color={detail?.active ? "success" : "danger"}
             text={detail?.active ? "فعال" : "غیرفعال"}

@@ -43,6 +43,7 @@ const UserDropdown = () => {
   const handleLogout = () => {
     removeItemFromStorages("token");
     removeItemFromStorages("userId");
+    removeItemFromStorages("roles");
     dispatch(logout());
     queryClient.clear();
 

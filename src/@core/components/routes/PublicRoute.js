@@ -1,17 +1,16 @@
-// ** React Imports
 import { Suspense } from "react";
 import { useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
 
-// ** Utils
-
 const PublicRoute = ({ children, route }) => {
-  if (route) {
-    const token = useSelector((state) => state.auth.token);
+  const { token, roles } = useSelector((state) => state.auth);
 
-    if (token && route?.meta?.restricted) {
-      return <Navigate to="/" replace />;
-    }
+  const hasAccess = roles.some((role) =>
+    ["admin", "teacher", "superadmin"].includes(role),
+  );
+
+  if (token && hasAccess && route?.meta?.restricted) {
+    return <Navigate to="/" replace />;
   }
 
   return <Suspense fallback={null}>{children}</Suspense>;

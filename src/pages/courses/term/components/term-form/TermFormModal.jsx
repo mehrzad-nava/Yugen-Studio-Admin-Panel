@@ -14,7 +14,7 @@ import { useFormik, FormikProvider } from "formik";
 import * as Yup from "yup";
 import Select from "react-select";
 import { selectThemeColors } from "@utils";
-import DateFormField from "../../../create-course/components/form-date-field/DateFormField";
+import DateFormField from "../../../../../common/components/form-field-components/form-date-field/DateFormField";
 
 const validationSchema = Yup.object({
   termName: Yup.string().trim().required("نام ترم الزامی است"),
@@ -68,7 +68,7 @@ const TermFormModal = ({
       toggle={toggle}
       centered
       size="md"
-          onClosed={() => formik.resetForm()}
+      onClosed={() => formik.resetForm()}
     >
       <ModalHeader toggle={toggle}>{title}</ModalHeader>
 

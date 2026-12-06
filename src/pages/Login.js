@@ -55,7 +55,7 @@ const Login = () => {
             />
           </svg>
 
-          <h2 className="brand-text text-primary ms-1">Bahr Academy</h2>
+          <h2 className="brand-text text-primary ms-1">Yugen Studio</h2>
         </Link>
 
         {/* Login Illustration */}
@@ -73,7 +73,7 @@ const Login = () => {
         >
           <Col className="px-xl-2 mx-auto" sm="8" md="6" lg="12">
             <CardTitle tag="h2" className="fw-bold mb-1">
-              Welcome to Bahr Academy! 👋
+              Welcome to Bahr Academy 👋
             </CardTitle>
 
             <CardText className="mb-2">

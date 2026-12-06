@@ -37,8 +37,8 @@ const BlogDetailPage = () => {
   return (
     <div className="app-user-view">
       <BreadCrumbs
-        title="جزئیات خبر"
-        data={[{ title: "اخبار", link: "/blogs" }, { title: "جزئیات خبر" }]}
+        title="جزئیات بلاگ"
+        data={[{ title: "بلاگ‌ها", link: "/blogs" }, { title: "جزئیات بلاگ" }]}
       />
       <Row>
         <Col xl="4" lg="5" xs={{ order: 1 }} md={{ order: 0, size: 5 }}>

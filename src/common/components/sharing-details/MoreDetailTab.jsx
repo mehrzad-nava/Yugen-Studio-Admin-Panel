@@ -1,4 +1,5 @@
 import { Badge, Card, CardBody, Col, Row } from "reactstrap";
+import EditorRenderer from "../editor-renderer/ٍEditorRenderer";
 
 const MoreDetailTab = ({
   title,
@@ -72,7 +73,10 @@ const MoreDetailTab = ({
           <h6 className="text-muted mb-1">توضیحات کوتاه</h6>
           <p className="mb-2 text-dark">{miniDescribe}</p>
           <h6 className="text-muted mb-1">توضیحات کامل</h6>
-          <p className="mb-0 text-dark">{describe}</p>
+
+          <div className="mb-0 text-dark">
+            <EditorRenderer data={describe} />
+          </div>
 
           {tags?.length > 0 && (
             <>

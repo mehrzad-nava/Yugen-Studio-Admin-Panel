@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Calendar,
   Circle,
   Home,
   Layers,
@@ -72,7 +73,7 @@ export default [
   },
   {
     id: "blogsPage",
-    title: "مدریت اخبار",
+    title: "مدیریت اخبار",
     icon: <BookOpen size={20} />,
     children: [
       {
@@ -83,9 +84,35 @@ export default [
       },
       {
         id: "blogCategoriesPage",
-        title: "دسته بندی مقالات",
+        title: "دسته‌بندی مقالات",
         icon: <Circle size={12} />,
         navLink: "/blogs/categories",
+      },
+    ],
+  },
+  {
+    id: "scheduleManagement",
+    title: "مدیریت بازه زمانی",
+    icon: <Calendar size={20} />,
+    children: [
+      {
+        id: "adminSchedule",
+        title: "بازه زمانی ادمین",
+        icon: <Circle size={12} />,
+        navLink: "/schedule/admin",
+      },
+      {
+        id: "teacherSchedule",
+        title: "بازه زمانی استاد",
+        icon: <Circle size={12} />,
+        navLink: "/schedule/teacher",
+        allowedRoles: ["teacher", "admin", "superadmin"],
+      },
+      {
+        id: "studentSchedule",
+        title: "بازه زمانی دانشجو",
+        icon: <Circle size={12} />,
+        navLink: "/schedule/student",
       },
     ],
   },

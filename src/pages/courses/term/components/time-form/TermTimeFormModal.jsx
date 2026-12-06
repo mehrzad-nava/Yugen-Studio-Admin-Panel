@@ -14,7 +14,7 @@ import { useFormik, FormikProvider } from "formik";
 import * as Yup from "yup";
 import Select from "react-select";
 import { selectThemeColors } from "@utils";
-import DateFormField from "../../../create-course/components/form-date-field/DateFormField";
+import DateFormField from "../../../../../common/components/form-field-components/form-date-field/DateFormField";
 
 const validationSchema = Yup.object({
   termId: Yup.string().required("انتخاب ترم الزامی است"),
@@ -42,7 +42,6 @@ const TermTimeFormModal = ({
   isEdit = false,
   terms,
 }) => {
-
   const options =
     terms?.map((term) => ({
       label: term.termName,
