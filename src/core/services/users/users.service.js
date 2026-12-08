@@ -45,3 +45,26 @@ export const commentManagment = ({
     },
   });
 };
+
+export const updateUser = ({ user, values }) =>
+  apiClient.put("/User/UpdateUser", {
+    id: user.id,
+    insertDate: user.insertDate,
+    fName: values.firstName,
+    lName: values.lastName,
+    userName: values.username,
+    active: values.status,
+    gmail: values.gmail,
+    phoneNumber: values.phoneNumber,
+    nationalCode: values.nationalCode,
+    birthDay: values.birthDay || null,
+    userAbout: values.userAbout,
+    gender: values.gender,
+    telegramLink: values.telegramLink,
+    linkdinProfile: values.linkdinProfile,
+    homeAdderess: values.homeAdderess,
+    recoveryEmail: values.recoveryEmail,
+  });
+
+export const sendNotification = (data) =>
+  apiClient.post("/v2/notification/alert/add", data);

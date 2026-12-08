@@ -4,6 +4,8 @@ import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
 import Avatar from "@components/avatar";
 import EditUserInfoModal from "./EditUserInfoModal";
+import SendNotificationModal from "./SendNotificationModal";
+import { Bell } from "react-feather";
 
 const roleColors = {
   superadmin: "light-info",
@@ -21,6 +23,7 @@ const MySwal = withReactContent(Swal);
 
 const UserInfoCard = ({ user, isPending }) => {
   const [show, setShow] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
   const userRolesLength = user?.roles?.length ?? 0;
 
   // ** render user img
@@ -174,21 +177,35 @@ const UserInfoCard = ({ user, isPending }) => {
               </ul>
             ) : null}
           </div>
-          <div className="d-flex justify-content-center pt-2">
+          <div className="d-flex flex-column gap-1 pt-2">
+            <div className="d-flex gap-1">
+              <Button
+                color="primary"
+                className="flex-fill text-nowrap"
+                disabled={isPending || !user}
+                onClick={() => setShow(true)}
+              >
+                ویرایش
+              </Button>
+              <Button
+                color="danger"
+                outline
+                className="flex-fill text-nowrap"
+                disabled={isPending || !user}
+                onClick={handleSuspendedClick}
+              >
+                بن کردن
+              </Button>
+            </div>
             <Button
               color="primary"
-              disabled={isPending || !user}
-              onClick={() => setShow(true)}
-            >
-              ویرایش
-            </Button>
-            <Button
-              className="ms-1"
-              color="danger"
               outline
-              onClick={handleSuspendedClick}
+              block
+              disabled={isPending || !user}
+              onClick={() => setShowNotification(true)}
             >
-              بن کردن
+              <Bell size={16} className="me-50" />
+              ارسال اعلان
             </Button>
           </div>
         </CardBody>
@@ -197,6 +214,11 @@ const UserInfoCard = ({ user, isPending }) => {
         user={user}
         isOpen={show}
         toggle={() => setShow(false)}
+      />
+      <SendNotificationModal
+        user={user}
+        isOpen={showNotification}
+        toggle={() => setShowNotification(false)}
       />
     </>
   );
